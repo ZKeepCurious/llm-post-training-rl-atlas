@@ -30,7 +30,7 @@
 
 ## 改数据与改图
 
-`README.md` 由 `scripts/gen_readme.py` 从 `data/*.csv` 生成，**不要手改 README 的表格**：改 CSV，再重跑。
+`README.md`（英文主版）由 `scripts/gen_readme_en.py` 从 `data/*.en.csv` 生成，`README.zh.md`（中文）由 `scripts/gen_readme.py` 从 `data/*.csv` 生成，**不要手改 README 的表格**：改 CSV，再重跑。
 
 `data/*.csv` 由 `scripts/build_data.py` 从长文源文档（`docs/genealogy.md`，按约定不随本仓库发布）抽取。若你只改 CSV，请在 PR 描述里写明依据的论文与段落；若想整表重抽，用 `ATLAS_SRC=/path/to/genealogy.md python3 scripts/build_data.py` 指向源文档运行。
 

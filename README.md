@@ -1,324 +1,324 @@
 # Awesome LLM Post-Training RL
 
-**中文** | [English](README.en.md)
+[中文](README.zh.md) | **English**
 
-> 一个目标，三条主线，122 条 delta：从 REINFORCE 到 2026 年 GRPO 变体群的谱系。
+> One objective, three lines, 122 deltas: a genealogy from REINFORCE to the 2026 GRPO variant swarm.
 
-2024 年 2 月 GRPO 出来之后，截至 2026-10，名称里带 G 的变体超过四十个；DPO 的变体数量是它本身的十倍以上。任何想入门的人遇到的第一个问题不是「哪篇论文最重要」，而是「这些论文彼此是什么关系」——为什么 GRPO 之后会冒出这么多 G，为什么 2025 年被舍弃的 critic 在 2026 年又被重新引入。
-这份清单的回答是：把它们折叠回同一个目标 $J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)]$，然后只问一句——它改了 $J$ 的哪个因子、为什么改、付了什么代价。
+After GRPO appeared in February 2024, by 2026-10 there were more than forty variants with a G in the name; DPO's variants outnumber it tenfold. The first question anyone entering the field faces is not 'which paper matters most' but 'how do these papers relate to one another' — why so many G's after GRPO, why the critic abandoned in 2025 was reintroduced in 2026.
+This list's answer: fold them back into the same objective $J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)]$, then ask only one question — which factor of $J$ did it change, why, and at what cost.
 
-> **配套教程即将发布**：正文与图中的章节号（「第一章」…「第四章」等）指向即将发布的配套教程（将置于 `docs/`）；当前版本可先按本 README 的族结构阅读，教程发布后补交叉链接。
+> **Companion tutorial coming soon**: chapter numbers in the text and figures ('Chapter 1'...'Chapter 4') refer to a companion tutorial to be published under `docs/`; for now read by the family structure of this README. Cross-links will be added once the tutorial ships.
 
-> **数据截至**：文献收录至 2026-10（最新编号 2610.13015）；数据快照 2026-12-02。
+> **Data cutoff**: literature covered through 2026-10 (latest id 2610.13015); data snapshot 2026-12-02.
 
-表里 119 个 arXiv 编号都能回到 `arxiv.org/abs/<id>` 核对；`✓` 是逐篇抽验过的 104 条，`◆` 是只核过标题的 17 条，`无` 是早于 arXiv 惯例的 1 条。
+All 119 arXiv ids in the tables can be checked at `arxiv.org/abs/<id>`; `✓` marks 104 entries spot-verified paper by paper, `◆` marks 17 title-only entries, `none` marks 1 entry predating the arXiv convention.
 
-## 目录
+## Contents
 
-- [谱系图](#谱系图)
-- [三条主线怎么分](#三条主线怎么分)
-- [怎么读这张表](#怎么读这张表)
-- [主线一：在线策略梯度](#主线一在线策略梯度)
-- [主线二：离线偏好优化](#主线二离线偏好优化)
-- [主线三：拒绝采样与专家迭代](#主线三拒绝采样与专家迭代)
-- [横切面：奖励从哪来](#横切面奖励从哪来)
-- [三次回摆](#三次回摆)
-- [论文库（110 篇精读）](#论文库110-篇精读)
-- [已有榜单与综述：能用什么，不能用什么](#已有榜单与综述能用什么不能用什么)
-- [引用陷阱](#引用陷阱)
-- [贡献与许可](#贡献与许可)
+- [Genealogy figure](#genealogy-figure)
+- [How the three lines split](#how-the-three-lines-split)
+- [How to read the tables](#how-to-read-the-tables)
+- [Line 1: Online policy gradient](#line-1-online-policy-gradient)
+- [Line 2: Offline preference optimization](#line-2-offline-preference-optimization)
+- [Line 3: Rejection sampling and expert iteration](#line-3-rejection-sampling-and-expert-iteration)
+- [Cross-cut: where reward comes from](#cross-cut-where-reward-comes-from-5-entries)
+- [Three swing-backs](#three-swing-backs)
+- [Paper library (110 close reads)](#paper-library-110-close-reads)
+- [Existing lists and surveys: what works, what does not](#existing-lists-and-surveys-what-works-what-does-not)
+- [Citation traps](#citation-traps)
+- [Contributing and license](#contributing-and-license)
 
-## 谱系图
+## Genealogy figure
 
-![总谱系](figures/fig1.svg)
+![Genealogy](figures/fig1.svg)
 
-三条主线画在同一张图上：主线一（在线策略梯度，REINFORCE → PPO → GRPO）、主线二（离线偏好优化，DPO 与六群）、主线三（拒绝采样与专家迭代，只换数据来源不改梯度），横切面是从人类标注到 RLVR 的奖励来源切换。总谱系画到 GRPO 为止，GRPO 之后的改进面在图 4 与 F2–F6 各表展开。其余五图各管一个主题：图 2 七段演进与三次回摆、图 3 锚点 + delta 记法、图 4 GRPO 之后的五个改进面、图 5 clip 的四情形、图 6 DPO 省掉了什么；均在 [`figures/`](figures/)，提供 SVG、PNG、draw.io 三种形态。图中章节号指向即将发布的配套教程。
+The three lines are drawn on one figure: Line 1 (online policy gradient, REINFORCE -> PPO -> GRPO), Line 2 (offline preference optimization, DPO and six groups), Line 3 (rejection sampling and expert iteration, changing only the data source not the gradient); the cross-cut is the reward-source switch from human annotation to RLVR. The genealogy is drawn up to GRPO; post-GRPO improvement faces unfold in Figure 4 and the F2-F6 tables. The other five figures each handle one theme: Figure 2 seven-stage evolution and three swing-backs, Figure 3 anchor + delta notation, Figure 4 five improvement faces after GRPO, Figure 5 the four cases of clip, Figure 6 what DPO omits — all in [`figures/`](figures/), in SVG, PNG, draw.io. Figures are currently in Chinese; English versions will replace them. Chapter numbers in figures refer to the companion tutorial coming soon.
 
-## 三条主线怎么分
+## How the three lines split
 
-判据只有一条：**奖励是否进入梯度**。进入（哪怕只进基线）是主线一；进损失、采样循环被消去是主线二；只决定哪些样本进下一轮监督训练、根本不估计 $\nabla_\theta J$ 是主线三。
+The criterion is single: **does reward enter the gradient**. Entering (even only the baseline) is Line 1; entering the loss with the sampling loop eliminated is Line 2; deciding only which samples enter the next round of supervised training, never estimating $\nabla_\theta J$, is Line 3.
 
-| 主线 | 判据 | 本仓库覆盖 |
+| Line | Criterion | Coverage in this repo |
 |---|---|---|
-| 主线一 在线策略梯度 | 奖励进基线或进优势，估计 $\nabla_\theta J$ | F1–F6，54 条 |
-| 主线二 离线偏好优化 | 奖励进损失，采样循环被消去 | F7，53 条 |
-| 主线三 拒绝采样与专家迭代 | 奖励只决定样本去留，梯度是纯监督的 | 10 条，含树搜索格 |
-| 横切面 | 不回答「怎么优化」，回答「奖励从哪来」 | F8，5 条 |
+| Line 1 Online policy gradient | reward enters baseline or advantage, estimates $\nabla_\theta J$ | F1-F6, 54 entries |
+| Line 2 Offline preference optimization | reward enters loss, sampling loop eliminated | F7, 53 entries |
+| Line 3 Rejection sampling and expert iteration | reward only decides sample keep/drop, gradient is pure supervised | 10 entries, incl. tree-search lattice |
+| Cross-cut | does not answer 'how to optimize', answers 'where reward comes from' | F8, 5 entries |
 
-三个跨界点单独标：SPIN 同时属于 F7 的 B4 群与主线三（自采样自筛选），TreePO 同时见于 F4 与主线三的树搜索格，ReST-MCTS\* 同时属于主线三与树搜索格。谱系图允许双重登记，前提是两处各自写明归属理由、不重复计数。
+Three crossover points are marked separately: SPIN belongs to both F7's B4 group and Line 3 (self-sample self-filter), TreePO appears in both F4 and Line 3's tree-search lattice, ReST-MCTS\* belongs to both Line 3 and the tree-search lattice. The genealogy allows double registration, provided each place states its attribution reason and does not double-count.
 
-## 怎么读这张表
+## How to read the tables
 
-| 记号 | 含义 |
+| Mark | Meaning |
 |---|---|
-| `主` `分` `尾` | 改变主轴 / 分支出 / 长尾实证 |
-| `✓` | 读过该文方法节，公式与描述对应（104 条） |
-| `◆` | 只核过 abs 页标题，机制描述转引自其他已核来源（17 条） |
-| `无` | 无 arXiv 版，或只有会议/期刊版（1 条） |
-| 某列 `—` | 该维度暂缺可靠依据，宁缺毋滥（现集中在 F5 长尾条目的动机列），欢迎按 CONTRIBUTING 补齐 |
+| `core` `branch` `tail` | changes the main axis / branches off / long-tail empirical |
+| `✓` | read the paper's method section, formula matches description (104 entries) |
+| `◆` | only the abs-page title verified, mechanism description relayed from other verified sources (17 entries) |
+| `none` | no arXiv version, or conference/journal version only (1 entry) |
+| a column `—` | that dimension lacks reliable evidence for now, better blank than fabricated (currently concentrated in the F5 long-tail motive column); contributions welcome per CONTRIBUTING |
 
-`✓` 与「精读」是两个口径：`✓` 只要求抽验方法节、公式与描述对应；「论文库」是按官方 HTML 通读全文的清单。两个集合不重合：主线三有 9 篇（STaR、RFT、ReST、ReST^EM、ReST-MCTS\*、LATS、TreeRL、Tree-GRPO、rStar-Math）抽验过方法节但未列入通读库。
+`✓` and 'close read' are two different criteria: `✓` only requires spot-verifying the method section, formula matching description; the 'paper library' is the list read in full via official HTML. The two sets do not coincide: Line 3 has 9 papers (STaR, RFT, ReST, ReST^EM, ReST-MCTS\*, LATS, TreeRL, Tree-GRPO, rStar-Math) whose method sections were spot-verified but which are not in the full-read library.
 
-## 主线一：在线策略梯度
+## Line 1: Online policy gradient
 
-这一条主线回答 $p_\theta(\tau)$ 怎么进梯度。它的历史可以切成两段：前一段是方差与稳定性工程（F1），后一段从 2024 年 GRPO 开始，是把 PPO 剩下的部件逐个拆开重估（F2–F6）。下表按族的提出时序排列，每族先给一段「为什么这一族存在」，再给清单。
+This line answers how $p_\theta(\tau)$ enters the gradient. Its history splits in two: the first is variance and stability engineering (F1), the second starts from GRPO in 2024, re-examining each remaining PPO component one by one (F2-F6). Tables below are ordered by family proposal time; each family first gives a paragraph on 'why this family exists', then the list.
 
-### F1 脊线·从策略梯度到迁入语言模型（9 条）
+### F1 Spine · From policy gradient to entering language models (9 entries)
 
-这条线从 REINFORCE 开始：奖励由环境或规则给出，对参数不可微，对数导数技巧把它降级成权重，代价是整条轨迹的总回报原封不动进入梯度——方差随序列长度增长。此后所有工作都在处理这一条式子的方差与稳定性。
-基线减常数不改变期望（第一章），TRPO 用信任域换取单调改进但每步要二阶信息（第二章），PPO 把信任域一阶化成 clip。第三章没有新算法：奖励从环境常量变成人类偏好后，学一个 RM、加一项 KL、把三段式管线固化；谱系图上从 PPO 到 InstructGPT 的箭头标的是「迁入」，不是「改进」。
+This line starts from REINFORCE: reward is given by the environment or rules, non-differentiable in the parameters; the log-derivative trick demotes it to a weight, at the cost of the whole-trajectory return entering the gradient unchanged — variance grows with sequence length. All subsequent work handles the variance and stability of this one equation.
+Subtracting a constant baseline leaves the expectation unchanged (Chapter 1); TRPO trades a trust region for monotonic improvement but needs second-order information each step (Chapter 2); PPO first-order-izes the trust region into clip. Chapter 3 has no new algorithm: once reward shifts from an environment constant to human preference, an RM is learned, a KL term added, and the three-stage pipeline fixed; the arrow from PPO to InstructGPT in the genealogy is labeled 'migration', not 'improvement'.
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| REINFORCE `主` `无` | — | 对数导数技巧，无基线 | 奖励对参数不可微，无法反向传播；需要一个只靠采样就能构造的无偏梯度估计 | 整条轨迹的总回报原封不动进梯度，方差随序列长度增长，样本效率低 |
-| [TRPO](https://arxiv.org/abs/1502.05477) `主` `✓` | 1502.05477 | 用 KL 信任域约束步长，PPO 的 clip 是对它的一阶近似 | 固定步长在策略更新上不稳定 | 每步解约束优化，二阶信息成本高 |
-| [GAE](https://arxiv.org/abs/1506.02438) `主` `✓` | 1506.02438 | 优势估计，偏差-方差折中 | 单步 TD 偏差大、蒙特卡洛方差大，需要一个可调的偏差–方差折中 | 引入 λ 超参；依赖价值函数估计，critic 的误差会传导进优势 |
-| [PPO](https://arxiv.org/abs/1707.06347) `主` `✓` | 1707.06347 | clip 比例替代 KL 约束 | TRPO 的约束优化要二阶信息、实现昂贵，需要能用标准一阶优化器训练的近似 | clip 是启发式约束，不保证单调改进；token 级比率的方差在长序列上累积（F4 重估的对象） |
-| [Ziegler RLHF](https://arxiv.org/abs/1909.08593) `主` `✓` | 1909.08593 | 奖励换成学出来的 RM，并在目标里显式加 KL 惩罚 | 人类偏好无法直接当标量奖励，须先训 RM；KL 防策略跑离 SFT 分布 | 需三段管线（SFT→RM→RL），RM 误差直接进梯度 |
-| [Stiennon 摘要](https://arxiv.org/abs/2009.01325) `主` `◆` | 2009.01325 | 把 KL 系数写进逐 token 惩罚项，规模化偏好训练 | 长文本生成里 RM 只给末端标量，KL 逐 token 约束可稳定长序列 | KL 系数对长度敏感，需按 token 数调 |
-| [InstructGPT](https://arxiv.org/abs/2203.02155) `主` `✓` | 2203.02155 | 加 PPO-ptx：RL 目标里混入预训练对数似然 | 纯 RL 会让模型在非目标任务上退化 | 混入比例成为新超参，且需保留预训练数据 |
-| [Anthropic HH](https://arxiv.org/abs/2204.05862) `主` `✓` | 2204.05862 | 迭代在线：每轮用当前策略重采偏好数据再训 RM | 离线 RM 与当前策略分布偏移，偏好信号失效 | 每轮都要人工标注，成本随轮数线性增长 |
-| [WebGPT](https://arxiv.org/abs/2112.09332) `分` `◆` | 2112.09332 | 交互环境里用拒绝采样替代策略梯度更新 | 工具调用场景动作空间离散且需外部执行，梯度法不便 | 只做 best-of-n 式筛选，样本效率低 |
+| REINFORCE `core` `none` | — | Log-derivative trick, no baseline | Reward is non-differentiable in the parameters, so backprop is impossible; need an unbiased gradient estimator built purely from samples | The full-trajectory return enters the gradient unchanged; variance grows with sequence length and sample efficiency is low |
+| [TRPO](https://arxiv.org/abs/1502.05477) `core` `✓` | 1502.05477 | Constrains the step with a KL trust region; PPO's clip is a first-order approximation of it | Fixed step sizes are unstable for policy updates | Solves a constrained optimization each step; second-order information is expensive |
+| [GAE](https://arxiv.org/abs/1506.02438) `core` `✓` | 1506.02438 | Advantage estimation with a bias-variance trade-off | One-step TD is biased and Monte Carlo is high-variance; need a tunable bias-variance trade-off | Introduces the lambda hyperparameter; relies on value estimates, so critic error propagates into the advantage |
+| [PPO](https://arxiv.org/abs/1707.06347) `core` `✓` | 1707.06347 | Clipped ratio replaces the KL constraint | TRPO's constrained optimization needs second-order information and is costly to implement; need an approximation trainable with standard first-order optimizers | Clip is a heuristic constraint with no monotonic-improvement guarantee; token-level ratio variance accumulates over long sequences (the object F4 re-examines) |
+| [Ziegler RLHF](https://arxiv.org/abs/1909.08593) `core` `✓` | 1909.08593 | Reward replaced by a learned RM, with an explicit KL penalty in the objective | Human preferences cannot serve directly as a scalar reward, so an RM must be trained first; KL keeps the policy from drifting off the SFT distribution | Requires the three-stage pipeline (SFT->RM->RL); RM error enters the gradient directly |
+| [Stiennon summarization](https://arxiv.org/abs/2009.01325) `core` `◆` | 2009.01325 | Folds the KL coefficient into a per-token penalty, scaling preference training | In long-form generation the RM gives only a terminal scalar; per-token KL stabilizes long sequences | The KL coefficient is length-sensitive and must be tuned by token count |
+| [InstructGPT](https://arxiv.org/abs/2203.02155) `core` `✓` | 2203.02155 | Adds PPO-ptx: mixes pretraining log-likelihood into the RL objective | Pure RL degrades the model on non-target tasks | The mixing ratio becomes a new hyperparameter, and pretraining data must be retained |
+| [Anthropic HH](https://arxiv.org/abs/2204.05862) `core` `✓` | 2204.05862 | Iterative online: each round resamples preference data with the current policy and retrains the RM | An offline RM drifts from the current policy's distribution, invalidating the preference signal | Human annotation is needed every round; cost grows linearly with rounds |
+| [WebGPT](https://arxiv.org/abs/2112.09332) `branch` `◆` | 2112.09332 | Uses rejection sampling instead of policy-gradient updates in an interactive environment | Tool-use action spaces are discrete and require external execution, making gradient methods awkward | Only best-of-n style filtering; low sample efficiency |
 
-### F2 基线·去 critic：把基线换成采样统计（10 条）
+### F2 Baseline · Dropping the critic: baselines from sampling statistics (10 entries)
 
-2024 年的动因是成本：价值网络让显存和常驻模型翻倍。既然策略梯度只需要同状态下动作的相对好坏，就未必需要学一个网络来估基线。ReMax 用单条贪心样本的奖励，RLOO 用 k 次采样的留一均值，GRPO 用组均值并除以组内 std。
-GRPO 保留 PPO 的 clip、去掉 critic，所以它是 PPO 的子节点，不是 DPO 的子节点——这也是它与离线轴的分界线。此后四十余个名称带 G 的变体，基本都在改这个除法与归一化的位置：除以 std 还是除以长度、组内还是全局、整组还是只留负样本。
+The 2024 motivation was cost: the value network doubles memory and resident models. Since policy gradient only needs the relative quality of actions under the same state, a learned network for the baseline may be unnecessary. ReMax uses the reward of a single greedy sample, RLOO the leave-one-out mean of k samples, GRPO the group mean divided by within-group std.
+GRPO keeps PPO's clip and drops the critic, so it is a child of PPO, not of DPO — this is also its boundary with the offline axis. The forty-plus G-named variants that follow mostly change where this division and normalization sit: divide by std or by length, within-group or global, whole group or negatives only.
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [ReMax](https://arxiv.org/abs/2310.10505) `主` `✓` | 2310.10505 | 基线 = 单条贪心样本的奖励 | 价值网络让显存与常驻模型翻倍，希望以最小代价去掉 critic | 每步需额外一次贪心解码；单样本基线噪声高于多样本均值 |
-| [RLOO](https://arxiv.org/abs/2402.14740) `主` `✓` | 2402.14740 | 基线 = k 次采样留一均值 | critic 训练贵且不稳，希望不学网络就得到无偏基线 | 每 prompt 需 k 次采样，采样成本随 k 上升；整条回答当一个动作，无 token 级信用分配 |
-| [GRPO](https://arxiv.org/abs/2402.03300) `主` `✓` | 2402.03300 | 基线 = 组均值，且除以组内 std | LLM 场景下 PPO 的价值网络使显存与训练成本翻倍；同题组内的相对好坏已足够估计优势 | 除以组内 std 与长度归一引入统计偏置（Dr.GRPO 纠正）；每 prompt 需多条采样，全对/全错组优势为零 |
-| [Dr.GRPO](https://arxiv.org/abs/2503.20783) `主` `✓` | 2503.20783 | 去掉 std 与长度项，纠统计偏置 | GRPO 的长度归一与 std 归一带系统偏置：鼓励更长的错误回答、按难度错误加权 | 去掉归一后优势尺度随任务奖励分布变化，学习率等超参需重调 |
-| [REINFORCE++](https://arxiv.org/abs/2501.03262) `分` `✓` | 2501.03262 | 基线不取组内均值，改在全局 batch 上做优势归一化 | 组大小受显存限制，组内均值方差仍高；全局归一化可利用整个 batch 的统计 | 跨 prompt 归一化引入 prompt 难度耦合，简单题与难题优势不再可比 |
-| [LOOP](https://arxiv.org/abs/2502.01600) `分` `✓` | 2502.01600 | 留一均值做基线，但把 PPO 的 clip 保留回来 | 纯 RLOO 无 clip，更新步长不受控；LOOP 认为 clip 是必要的稳定器 | 又回到 token 级重要性比的 off-policy 校正问题，GSPO 后来指出其病态 |
-| [NSR](https://arxiv.org/abs/2506.01347) `分` `✓` | 2506.01347 | 只对负样本组做强化，正样本组不更新 | 正样本已能解出，继续强化只增熵；负样本才是能力边界 | 丢掉正样本的梯度，收敛依赖负样本质量与配比 |
-| [RLOO on deep research](https://arxiv.org/abs/2510.15862) `尾` `✓` | 2510.15862 | 不改目标，做场景实证并把收益归因到 on-policy 性 | 多轮检索任务上 RLOO 与 GRPO 差异被观察到，需要解释 | 结论是场景相关的，不能外推为普遍优劣 |
-| [Shrinkage Baselines](https://arxiv.org/abs/2511.03710) `尾` `✓` | 2511.03710 | 基线用 James-Stein 收缩，在两层（样本内与样本间）各做一次留一 | 样本少时留一均值噪声大，收缩可向全局均值借力 | 收缩强度是新的超参，且需估计组间方差 |
-| [Instance-Level Sampling](https://arxiv.org/abs/2511.22177) `尾` `✓` | 2511.22177 | 每个上下文单独调度采样条数与基线，而非全 batch 统一 $G$ | 不同 prompt 的奖励方差差很多，统一 $G$ 在易题上浪费、难题上不足 | 需要在线估计每个 prompt 的方差，调度本身引入开销 |
+| [ReMax](https://arxiv.org/abs/2310.10505) `core` `✓` | 2310.10505 | Baseline = reward of a single greedy sample | The value network doubles memory and resident models; want to drop the critic at minimal cost | Needs an extra greedy decode each step; a single-sample baseline is noisier than a multi-sample mean |
+| [RLOO](https://arxiv.org/abs/2402.14740) `core` `✓` | 2402.14740 | Baseline = leave-one-out mean over k samples | The critic is costly and unstable to train; want an unbiased baseline without learning a network | Needs k samples per prompt, so sampling cost rises with k; treats the whole response as one action, with no token-level credit assignment |
+| [GRPO](https://arxiv.org/abs/2402.03300) `core` `✓` | 2402.03300 | Baseline = group mean, divided by within-group std | In LLMs, PPO's value network doubles memory and training cost; relative quality within a same-prompt group suffices to estimate advantage | Dividing by within-group std and length normalization introduces statistical bias (corrected by Dr.GRPO); needs multiple samples per prompt, and all-correct/all-wrong groups give zero advantage |
+| [Dr.GRPO](https://arxiv.org/abs/2503.20783) `core` `✓` | 2503.20783 | Removes the std and length terms to correct statistical bias | GRPO's length and std normalization carry systematic bias: they encourage longer wrong answers and weight by difficulty incorrectly | Without normalization the advantage scale varies with the task's reward distribution, so learning rate and other hyperparameters need retuning |
+| [REINFORCE++](https://arxiv.org/abs/2501.03262) `branch` `✓` | 2501.03262 | Baseline is not the group mean; advantage is normalized over the global batch | Group size is memory-bound and the group mean is still high-variance; global normalization exploits whole-batch statistics | Cross-prompt normalization couples prompt difficulty; advantages on easy and hard prompts are no longer comparable |
+| [LOOP](https://arxiv.org/abs/2502.01600) `branch` `✓` | 2502.01600 | Leave-one-out mean baseline, but keeps PPO's clip | Plain RLOO has no clip, so update steps are uncontrolled; LOOP treats clip as a necessary stabilizer | Returns to the off-policy correction problem of token-level importance ratios, whose pathology GSPO later identifies |
+| [NSR](https://arxiv.org/abs/2506.01347) `branch` `✓` | 2506.01347 | Reinforces only negative-sample groups; no update on positive groups | Positive samples are already solved, so reinforcing them only adds entropy; negatives mark the capability boundary | Discards positive-sample gradients; convergence depends on negative quality and mixing ratio |
+| [RLOO on deep research](https://arxiv.org/abs/2510.15862) `tail` `✓` | 2510.15862 | Keeps the objective; provides task-level evidence and attributes gains to on-policy-ness | Differences between RLOO and GRPO are observed on multi-turn retrieval tasks and need explanation | Conclusions are task-specific and cannot be extrapolated to general superiority |
+| [Shrinkage Baselines](https://arxiv.org/abs/2511.03710) `tail` `✓` | 2511.03710 | Baseline uses James-Stein shrinkage, with leave-one-out at two levels (within- and across-sample) | With few samples the leave-one-out mean is noisy; shrinkage borrows strength from the global mean | Shrinkage strength is a new hyperparameter, and between-group variance must be estimated |
+| [Instance-Level Sampling](https://arxiv.org/abs/2511.22177) `tail` `✓` | 2511.22177 | Schedules sample count and baseline per context instead of a uniform $G$ across the batch | Reward variance differs widely across prompts; a uniform $G$ wastes budget on easy prompts and starves hard ones | Requires online per-prompt variance estimation; the scheduling itself adds overhead |
 
-### F3 critic·2025 年之后：critic 为什么回来（5 条）
+### F3 Critic · After 2025: why the critic came back (5 entries)
 
-去 critic 在短链任务上成立，长链推理上优势的方差重新变大。这一族记录的是 2025 年的回摆：被舍弃的部件以更高代价回来了。
-VinePPO 用蒙特卡洛回报诊断 value net 估得不准，VC-PPO 加价值校准并把 GAE 的 critic λ 与 policy λ 解耦，VAPO 把长度自适应 GAE 与自适应 KL 固定成范式。读到这一族时要注意：它不是「critic 更好」，而是「critic 是否值得」随任务长度改变。
+Dropping the critic holds on short-chain tasks; on long-chain reasoning the advantage variance grows again. This family records the 2025 swing-back: the abandoned component returns at higher cost.
+VinePPO uses Monte Carlo returns to diagnose the value net's inaccuracy, VC-PPO adds value calibration and decouples GAE's critic lambda from policy lambda, VAPO fixes length-adaptive GAE and adaptive KL into a paradigm. Reading this family, note: it is not 'the critic is better' but 'whether the critic is worth it' changes with task length.
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [VinePPO](https://arxiv.org/abs/2410.01679) `分` `✓` | 2410.01679 | 蒙特卡洛回报替代 value net | 价值网络在长推理链上估不准优势，信用分配错位；用蒙特卡洛回报诊断并替代 | 每个中间状态要多次 rollout，采样成本成倍增加 |
-| [VC-PPO](https://arxiv.org/abs/2503.01491) `分` `✓` | 2503.01491 | 加价值校准（value pretraining + calibration）并把 GAE 的 critic/policy λ 解耦 | 长序列上 critic 输出与真实回报尺度不一致，校准后才敢用它当基线 | 校准依赖额外价值预训练数据，且解耦 λ 是两组超参 |
-| [VAPO](https://arxiv.org/abs/2504.05118) `分` `✓` | 2504.05118 | 长度自适应 GAE + 自适应 KL | 去 critic 路线在长链上遇到方差瓶颈；把价值校准、长度自适应 GAE 与稳定 KL 系统修复，证明 value-based 路线的上限 | 重新引入价值网络与校准成本，显存与管线复杂度高于去 critic 路线 |
-| [PF-PPO](https://arxiv.org/abs/2409.06957) `分` `✓` | 2409.06957 | 在 PPO 更新前按 RM 置信度过滤样本 | RM 在分布外样本上噪声大，错标样本进梯度会带偏策略 | 过滤阈值决定有效样本量，过严会让训练停滞 |
-| PSGPO `尾` `◆` | — | 把过程监督的步级信号接入策略梯度的优势项 | 结果奖励太稀疏，步级监督能提供更密的信用分配 | 过程标注成本高，且步级信号与终局奖励可能冲突 |
+| [VinePPO](https://arxiv.org/abs/2410.01679) `branch` `✓` | 2410.01679 | Monte Carlo returns replace the value net | The value net estimates advantage poorly on long reasoning chains, misassigning credit; Monte Carlo returns diagnose and replace it | Each intermediate state needs multiple rollouts, multiplying sampling cost |
+| [VC-PPO](https://arxiv.org/abs/2503.01491) `branch` `✓` | 2503.01491 | Adds value calibration (value pretraining + calibration) and decouples critic/policy lambda in GAE | On long sequences the critic's output scale mismatches true returns; only after calibration is it safe to use as a baseline | Calibration needs extra value-pretraining data, and decoupled lambda means two hyperparameter sets |
+| [VAPO](https://arxiv.org/abs/2504.05118) `branch` `✓` | 2504.05118 | Length-adaptive GAE + adaptive KL | The critic-free route hits a variance bottleneck on long chains; systematically fixes value calibration, length-adaptive GAE and stable KL to demonstrate the ceiling of the value-based route | Reintroduces the value network and calibration cost; memory and pipeline complexity exceed the critic-free route |
+| [PF-PPO](https://arxiv.org/abs/2409.06957) `branch` `✓` | 2409.06957 | Filters samples by RM confidence before the PPO update | The RM is noisy on out-of-distribution samples; mislabeled samples in the gradient bias the policy | The filter threshold sets the effective sample size; too strict stalls training |
+| PSGPO `tail` `◆` | — | Feeds step-level process-supervision signals into the policy-gradient advantage | Outcome reward is too sparse; step-level supervision gives denser credit assignment | Process annotation is costly, and step-level signals may conflict with the terminal reward |
 
-### F4 轨迹与裁剪·长序列上，token 级比率撑不住了（17 条）
+### F4 Trajectory and clip · On long sequences, token-level ratios break down (17 entries)
 
-GRPO 去了 critic，却把 PPO 的 token 级重要性比留在原地。序列一长，比率的方差按长度累积，硬 clip 在两个方向上都开始出错：该裁的没裁，不该裁的被裁。
-DAPO 的四件套（非对称 clip、动态采样、token 级损失、超长整形）是在不改框架的前提下打补丁；GSPO 换了层级，把重要性比提到序列级；2026 年一族开始用软信任域替代硬 clip。这一族是全书条目最多的一族，因为 clip 是 PPO 留下的唯一一个「看起来不用改」的常量。
+GRPO dropped the critic but left PPO's token-level importance ratio in place. As sequences grow, ratio variance accumulates with length, and hard clip starts erring in both directions: what should be clipped is not, what should not be clipped is.
+DAPO's four pieces (asymmetric clip, dynamic sampling, token-level loss, overlong shaping) patch without changing the framework; GSPO changes the level, lifting the importance ratio to sequence level; a 2026 family begins replacing hard clip with soft trust regions. This is the largest family in the book, because clip is the one constant PPO left that 'looks like it need not change'.
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [DAPO](https://arxiv.org/abs/2503.14476) `主` `✓` | 2503.14476 | 非对称 clip + 动态采样 + token 级损失 + 超长整形 | GRPO 放大到大规模训练时出现熵坍缩、零梯度样本与超长回答奖励噪声，需要在不改框架的前提下工程修复 | 四件套引入多组耦合超参（clip 阈值、过滤比例、超长缓冲），调参成本上升 |
-| [GSPO](https://arxiv.org/abs/2507.18071) `主` `✓` | 2507.18071 | 序列级重要性比替代 token 级 | token 级重要性比在长序列与 MoE 上方差失控，硬 clip 误杀学习信号；奖励是序列级的，比率也应在序列级 | 序列级比率损失 token 级信用分辨率；clip 范围需按序列口径重调 |
-| [CISPO](https://arxiv.org/abs/2506.13585) `主` `✓` | 2506.13585 | 只夹重要性权重本身，不对梯度做 min 截断 | 硬 clip 让越界 token 梯度归零，长推理里丢失大量学习信号 | 权重仍被截，等价于给离策略 token 降权而非丢弃，收敛速率依赖阈值 |
-| [GMPO](https://arxiv.org/abs/2507.20673) `分` `✓` | 2507.20673 | token 级比率取几何均值再进目标，替代算术均值 | 算术均值被少数离群 token 主导，长序列上方差大且易崩 | 几何均值对极端小值敏感，需防下溢 |
-| [SAPO（soft gating）](https://arxiv.org/abs/2511.20347) `分` `✓` | 2511.20347 | 用 sigmoid 软门控替代硬 clip | 硬 clip 在边界处梯度不连续，软门控让越界样本仍有降权梯度 | 门控温度成为新超参，过软等于不裁剪 |
-| [LUFFY](https://arxiv.org/abs/2504.14945) `分` `✓` | 2504.14945 | 在 on-policy 采样里混入外部强模型的 off-policy 轨迹，加重要性校正 | 纯 on-policy 在难题上永远采不到成功样本，学不动 | off-policy 轨迹分布与当前策略偏离，校正方差大 |
-| [TreePO](https://arxiv.org/abs/2508.17445) `分` `✓` | 2508.17445 | rollout 改成树搜索，多个分支共享前缀 | 长链推理前缀重复计算浪费算力 | 树结构使样本不再独立同分布，advantage 需按分支重算 |
-| [ProRL](https://arxiv.org/abs/2505.24864) `分` `✓` | 2505.24864 | 周期性重置参考策略，延长训练轮数 | 固定参考策略在长训练后把策略拉回旧分布，探索被抑制 | 重置节奏是新超参，过频等于放弃 KL 约束 |
-| [SAPO（single-rollout）](https://arxiv.org/abs/2608.19842) `尾` `✓` | 2608.19842 | 每 prompt 只采一条，用 token 级门控在单条内部做加权 | agent 多轮场景下每 prompt 多采样成本过高 | 单条无组内对比，advantage 只能来自 token 级信号 |
-| [GRESO](https://arxiv.org/abs/2506.02177) `尾` `◆` | 2506.02177 | rollout 前先用估计的 pass rate 过滤 prompt，只对"可学"的题采样 | 全对/全错的题贡献零梯度，采样预算被浪费 | pass rate 估计本身要采样，冷启动阶段不准 |
-| [DARS](https://arxiv.org/abs/2508.13755) `尾` `◆` | 2508.13755 | 难题分多阶段加采样，按当前成功率动态分配 rollout 预算 | 固定采样数在难题上不足、易题上冗余 | 阶段划分与预算规则是新超参 |
-| [Pass@k Training](https://arxiv.org/abs/2508.10751) `尾` `◆` | 2508.10751 | 直接用 pass@k 的估计当奖励，替代 0/1 规则奖励 | 0/1 奖励在难题上几乎恒为 0，无梯度；pass@k 提供连续信号 | pass@k 估计需多次采样，且与"单次正确"目标不完全一致 |
-| [GPPO](https://arxiv.org/abs/2610.13015) `尾` `✓` | 2610.13015 | 把裁剪位置与裁剪粒度当二维设计空间，统一各家变体 | 各变体只在某一维上改动，缺少统一坐标系 | 框架本身不产生新算法，只做归类 |
-| [iGRPO](https://arxiv.org/abs/2602.09000) `尾` `✓` | 2602.09000 | 用上一轮的 best-of-n 结果构造新一组再采样，迭代组内对比 | 单轮组内样本质量差，难题组内全错 | 迭代增加轮数，且自我反馈可能自我强化错误 |
-| [CATPO](https://arxiv.org/abs/2606.08346) `尾` `✓` | 2606.08346 | 引入课程式难度调度与树搜索 critique 增强 | 固定难度分布下策略停在平台期 | 课程节奏与 critique 质量耦合，实现复杂 |
-| [RGRA](https://arxiv.org/abs/2603.18756) `尾` `✓` | 2603.18756 | 组内奖励按难度重分配，改变 advantage 的分组口径 | 组内全对/全错时标准差退化，重分配可制造对比 | 重分配规则偏向人为设计，可能引入新偏置 |
-| [FIPO](https://arxiv.org/abs/2603.19835) `尾` `✓` | 2603.19835 | 用未来 KL 影响给 token 加权，前移信用分配 | 末端奖励对早期 token 的信用分配太弱 | 未来 KL 需额外前向计算，成本随长度上升 |
+| [DAPO](https://arxiv.org/abs/2503.14476) `core` `✓` | 2503.14476 | Asymmetric clip + dynamic sampling + token-level loss + overlong shaping | Scaling GRPO brings entropy collapse, zero-gradient samples and overlong-response reward noise; needs engineering fixes without changing the framework | The four pieces introduce coupled hyperparameters (clip thresholds, filter ratio, overlong buffer), raising tuning cost |
+| [GSPO](https://arxiv.org/abs/2507.18071) `core` `✓` | 2507.18071 | Sequence-level importance ratio replaces token-level | Token-level ratio variance runs out of control on long sequences and MoE, and hard clip kills learning signal; reward is sequence-level, so the ratio should be too | Sequence-level ratios lose token-level credit resolution; the clip range must be retuned at sequence scale |
+| [CISPO](https://arxiv.org/abs/2506.13585) `core` `✓` | 2506.13585 | Clips the importance weight itself, without min-truncating the gradient | Hard clip zeroes the gradient of out-of-bound tokens, losing much learning signal in long reasoning | Weights are still clipped, equivalent to down-weighting rather than dropping off-policy tokens; convergence rate depends on the threshold |
+| [GMPO](https://arxiv.org/abs/2507.20673) `branch` `✓` | 2507.20673 | Geometric mean of token-level ratios enters the objective, replacing the arithmetic mean | The arithmetic mean is dominated by a few outlier tokens; high variance and collapse on long sequences | The geometric mean is sensitive to extreme small values; underflow must be guarded |
+| [SAPO (soft gating)](https://arxiv.org/abs/2511.20347) `branch` `✓` | 2511.20347 | Sigmoid soft gating replaces hard clip | Hard clip has discontinuous gradients at the boundary; soft gating keeps a down-weighted gradient for out-of-bound samples | Gating temperature becomes a new hyperparameter; too soft equals no clipping |
+| [LUFFY](https://arxiv.org/abs/2504.14945) `branch` `✓` | 2504.14945 | Mixes off-policy traces from a stronger external model into on-policy sampling, with importance correction | Pure on-policy never samples a success on hard problems, so learning stalls | Off-policy traces deviate from the current policy, so correction variance is large |
+| [TreePO](https://arxiv.org/abs/2508.17445) `branch` `✓` | 2508.17445 | Rollouts become tree search, with branches sharing prefixes | Recomputing prefixes in long-chain reasoning wastes compute | Tree structure breaks i.i.d. samples; advantage must be recomputed per branch |
+| [ProRL](https://arxiv.org/abs/2505.24864) `branch` `✓` | 2505.24864 | Periodically resets the reference policy to extend training | A fixed reference pulls the policy back to the old distribution after long training, suppressing exploration | Reset cadence is a new hyperparameter; too frequent equals abandoning the KL constraint |
+| [SAPO (single-rollout)](https://arxiv.org/abs/2608.19842) `tail` `✓` | 2608.19842 | One sample per prompt; token-level gating weights within the single trace | Multi-sampling per prompt is too costly in multi-turn agent settings | A single trace has no within-group contrast; advantage can only come from token-level signals |
+| [GRESO](https://arxiv.org/abs/2506.02177) `tail` `◆` | 2506.02177 | Filters prompts by estimated pass rate before rollout, sampling only "learnable" problems | All-correct/all-wrong problems contribute zero gradient, wasting the sampling budget | Estimating pass rate itself requires sampling and is inaccurate at cold start |
+| [DARS](https://arxiv.org/abs/2508.13755) `tail` `◆` | 2508.13755 | Stages extra sampling on hard problems, allocating rollout budget by current success rate | A fixed sample count is insufficient on hard problems and redundant on easy ones | Stage boundaries and budget rules are new hyperparameters |
+| [Pass@k Training](https://arxiv.org/abs/2508.10751) `tail` `◆` | 2508.10751 | Uses the pass@k estimate directly as reward, replacing 0/1 rule reward | 0/1 reward is almost always 0 on hard problems, giving no gradient; pass@k provides a continuous signal | Estimating pass@k needs multiple samples and is not fully aligned with the single-attempt-correct objective |
+| [GPPO](https://arxiv.org/abs/2610.13015) `tail` `✓` | 2610.13015 | Treats clip location and clip granularity as a 2-D design space, unifying the variants | Each variant changes only one dimension, lacking a common coordinate system | The framework produces no new algorithm, only taxonomy |
+| [iGRPO](https://arxiv.org/abs/2602.09000) `tail` `✓` | 2602.09000 | Builds a new group from the previous round's best-of-n and resamples, iterating within-group contrast | Single-round group quality is poor; hard groups are all wrong | Iteration adds rounds, and self-feedback may reinforce errors |
+| [CATPO](https://arxiv.org/abs/2606.08346) `tail` `✓` | 2606.08346 | Adds curriculum difficulty scheduling and tree-search critique augmentation | Under a fixed difficulty distribution the policy plateaus | Curriculum cadence couples with critique quality; implementation is complex |
+| [RGRA](https://arxiv.org/abs/2603.18756) `tail` `✓` | 2603.18756 | Redistributes within-group reward by difficulty, changing the grouping basis of advantage | Std degenerates when a group is all-correct/all-wrong; redistribution creates contrast | Redistribution rules are hand-designed and may introduce new bias |
+| [FIPO](https://arxiv.org/abs/2603.19835) `tail` `✓` | 2603.19835 | Weights tokens by future-KL influence, moving credit assignment earlier | Terminal reward assigns too little credit to early tokens | Future KL needs extra forward passes; cost rises with length |
 
-### F5 奖励与优势·不动采样，只动信号（9 条）
+### F5 Reward and advantage · Leave sampling alone, change only the signal (9 entries)
 
-与 F4 的分工是：F4 动采样与信任域，F5 不动采样，只动奖励信号与优势归一化。同一批轨迹，怎么算优势、怎么归一、要不要加长度惩罚或熵奖励，会改变梯度的形状而不改变采样的分布。
-族内分歧集中在两处：优势该在组内标准化还是全局标准化（跨 prompt 的难度耦合），以及长度项该进奖励还是进损失——后者直接决定了长回答是被鼓励还是被惩罚。
+The division of labor with F4: F4 changes sampling and the trust region, F5 leaves sampling alone and changes only the reward signal and advantage normalization. On the same batch of traces, how advantage is computed, normalized, whether to add length penalty or entropy reward, changes the gradient's shape without changing the sampling distribution.
+Internal disagreement concentrates in two places: whether advantage should be standardized within-group or globally (cross-prompt difficulty coupling), and whether the length term enters reward or loss — the latter directly decides whether long answers are encouraged or penalized.
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [KTAE](https://arxiv.org/abs/2505.16826) `分` `◆` | 2505.16826 | 在组内 advantage 之上叠加 token 级关键度打分（Fisher 精确检验 + TF-IDF 式权重） | — | token 级打分依赖统计构造，超参多且需按任务调 |
-| [Bregman PO](https://arxiv.org/abs/2602.04380) `分` `✓` | 2602.04380 | 把 KL 换成一般 Bregman 散度 $D_\phi$，散度由学出来的镜像映射定义 | — | 镜像映射要学（作者自述精度增益仅 +0.3~0.7，主要收益在方差与效率） |
-| [ASPO](https://arxiv.org/abs/2508.19201) `尾` `◆` | 2508.19201 | 不改奖励函数，直接把一个受控偏置加进 advantage，并夹在 $\pm k A$ 内 | — | 偏置强度 $\delta$ 与夹取系数 $k$ 是两组新超参，偏置方向需先验 |
-| [CHORD](https://arxiv.org/abs/2508.11408) `尾` `◆` | 2508.11408 | 在 GRPO 损失旁挂一项 SFT 辅助损失，权重由全局系数 $\mu$ 与 token 级函数 $\phi$ 动态给 | — | 两套权重函数要调，SFT 数据分布与 RL 采样分布不一致 |
-| [PAPO](https://arxiv.org/abs/2507.06448) `尾` `◆` | 2507.06448 | 多模态场景下在目标里加 mask KL 与两项熵正则，奖励含感知对齐项 | — | 感知项需视觉标注或对齐模型，多模态专用 |
-| [Posterior-GRPO](https://arxiv.org/abs/2508.05170) `尾` `◆` | 2508.05170 | 用对比式过程奖励模型给推理过程打分，只对成功过程发奖励 | — | 过程奖励模型要单独训，且过程正确性判定本身有噪声 |
-| [EDGE-GRPO](https://arxiv.org/abs/2507.21848) `尾` `◆` | 2507.21848 | 用 token 级熵作为额外优势来源，并对错误样本做引导纠错 | — | 熵与正确性可能冲突，纠错分支增加实现复杂度 |
-| [GHPO](https://arxiv.org/abs/2507.10628) `尾` `◆` | 2507.10628 | 按 pass rate 判定难度，在难题上插入精修 prompt 做引导式模仿 | — | 精修 prompt 需外部生成，改变了输入分布 |
-| [DRPO](https://arxiv.org/abs/2606.09821) `尾` `✓` | 2606.09821 | 用散度正则替代 DPPO 的二值 TV 硬掩码，保留信任域但软化约束 | — | 散度阈值与正则强度需联合调，软化后失去硬保证 |
+| [KTAE](https://arxiv.org/abs/2505.16826) `branch` `◆` | 2505.16826 | Adds token-level criticality scoring (Fisher exact test + TF-IDF-style weights) on top of group advantage | — | Token-level scoring relies on statistical constructs; many hyperparameters, tuned per task |
+| [Bregman PO](https://arxiv.org/abs/2602.04380) `branch` `✓` | 2602.04380 | Replaces KL with a general Bregman divergence $D_\phi$ defined by a learned mirror map | — | The mirror map must be learned (authors report only +0.3-0.7 accuracy gain; main benefits are variance and efficiency) |
+| [ASPO](https://arxiv.org/abs/2508.19201) `tail` `◆` | 2508.19201 | Keeps the reward function; adds a controlled bias to advantage, clamped within $\pm k A$ | — | Bias strength $\delta$ and clamp coefficient $k$ are two new hyperparameters; bias direction needs a prior |
+| [CHORD](https://arxiv.org/abs/2508.11408) `tail` `◆` | 2508.11408 | Adds an SFT auxiliary loss beside the GRPO loss, weighted dynamically by a global coefficient $\mu$ and token-level function $\phi$ | — | Two weight functions to tune; SFT data distribution differs from the RL sampling distribution |
+| [PAPO](https://arxiv.org/abs/2507.06448) `tail` `◆` | 2507.06448 | In multimodal settings, adds mask KL and two entropy regularizers to the objective; reward includes a perception-alignment term | — | The perception term needs visual annotation or an alignment model; multimodal-only |
+| [Posterior-GRPO](https://arxiv.org/abs/2508.05170) `tail` `◆` | 2508.05170 | Scores reasoning with a contrastive process reward model, rewarding only successful processes | — | The process reward model must be trained separately, and process-correctness judgment is itself noisy |
+| [EDGE-GRPO](https://arxiv.org/abs/2507.21848) `tail` `◆` | 2507.21848 | Uses token-level entropy as an extra advantage source and applies guided error correction to wrong samples | — | Entropy may conflict with correctness; the correction branch adds implementation complexity |
+| [GHPO](https://arxiv.org/abs/2507.10628) `tail` `◆` | 2507.10628 | Judges difficulty by pass rate and inserts refined prompts on hard problems for guided imitation | — | Refined prompts must be generated externally, changing the input distribution |
+| [DRPO](https://arxiv.org/abs/2606.09821) `tail` `✓` | 2606.09821 | Replaces DPPO's binary TV hard mask with divergence regularization, keeping the trust region but softening the constraint | — | Divergence threshold and regularization strength must be tuned jointly; softening loses the hard guarantee |
 
-### F6 结构·单轮假设失效之后（4 条）
+### F6 Structure · After the single-turn assumption fails (4 entries)
 
-前十章默认的训练单元是「一个问题、一条回答、一个终局奖励」。多轮对话、工具调用、代码仓库级任务把这个假设拆开：中间步骤没有标签，终局奖励稀疏，信用分配无处落脚。
-SWE-RL 从最终 patch 能否通过测试反推整条轨迹，StarPO 把目标换成轨迹级期望奖励并在多步交互上做 PPO 式更新，GiGPO 把分组结构对齐到 episode 与 step 两层。这一族的方法数量少，但它们是主线一延伸到 agent 场景的入口。
+The first ten chapters assume the training unit is 'one question, one answer, one terminal reward'. Multi-turn dialogue, tool use, and repo-level code tasks break this assumption: intermediate steps have no labels, terminal reward is sparse, credit assignment has nowhere to land.
+SWE-RL back-infers the whole trace from whether the final patch passes tests, StarPO shifts the objective to trajectory-level expected reward with PPO-style updates over multi-step interaction, GiGPO aligns the grouping structure to episode and step levels. This family has few methods, but they are the entry point of Line 1 into agent settings.
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [StarPO / RAGEN](https://arxiv.org/abs/2504.20073) `分` `✓` | 2504.20073 | 目标从单条轨迹的奖励换成轨迹级 $\mathbb{E}[R(\tau)]$，并在多步交互上做 PPO 式更新 | 单步奖励无法表达"整条任务成功"，多轮里中间步骤没有标签 | 轨迹级奖励稀疏，长轨迹上信用分配困难 |
-| [GiGPO](https://arxiv.org/abs/2505.10978) `分` `✓` | 2505.10978 | 在轨迹分组之外再加一层"同状态步"分组，做 episode 级与 step 级两层 advantage | 轨迹级分组在长轨迹上方差大，同状态下不同动作可互比 | 需要判定"状态相同"，前缀哈希或语义匹配都有误差 |
-| [ARPO](https://arxiv.org/abs/2507.19849) `分` `✓` | 2507.19849 | 在工具返回后熵增的位置加密采样，并用熵增量做步级优势归因 | 工具调用后模型不确定性骤增，是学习信号最密的位置 | 熵阈值与加密倍数是新超参，采样成本上升 |
-| [SWE-RL](https://arxiv.org/abs/2502.18449) `尾` `◆` | 2502.18449 | 软件演化数据 + 补丁相似度奖励 | 真实软件工程缺少大规模可验证奖励数据；开源软件演化史（issue/PR/补丁）是天然可用的监督来源 | 补丁相似度奖励不是执行验证，可能奖励形似而功能不对的补丁 |
+| [StarPO / RAGEN](https://arxiv.org/abs/2504.20073) `branch` `✓` | 2504.20073 | Objective shifts from single-trace reward to trajectory-level $\mathbb{E}[R(\tau)]$, with PPO-style updates over multi-step interaction | Single-step reward cannot express whole-task success; intermediate steps in multi-turn have no labels | Trajectory-level reward is sparse; credit assignment is hard on long traces |
+| [GiGPO](https://arxiv.org/abs/2505.10978) `branch` `✓` | 2505.10978 | Adds a same-state-step grouping beyond trajectory grouping, giving episode- and step-level advantage | Trajectory grouping is high-variance on long traces; actions under the same state are comparable | Requires judging state equality; prefix hashing or semantic matching both have error |
+| [ARPO](https://arxiv.org/abs/2507.19849) `branch` `✓` | 2507.19849 | Densifies sampling where entropy rises after tool returns, using entropy increments for step-level advantage attribution | Model uncertainty spikes after tool calls - the densest learning signal | Entropy threshold and densification factor are new hyperparameters; sampling cost rises |
+| [SWE-RL](https://arxiv.org/abs/2502.18449) `tail` `◆` | 2502.18449 | Software-evolution data + patch-similarity reward | Real-world software engineering lacks large-scale verifiable-reward data; open-source evolution history (issues/PRs/patches) is a naturally available supervision source | Patch-similarity reward is not execution verification; it may reward patches that look similar but are functionally wrong |
 
-## 主线二：离线偏好优化
+## Line 2: Offline preference optimization
 
-### F7·DPO 与它的六个自由度（53 条）
+### F7 Offline axis · DPO and its six degrees of freedom (53 entries)
 
-DPO 用一步闭式重参数化把整个 RL 循环压成一个分类损失：不需要采样、不需要 RM、不需要 critic。代价是要一个参考模型，且训练数据与当前策略的分布会越走越远。
-五十余个变体按「动哪个自由度」分成六群：目标形状（B1）、参考模型（B2）、粒度（B3）、采样回环（B4）、长度（B5）、多目标与安全（B6）。读这一族最快的方式是先看 B4——SPIN 自博弈、OAIF 自奖励、HPO 混合 RL，全都在把 DPO 接回采样循环，等于承认离线假设的尽头是在线。
+DPO compresses the entire RL loop into a classification loss via one closed-form reparameterization: no sampling, no RM, no critic. The cost is a reference model, and the training data drifts ever further from the current policy.
+The fifty-plus variants split into six groups by 'which degree of freedom they move': objective shape (B1), reference model (B2), granularity (B3), sampling loop (B4), length (B5), multi-objective and safety (B6). The fastest way to read this family is to start with B4 — SPIN self-play, OAIF self-reward, HPO hybrid RL all reconnect DPO to the sampling loop, admitting that the end of the offline assumption is online.
 
-**根｜离线轴的根：DPO 本体**
+**Root | The root of the offline axis: DPO itself**
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [DPO](https://arxiv.org/abs/2305.18290) `✓` | 2305.18290 | 铰链换成 $\log\sigma$，并用闭式最优策略消掉奖励模型 | 铰链梯度稀疏；且希望保留 KL 约束的形式 | 需参考模型；分布偏移问题后来被反复批 |
+| [DPO](https://arxiv.org/abs/2305.18290) `✓` | 2305.18290 | Replaces the hinge with $\log\sigma$ and eliminates the reward model via the closed-form optimal policy | Hinge gradients are sparse; and the KL-constrained form is worth keeping | Needs a reference model; the distribution-shift problem was repeatedly criticized later |
 
-**B1｜目标形状**
+**B1 | Objective shape**
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [RRHF](https://arxiv.org/abs/2304.05302) `✓` | 2304.05302 | 用 RM 给多条候选打分，以排序铰链损失让概率序对齐分数序，绕开 PPO 采样循环 | RLHF 三段管线复杂且训练不稳，希望像 SFT 一样简单地做对齐 | 需外部 RM 给候选打分；排序信号粗，无 token 级信用分配 |
-| [SLiC-HF](https://arxiv.org/abs/2305.10425) `✓` | 2305.10425 | 用铰链损失 + 交叉熵正则替代纯排序损失 | 铰链在排序正确后梯度为零，需交叉熵把概率往参考回答拉 | 正则系数 λ 需调，且与 SFT 目标部分重复 |
-| [IPO / ΨPO](https://arxiv.org/abs/2310.12036) `✓` | 2310.12036 | 把 $\log\sigma$ 换成对"对数比之差"的平方损失 | $\sigma$ 形式在偏好数据确定性假设下有偏；平方损失给出一致估计 | 失去概率解释，且对噪声标签更敏感 |
-| [CPO（对比）](https://arxiv.org/abs/2401.08417) `✓` | 2401.08417 | 在 NLL 上并联一项对比损失，让被拒回答的概率显式下降 | DPO 只压相对差，不压绝对概率，可能两个都升 | 两项权重需平衡，对比项对负样本质量敏感 |
-| [KTO](https://arxiv.org/abs/2402.01306) `✓` | 2402.01306 | 用前景理论的效用函数替代 pairwise 差，只用单条样本的好/坏标签 | 偏好对标注昂贵，点式反馈（好/坏）更易得 | 丢失 pair 内的相对信息，效用函数含损失厌恶参数 |
-| [GPO（广义）](https://arxiv.org/abs/2402.05749) `✓` | 2402.05749 | 把 $\sigma$ 与平方损失统一成 f-散度的广义形式 | 各变体看似不同，实为同一族的不同散度选择 | 抽象层高，具体任务仍需选散度 |
-| [EXO](https://arxiv.org/abs/2402.00856) `✓` | 2402.00856 | 用噪声对比估计精确优化配分函数，避免 DPO 的近似 | DPO 用 $\pi_{\mathrm{ref}}$ 近似配分函数，理论上不精确 | 需额外负采样，训练成本上升 |
-| [ULMA](https://arxiv.org/abs/2312.02554) `✓` | 2312.02554 | 混合 pairwise 偏好损失与点式（演示）损失 | 单一偏好信号覆盖不全，演示数据含额外信息 | 两类数据配比是新超参 |
-| [VPO](https://arxiv.org/abs/2405.19320) `✓` | 2405.19320 | 把价值函数引入偏好优化，统一在线与离线 | 离线 DPO 无价值估计，在线化时无法复用 | 需训价值模型，回到 critic 成本 |
-| [SimPER](https://arxiv.org/abs/2502.00883) `✓` | 2502.00883 | 用极简损失：只在被选回答上做相对惩罚，去掉超参 | DPO 的超参（β、参考模型）带来调参负担 | 极简形式在分布外泛化上缺少约束 |
-| [DPO-Positive](https://arxiv.org/abs/2402.13228) `✓` | 2402.13228 | 在 logit 里加一项，压低被拒回答的绝对概率下界 | 观测到 DPO 会把被选与被拒的概率一起推高（失败模式） | 新项系数需调，过大导致过度惩罚 |
+| [RRHF](https://arxiv.org/abs/2304.05302) `✓` | 2304.05302 | Scores multiple candidates with an RM and aligns probability order to score order via a ranking hinge loss, bypassing the PPO sampling loop | The three-stage RLHF pipeline is complex and unstable; want alignment as simple as SFT | Needs an external RM to score candidates; ranking signal is coarse, with no token-level credit |
+| [SLiC-HF](https://arxiv.org/abs/2305.10425) `✓` | 2305.10425 | Hinge loss + cross-entropy regularizer replaces a pure ranking loss | The hinge gives zero gradient once ranking is correct; cross-entropy pulls probability toward the reference response | Regularizer lambda needs tuning and partly duplicates the SFT objective |
+| [IPO / ΨPO](https://arxiv.org/abs/2310.12036) `✓` | 2310.12036 | Replaces $\log\sigma$ with a squared loss on the difference of log-ratios | The $\sigma$ form is biased under deterministic preference assumptions; squared loss gives a consistent estimator | Loses the probabilistic interpretation and is more sensitive to noisy labels |
+| [CPO (contrastive)](https://arxiv.org/abs/2401.08417) `✓` | 2401.08417 | Adds a contrastive loss alongside NLL so rejected-response probability explicitly decreases | DPO only pushes the relative gap, not absolute probability; both may rise | The two weights must be balanced; the contrastive term is sensitive to negative quality |
+| [KTO](https://arxiv.org/abs/2402.01306) `✓` | 2402.01306 | Prospect-theory utility replaces the pairwise difference, using only per-sample good/bad labels | Preference pairs are expensive to annotate; pointwise feedback (good/bad) is easier to obtain | Loses within-pair relative information; the utility function carries a loss-aversion parameter |
+| [GPO (generalized)](https://arxiv.org/abs/2402.05749) `✓` | 2402.05749 | Unifies $\sigma$ and squared loss into a general f-divergence form | Variants look different but are the same family with different divergence choices | High abstraction; concrete tasks still require choosing a divergence |
+| [EXO](https://arxiv.org/abs/2402.00856) `✓` | 2402.00856 | Optimizes the partition function exactly via noise-contrastive estimation, avoiding DPO's approximation | DPO approximates the partition function with $\pi_{\mathrm{ref}}$, which is theoretically inexact | Needs extra negative sampling; training cost rises |
+| [ULMA](https://arxiv.org/abs/2312.02554) `✓` | 2312.02554 | Mixes pairwise preference loss with pointwise (demonstration) loss | A single preference signal is incomplete; demonstration data carries extra information | The mixing ratio of the two data types is a new hyperparameter |
+| [VPO](https://arxiv.org/abs/2405.19320) `✓` | 2405.19320 | Introduces a value function into preference optimization, unifying online and offline | Offline DPO has no value estimate, so it cannot be reused when going online | Requires training a value model, returning to critic cost |
+| [SimPER](https://arxiv.org/abs/2502.00883) `✓` | 2502.00883 | Minimalist loss: relative penalty on the chosen response only, removing hyperparameters | DPO's hyperparameters (beta, reference model) create a tuning burden | The minimalist form lacks constraints for out-of-distribution generalization |
+| [DPO-Positive](https://arxiv.org/abs/2402.13228) `✓` | 2402.13228 | Adds a term in the logit to push down the absolute-probability floor of rejected responses | Observed failure mode: DPO pushes up both chosen and rejected probabilities | The new coefficient needs tuning; too large causes over-penalization |
 
-**B2｜参考模型**
+**B2 | Reference model**
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [ORPO](https://arxiv.org/abs/2403.07691) `✓` | 2403.07691 | 在 SFT 损失上加 odds-ratio 惩罚项，一阶段完成偏好对齐，去掉参考模型与独立对齐阶段 | SFT+DPO 两阶段成本高，且 SFT 阶段本身会抬高被拒回答的概率 | 惩罚强度 λ 需调；对齐混入 SFT 后数据配比与目标耦合 |
-| [SimPO](https://arxiv.org/abs/2405.14734) `✓` | 2405.14734 | 用长度归一的平均对数似然作隐式奖励，去掉参考模型，并加目标间隔 γ | DPO 的隐式奖励与生成时用的长度归一似然不一致，且参考模型占显存 | 去参考模型失去 KL 锚，更易分布漂移；γ 与 β 需联合调 |
-| [TR-DPO](https://arxiv.org/abs/2404.09656) `✓` | 2404.09656 | 保留参考模型，但让它按训练进度更新（动态参考） | 固定参考在长训练后把策略拉回旧分布 | 更新节奏是超参，过快等于放弃 KL 锚 |
-| [NPO](https://arxiv.org/abs/2404.05868) `✓` | 2404.05868 | 用负偏好（只有被拒样本）构造损失，且去掉参考模型 | 遗忘（unlearning）场景只有负样本，用 DPO 会崩 | 只有负样本时容易过度惩罚，需早停 |
-| [SimNPO](https://arxiv.org/abs/2410.07163) `✓` | 2410.07163 | 在 NPO 上做简化：去掉长度归一与 log-sigmoid 的复杂形式 | NPO 的 $\frac{2}{\beta}\log\sigma$ 形式实现繁琐且对 β 敏感 | 简化后失去部分理论保证 |
-| [IRPO](https://arxiv.org/abs/2404.19733) `✓` | 2404.19733 | 迭代式：每轮用当前模型对推理步重新打分再构造偏好对 | 单轮 DPO 在推理任务上很快饱和 | 迭代轮数与重采样成本高 |
+| [ORPO](https://arxiv.org/abs/2403.07691) `✓` | 2403.07691 | Adds an odds-ratio penalty to the SFT loss, completing preference alignment in one stage without a reference model or separate alignment stage | The two-stage SFT+DPO is costly, and SFT itself raises rejected-response probability | Penalty strength lambda needs tuning; mixing alignment into SFT couples data ratio and objective |
+| [SimPO](https://arxiv.org/abs/2405.14734) `✓` | 2405.14734 | Uses length-normalized average log-likelihood as implicit reward, drops the reference model, and adds a target margin gamma | DPO's implicit reward mismatches the length-normalized likelihood used at generation, and the reference model consumes memory | Dropping the reference loses the KL anchor, easing distribution drift; gamma and beta must be tuned jointly |
+| [TR-DPO](https://arxiv.org/abs/2404.09656) `✓` | 2404.09656 | Keeps the reference model but updates it with training progress (dynamic reference) | A fixed reference pulls the policy back to the old distribution after long training | Update cadence is a hyperparameter; too fast equals abandoning the KL anchor |
+| [NPO](https://arxiv.org/abs/2404.05868) `✓` | 2404.05868 | Builds the loss from negative preferences (rejected samples only) and drops the reference model | Unlearning settings have only negatives; DPO collapses there | With only negatives, over-penalization is easy; early stopping is needed |
+| [SimNPO](https://arxiv.org/abs/2410.07163) `✓` | 2410.07163 | Simplifies NPO: removes length normalization and the complex log-sigmoid form | NPO's $\frac{2}{\beta}\log\sigma$ form is cumbersome to implement and beta-sensitive | Simplification loses some theoretical guarantees |
+| [IRPO](https://arxiv.org/abs/2404.19733) `✓` | 2404.19733 | Iterative: each round rescores reasoning steps with the current model and rebuilds preference pairs | Single-round DPO saturates quickly on reasoning tasks | Iteration rounds and resampling are costly |
 
-**B3｜粒度**
+**B3 | Granularity**
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [TIS-DPO](https://arxiv.org/abs/2410.04350) `✓` | 2410.04350 | 在 token 级做重要性采样，把序列级比率拆成 token 连乘并截断 | 序列级比率的方差随长度指数增长 | 逐 token 截断改变目标，偏差不可控 |
-| [SparsePO](https://arxiv.org/abs/2410.05102) `✓` | 2410.05102 | 用稀疏 mask $m(y_{<t})\in[\epsilon,1]$ 只对被判定关键的 token 施加偏好 | 整句施压会把无关 token 一起推，噪声大 | mask 判定依赖启发式，漏判会丢信号 |
-| [mDPO](https://arxiv.org/abs/2406.11839) `✓` | 2406.11839 | 在多模态场景下加条件偏好项，让视觉 token 与文本偏好解耦 | 多模态回答的错误常出在视觉 grounding，而非文本 | 需视觉标注或对齐模型 |
-| [M-DPO](https://arxiv.org/abs/2409.02392) `✓` | 2409.02392 | 粒度定在"多轮交互"，用 PRM 式步级奖励构造多轮偏好 | 单轮偏好无法表达多轮中的错误累积 | 需过程奖励模型，标注成本高 |
-| [SDPO（段级）](https://arxiv.org/abs/2501.01821) `✓` | 2501.01821 | 粒度定在"段"（episode 内的一段对话），适合 social agent | 多轮对话里整段偏好不适用，需要段级 | 段边界定义依赖任务结构 |
-| [Step-DPO](https://arxiv.org/abs/2406.18629) `◆` | 2406.18629 | 把偏好对下沉到单个推理步，逐步构造 pair | 长链推理里错在中间一步时，整句偏好无法定位 | 步级 pair 需人工或半自动构造 |
-| [CPO（链式）](https://arxiv.org/abs/2406.09136) `✓` | 2406.09136 | 用 CoT 的每个中间步与参考步构成偏好对 | 同上，且强调 CoT 结构 | 依赖 CoT 质量，链断则样本无效 |
-| [MCTS-DPO](https://arxiv.org/abs/2405.00451) `✓` | 2405.00451 | 用 MCTS 采样构造步级偏好数据，按访问计数加权 | 步级数据人工标注贵，树搜索可自动生成 | 树搜索成本高，且价值估计依赖 rollout 数 |
-| [MAPO](https://arxiv.org/abs/2401.06838) `✓` | 2401.06838 | 用翻译一致性构造偏好：非主导语言回答向主导语言对齐，一致性作为偏好信号进 DPO/PPO | 多语言训练数据不均衡，非主导语言推理能力显著落后 | 依赖现成翻译模型的质量；翻译一致性不保证推理过程正确 |
-| [SPO（序贯）](https://arxiv.org/abs/2405.12739) `✓` | 2405.12739 | 把多维偏好拆成序贯对齐：逐维微调，闭式最优策略保证不丢已对齐维度，无需显式 RM | 单一偏好标量无法表达 helpful/harmless 等多维要求，多 RM 管理复杂 | 序贯轮数使训练成本成倍；维度顺序影响最终均衡 |
-| [LiPO](https://arxiv.org/abs/2402.01878) `✓` | 2402.01878 | 把偏好对齐写成 learning-to-rank，用 listwise 排序损失（DCG/LambdaLoss 族）替代 pairwise | pairwise 只用两条的相对序，listwise 排序信息更丰富，且有成熟损失族可借 | 需要列表级排序标注，数据成本高于 pairwise |
-| [LIRE](https://arxiv.org/abs/2405.13516) `✓` | 2405.13516 | 不改损失，改奖励：用 listwise 排序奖励替代 pairwise 隐式奖励 | 列表内相对顺序信息比单对更丰富 | 需训练排序奖励模型或规则 |
-| [EPO](https://arxiv.org/abs/2408.16090) `✓` | 2408.16090 | 把偏好优化搬到环境交互（agent 任务）里，用环境偏好对 | 具身/agent 任务的"好"由环境反馈定义，不是人类文风偏好 | 需环境模拟器与任务成功判定 |
+| [TIS-DPO](https://arxiv.org/abs/2410.04350) `✓` | 2410.04350 | Token-level importance sampling: decomposes the sequence ratio into a truncated token product | Sequence-ratio variance grows exponentially with length | Per-token truncation changes the objective; bias is uncontrolled |
+| [SparsePO](https://arxiv.org/abs/2410.05102) `✓` | 2410.05102 | Sparse mask $m(y_{<t})\in[\epsilon,1]$ applies preference only to tokens judged critical | Whole-sentence pressure pushes irrelevant tokens too, adding noise | Mask judgment relies on heuristics; misses lose signal |
+| [mDPO](https://arxiv.org/abs/2406.11839) `✓` | 2406.11839 | Adds a conditional preference term in multimodal settings, decoupling visual tokens from text preference | Multimodal errors often lie in visual grounding, not text | Needs visual annotation or an alignment model |
+| [M-DPO](https://arxiv.org/abs/2409.02392) `✓` | 2409.02392 | Granularity set to multi-turn interaction; builds multi-turn preferences with PRM-style step rewards | Single-turn preference cannot express error accumulation across turns | Needs a process reward model; annotation is costly |
+| [SDPO (segment-level)](https://arxiv.org/abs/2501.01821) `✓` | 2501.01821 | Granularity set to segments (a dialogue span within an episode), suited to social agents | Whole-episode preference does not fit multi-turn dialogue; segment level is needed | Segment boundaries depend on task structure |
+| [Step-DPO](https://arxiv.org/abs/2406.18629) `◆` | 2406.18629 | Pushes preference pairs down to single reasoning steps, building pairs step by step | When a long chain errs at one middle step, whole-response preference cannot localize it | Step-level pairs need manual or semi-automatic construction |
+| [CPO (chain)](https://arxiv.org/abs/2406.09136) `✓` | 2406.09136 | Forms preference pairs from each CoT intermediate step against a reference step | Same as above, with emphasis on CoT structure | Depends on CoT quality; a broken chain invalidates the sample |
+| [MCTS-DPO](https://arxiv.org/abs/2405.00451) `✓` | 2405.00451 | Builds step-level preference data via MCTS sampling, weighted by visit counts | Step-level annotation is expensive; tree search can generate it automatically | Tree search is costly, and value estimates depend on rollout count |
+| [MAPO](https://arxiv.org/abs/2401.06838) `✓` | 2401.06838 | Builds preferences from translation consistency: non-dominant-language answers align to the dominant language, with consistency as the preference signal into DPO/PPO | Multilingual training data is imbalanced; non-dominant-language reasoning lags significantly | Depends on off-the-shelf translation quality; translation consistency does not guarantee correct reasoning |
+| [SPO (sequential)](https://arxiv.org/abs/2405.12739) `✓` | 2405.12739 | Decomposes multi-dimensional preference into sequential alignment: fine-tunes dimension by dimension, with a closed-form optimal policy preserving already-aligned dimensions, no explicit RM | A single preference scalar cannot express multi-dimensional requirements (helpful/harmless); managing multiple RMs is complex | Sequential rounds multiply training cost; dimension order affects the final balance |
+| [LiPO](https://arxiv.org/abs/2402.01878) `✓` | 2402.01878 | Casts preference alignment as learning-to-rank, replacing pairwise with listwise ranking losses (DCG/LambdaLoss family) | Pairwise uses only the relative order of two; listwise carries richer ranking information and borrows a mature loss family | Needs list-level ranking annotation; data cost exceeds pairwise |
+| [LIRE](https://arxiv.org/abs/2405.13516) `✓` | 2405.13516 | Keeps the loss, changes the reward: listwise ranking reward replaces pairwise implicit reward | Within-list relative order is richer than a single pair | Needs a trained ranking reward model or rules |
+| [EPO](https://arxiv.org/abs/2408.16090) `✓` | 2408.16090 | Moves preference optimization into environment interaction (agent tasks), using environment preference pairs | In embodied/agent tasks, "good" is defined by environment feedback, not human stylistic preference | Needs an environment simulator and task-success judgment |
 
-**B4｜采样回环**
+**B4 | Sampling loop**
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [IOPO](https://arxiv.org/abs/2411.06208) `✓` | 2411.06208 | 粒度定在"输入-输出"对，学复杂指令跟随 | 指令遵循错误发生在指令与输出的映射上，不在文风 | 需构造指令级对比数据 |
-| [SPIN](https://arxiv.org/abs/2401.01335) `✓` | 2401.01335 | 自博弈：当前模型生成当被拒、SFT 真值当被选，迭代 DPO 式训练，无需额外偏好标注 | 偏好标注昂贵；只有 SFT 数据时仍想榨出对齐收益 | 上限受 SFT 数据质量约束；迭代后期自生成负样本趋近正样本，信号消失 |
-| [D2PO](https://arxiv.org/abs/2405.01511) `✓` | 2405.01511 | 加一个判别器筛选用哪些在线样本进训练 | 在线样本噪声大，全用会带偏 | 判别器要单独训，且与策略同步困难 |
-| [SRPO](https://arxiv.org/abs/2406.01660) `✓` | 2406.01660 | 用 minimax 形式把"偏好不确定性"显式建模 | SPIN 假设偏好确定，实际有噪声 | minimax 求解需交替优化，收敛慢 |
-| [OAIF](https://arxiv.org/abs/2402.04792) `◆` | 2402.04792 | 把"人类标注"替换成"AI 标注"（LLM 裁判），在在线采样后即时判偏好 | 人工标注是瓶颈；在线采样能跟上当前分布 | AI 裁判有系统性偏好（长度、格式），会引入偏差 |
-| [Online DPO（快慢）](https://arxiv.org/abs/2406.05534) `◆` | 2406.05534 | 快慢双策略：快策略高频更新，慢策略低频，用两者竞争 | 单一策略在线更新易震荡 | 双策略显存与调度成本翻倍 |
-| [HPO](https://arxiv.org/abs/2412.10616) `✓` | 2412.10616 | 混合离线 DPO 与在线 RL，理论上给出更快收敛率 | 纯离线数据利用率低，纯在线方差大 | 混合比例是超参，理论条件在实际中难满足 |
-| [Self-Rewarding](https://arxiv.org/abs/2401.10020) `✓` | 2401.10020 | 让模型自己生成偏好判断（LLM-as-judge），迭代自训 | 无外部标注时如何持续获得信号 | 自我判断会自我强化偏差，需防退化 |
+| [IOPO](https://arxiv.org/abs/2411.06208) `✓` | 2411.06208 | Granularity set to input-output pairs, learning complex instruction following | Instruction-following errors lie in the instruction-output mapping, not style | Needs instruction-level contrastive data |
+| [SPIN](https://arxiv.org/abs/2401.01335) `✓` | 2401.01335 | Self-play: current-model generations as rejected, SFT ground truth as chosen, iterating DPO-style training without extra preference annotation | Preference annotation is expensive; want alignment gains even with only SFT data | Ceiling bounded by SFT data quality; late in iteration self-generated negatives approach positives and the signal vanishes |
+| [D2PO](https://arxiv.org/abs/2405.01511) `✓` | 2405.01511 | Adds a discriminator to select which online samples enter training | Online samples are noisy; using all biases training | The discriminator must be trained separately and is hard to keep in sync with the policy |
+| [SRPO](https://arxiv.org/abs/2406.01660) `✓` | 2406.01660 | Explicitly models preference uncertainty via a minimax formulation | SPIN assumes deterministic preferences; real ones are noisy | Minimax requires alternating optimization; slow convergence |
+| [OAIF](https://arxiv.org/abs/2402.04792) `◆` | 2402.04792 | Replaces human annotation with AI annotation (LLM judge), judging preferences immediately after online sampling | Human annotation is the bottleneck; online sampling tracks the current distribution | AI judges have systematic biases (length, format), introducing bias |
+| [Online DPO (fast-slow)](https://arxiv.org/abs/2406.05534) `◆` | 2406.05534 | Fast-slow dual policies: fast updates frequently, slow infrequently, competing with each other | Single-policy online updates tend to oscillate | Dual policies double memory and scheduling cost |
+| [HPO](https://arxiv.org/abs/2412.10616) `✓` | 2412.10616 | Mixes offline DPO with online RL, with a provably faster convergence rate | Pure offline underuses data; pure online is high-variance | Mixing ratio is a hyperparameter; theoretical conditions are hard to meet in practice |
+| [Self-Rewarding](https://arxiv.org/abs/2401.10020) `✓` | 2401.10020 | The model generates its own preference judgments (LLM-as-judge) and self-trains iteratively | How to keep obtaining signal without external annotation | Self-judgment reinforces its own bias; degradation must be guarded |
 
-**B5｜长度**
+**B5 | Length**
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [R-DPO（长度）](https://arxiv.org/abs/2403.19159) `✓` | 2403.19159 | 在 DPO 目标里加长度正则项，显式抵消长度利用 | DPO 会被长度钻空子：偏好更长而非更好的回答 | 正则系数是新超参，过强会误伤确实需要长回答的样本 |
-| [LD-DPO](https://arxiv.org/abs/2409.06411) `✓` | 2409.06411 | 不惩罚长度本身，而是在似然里做长度去敏（对长度做归一/分解） | 线性惩罚会误伤"确实需要长回答"的样本 | 去敏操作改变似然尺度，需重新校准 β |
-| [SamPO](https://arxiv.org/abs/2406.10957) `✓` | 2406.10957 | 用下采样/重加权让长短样本在训练中占比均衡 | 数据层面直接控制长度分布，比改目标更简单 | 重加权改变有效样本量，可能丢信息 |
+| [R-DPO (length)](https://arxiv.org/abs/2403.19159) `✓` | 2403.19159 | Adds a length regularizer to the DPO objective to explicitly counter length exploitation | DPO is exploited by length: preferring longer rather than better responses | The regularizer coefficient is a new hyperparameter; too strong hurts samples that genuinely need long answers |
+| [LD-DPO](https://arxiv.org/abs/2409.06411) `✓` | 2409.06411 | Does not penalize length itself; desensitizes length in the likelihood (normalization/decomposition) | Linear penalties hurt samples that genuinely need long answers | Desensitization changes the likelihood scale; beta must be recalibrated |
+| [SamPO](https://arxiv.org/abs/2406.10957) `✓` | 2406.10957 | Down-sampling/reweighting balances long and short samples in training | Controlling length distribution at the data level is simpler than changing the objective | Reweighting changes the effective sample size and may lose information |
 
-**B6｜多目标与安全**
+**B6 | Multi-objective and safety**
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [β-DPO](https://arxiv.org/abs/2407.08639) `✓` | 2407.08639 | 让 $\beta$ 随训练动态变化，而非固定 | 固定 β 在训练早期过强、后期过弱 | 动态调度规则需设计 |
-| [cDPO（关键 token）](https://arxiv.org/abs/2411.19943) `✓` | 2411.19943 | 用"关键 token"的对比估计定义 token 级得分 $\log s_t$ | 推理题里少数关键 token 决定对错，序列级奖励太粗 | 关键 token 需定位，定位错误则信号反向 |
-| [D2O](https://arxiv.org/abs/2403.03419) `✓` | 2403.03419 | 只用负样本，用分布判别把"负"与"非负"分开 | 正样本标注稀缺，负样本易得 | 无正样本时校准困难 |
-| [BMC](https://arxiv.org/abs/2408.07471) `✓` | 2408.07471 | 在 pairwise 数据上显式建模回答间的相关性，而非假设独立 | 同一 prompt 的多个回答相关，独立假设损失信息 | 相关性建模增加计算 |
-| [BCO](https://arxiv.org/abs/2404.04656) `✓` | 2404.04656 | 把 pairwise 目标改成二分类目标（单样本二分类校准） | 偏好对数据在分布外时 DPO 校准变差 | 需校准集，且二分类丢失 pair 内相对性 |
-| [rDPO（鲁棒）](https://arxiv.org/abs/2403.00409) `✓` | 2403.00409 | 把 DPO 的 BCE 换成对噪声标签鲁棒的形式，给出可证明的界 | 偏好标注有翻转噪声，DPO 会被带偏 | 鲁棒损失在干净数据上略逊 |
-| [DPO-RK（平局）](https://arxiv.org/abs/2409.17431) `✓` | 2409.17431 | 允许"平局"，把偏好三分类（胜/负/平） | 真实标注里常有无法分出胜负的对 | 平局类的概率建模需额外参数 |
-| [SafeDPO](https://arxiv.org/abs/2505.20065) `✓` | 2505.20065 | 在 DPO 目标上加安全约束项，保证策略满足安全边界 | 纯偏好对齐不保证无害性 | 约束需安全分类器或规则，且会牺牲部分有用性 |
-| [POWER-DL](https://arxiv.org/abs/2412.09544) `✓` | 2412.09544 | 用鲁棒奖励 + 动态标签对抗奖励黑客 | RM 会被策略钻空子，标签也随之失真 | 动态标签需重标注循环 |
-| [MODPO](https://arxiv.org/abs/2310.03708) `✓` | 2310.03708 | 多目标拆成语言边际奖励建模 + DPO 式微调，每个目标组合训一个模型，全程无 RL | 单一偏好无法拟合互相冲突的多目标，MORLHF 又贵又不稳 | 每个目标需单独的边际奖励模型；目标权重在训练时固定 |
-| [Cal-DPO](https://arxiv.org/abs/2412.14516) `✓` | 2412.14516 | 在 DPO 目标上加校准项，使偏好概率与真实胜率对齐 | DPO 输出的偏好概率系统性偏离真实胜率 | 校准需额外标注或估计器 |
+| [β-DPO](https://arxiv.org/abs/2407.08639) `✓` | 2407.08639 | Makes $\beta$ vary dynamically with training instead of fixed | Fixed beta is too strong early and too weak late in training | The dynamic schedule must be designed |
+| [cDPO (critical tokens)](https://arxiv.org/abs/2411.19943) `✓` | 2411.19943 | Defines token-level score $\log s_t$ via contrastive estimation of critical tokens | A few critical tokens decide correctness in reasoning; sequence-level reward is too coarse | Critical tokens must be localized; mislocalization reverses the signal |
+| [D2O](https://arxiv.org/abs/2403.03419) `✓` | 2403.03419 | Negatives only; distributional discrimination separates negative from non-negative | Positive annotation is scarce; negatives are easy to obtain | Calibration is hard without positives |
+| [BMC](https://arxiv.org/abs/2408.07471) `✓` | 2408.07471 | Explicitly models correlation between responses in pairwise data instead of assuming independence | Responses to the same prompt are correlated; the independence assumption loses information | Correlation modeling adds computation |
+| [BCO](https://arxiv.org/abs/2404.04656) `✓` | 2404.04656 | Turns the pairwise objective into binary classification (per-sample calibrated) | DPO calibration degrades when preference pairs are out of distribution | Needs a calibration set; binary classification loses within-pair relativity |
+| [rDPO (robust)](https://arxiv.org/abs/2403.00409) `✓` | 2403.00409 | Replaces DPO's BCE with a noise-robust form, with provable bounds | Preference labels have flip noise; DPO gets biased | The robust loss is slightly worse on clean data |
+| [DPO-RK (ties)](https://arxiv.org/abs/2409.17431) `✓` | 2409.17431 | Allows ties: three-way preference classification (win/lose/tie) | Real annotation often contains pairs that cannot be separated | Probabilistic modeling of the tie class needs extra parameters |
+| [SafeDPO](https://arxiv.org/abs/2505.20065) `✓` | 2505.20065 | Adds a safety constraint to the DPO objective so the policy satisfies safety boundaries | Pure preference alignment does not guarantee harmlessness | The constraint needs a safety classifier or rules, and sacrifices some helpfulness |
+| [POWER-DL](https://arxiv.org/abs/2412.09544) `✓` | 2412.09544 | Robust reward + dynamic labels to counter reward hacking | The policy exploits the RM, and labels distort accordingly | Dynamic labels require a re-annotation loop |
+| [MODPO](https://arxiv.org/abs/2310.03708) `✓` | 2310.03708 | Decomposes multi-objective into language-margin reward modeling + DPO-style fine-tuning, one model per objective combination, no RL throughout | A single preference cannot fit conflicting objectives; MORLHF is costly and unstable | Each objective needs a separate margin reward model; objective weights are fixed at training time |
+| [Cal-DPO](https://arxiv.org/abs/2412.14516) `✓` | 2412.14516 | Adds a calibration term to the DPO objective so preference probabilities align with true win rates | DPO's preference probabilities systematically deviate from true win rates | Calibration needs extra annotation or an estimator |
 
-## 主线三：拒绝采样与专家迭代
+## Line 3: Rejection sampling and expert iteration
 
-主线三在形式上最不像强化学习：它不改梯度机制，只改训练数据的来源。判据也最干脆——奖励只进筛选环节，不进梯度。这条线成立的前提是一个不对称局面：训练数据稀缺，而验证器廉价。模型自己生成大量推理，验证器筛掉错的，对的当训练数据，梯度只来自最大似然。
+Line 3 looks least like reinforcement learning in form: it does not change the gradient mechanism, only the source of training data. The criterion is cleanest — reward enters only the filtering stage, not the gradient. This line rests on an asymmetry: training data is scarce while verifiers are cheap. The model generates large amounts of reasoning, the verifier filters out the wrong, the correct becomes training data, and the gradient comes only from maximum likelihood.
 
-它比主线一、二短，结构却更单纯，可以概括成三件套：验证器、自举、最大似然。STaR 确立循环形态（答错时给答案让它反推过程，把难题也变成可用样本），RFT 确立多样性原则，ReST 给出 EM 理论坐标并把「每轮重新初始化」改成「接着上轮继续训」，ReST^EM 用二值反馈划出适用边界：验证必须廉价、任务必须近似可验证、初值不能太弱。
+It is shorter than Lines 1 and 2 but simpler in structure, summarizable as three pieces: verifier, bootstrap, maximum likelihood. STaR establishes the loop form (on wrong answers, give the answer and let it back-generate reasoning, turning hard problems into usable samples), RFT establishes the diversity principle, ReST gives the EM theoretical coordinate and changes 'reinitialize each round' to 'continue from the last round', ReST^EM uses binary feedback to mark the applicability boundary: verification must be cheap, the task approximately verifiable, the initialization not too weak.
 
-主线三与主线一在 2024 年撞上同一堵墙——离线数据与当前策略的分布偏移，由此确认两线是互补而非替代：推理任务上常串行使用，主线三冷启动，主线一放量。树搜索格把 Grow 步从「并行独立轨迹」扩展为「共享前缀的树」，与主线三合流于 ReST-MCTS\*。
+Line 3 and Line 1 hit the same wall in 2024 — distribution shift between offline data and the current policy — confirming the two lines are complementary, not substitutes: on reasoning tasks they are often used in series, Line 3 cold-starts, Line 1 scales up. The tree-search lattice extends the Grow step from 'parallel independent traces' to 'a tree sharing prefixes', merging with Line 3 at ReST-MCTS\*.
 
-| 方法 | 编号 | 环节 | 改了什么 | 为什么 | 代价 |
+| Method | id | Stage | What changed | Why | Cost |
 |---|---|---|---|---|---|
-| [STaR](https://arxiv.org/abs/2203.14465) `主` `✓` | 2203.14465 | 自举循环的开山 | 答错给答案再编推理（rationalization），把难题也变成可用样本 | 推理数据稀缺而验证器廉价；只留对的会让难题永远没有样本 | 验证器只核答案不核过程，反推的推理可能是事后合理化 |
-| [RFT / RAFT](https://arxiv.org/abs/2308.01825) `主` `✓` | 2308.01825 | 同循环，规模化 | 不做 rationalization，改为保留同题多条不同的正确解 | 单条正确路径会让模型过拟合一种解法，多样性提供更平滑的经验分布 | 错误推理配正确答案的样本随轮次上升 |
-| [ReST（锚点）](https://arxiv.org/abs/2308.08998) `主` `✓` | 2308.08998 | Grow + Improve 交替 | 评分器替代验证器，写成 EM：Grow 采样打分，Improve 用高分样本微调并复用策略 | 翻译类任务不能直接验证，只能靠学好的评分器 | 多轮后训练集由自身输出构成，多样性收缩；评分器误差比进梯度更难察觉 |
-| [ReST^EM](https://arxiv.org/abs/2312.06585) `主` `✓` | 2312.06585 | 二值反馈 | 标量分数换二值硬筛，收益随模型规模增长 | 可验证任务只需对/错，硬筛比加权噪声更小 | 适用三条件：验证廉价、任务近似可验证、初值不能太弱 |
-| [ReST-MCTS\*](https://arxiv.org/abs/2406.03816) `分` `✓` | 2406.03816 | 树搜索版 Grow | MCTS 用当前 PRM 引导采样，轨迹同时更新 PRM 与策略 | 线性 rollout 覆盖不到分支，树可共享前缀摊薄成本 | 两个目标共用一个自举循环，会互相带偏 |
-| [LATS（树格锚点）](https://arxiv.org/abs/2310.04406) `尾` `✓` | 2310.04406 | 推理期 MCTS | 以推理步为动作、自评为奖励，UCT 平衡探索与利用，回溯更新 | 真实决策天然分支，线性思维链无法回退 | 部署时的额外搜索开销；依赖可靠的步级打分 |
-| [TreeRL](https://arxiv.org/abs/2506.11902) `尾` `✓` | 2506.11902 | on-policy 的树 | 树的分支结构提供步级对比，免训练 PRM | 单独训 PRM 成本高，同前缀不同分支的终局成败本身就是标签 | 树内样本非独立同分布，优势需按分支结构重算 |
-| [TreePO](https://arxiv.org/abs/2508.17445) `尾` `✓` | 2508.17445 | on-policy 的树，前缀摊薄 | 与 TreeRL 同思路，主打共享前缀的成本摊薄 | 树的分支重复计算前缀，成本随宽度上升 | 同 TreeRL，且宽度换覆盖率的权衡需调 |
-| [Tree-GRPO](https://arxiv.org/abs/2509.21240) `尾` `✓` | 2509.21240 | agent 场景的树 | 多次尝试共享前缀成树，优势分树内与树外两层 | 多轮 agent 的成功要归因到某一步而非整条 | 两层优势结构与任务层级绑定，换任务要重设 |
-| [rStar-Math](https://arxiv.org/abs/2501.04519) `尾` `✓` | 2501.04519 | 树搜索合成数据 | MCTS 自举过程偏好模型，代码执行做验证 | 步级标签难得，树统计可自动生成 | 树搜索成本高；PPM 与策略共同演化会自我强化 |
+| [STaR](https://arxiv.org/abs/2203.14465) `core` `✓` | 2203.14465 | Founding bootstrap loop | On wrong answers, gives the answer and generates reasoning (rationalization), turning hard problems into usable samples | Reasoning data is scarce while verifiers are cheap; keeping only correct ones leaves hard problems without samples forever | The verifier checks answers not process; back-generated reasoning may be post-hoc rationalization |
+| [RFT / RAFT](https://arxiv.org/abs/2308.01825) `core` `✓` | 2308.01825 | Same loop, scaled | No rationalization; keeps multiple distinct correct solutions per problem | A single correct path overfits one solution; diversity gives a smoother empirical distribution | Samples with wrong reasoning but correct answers increase over rounds |
+| [ReST (anchor)](https://arxiv.org/abs/2308.08998) `core` `✓` | 2308.08998 | Alternating Grow + Improve | Scorer replaces verifier, cast as EM: Grow samples and scores, Improve fine-tunes on high-score samples and reuses the policy | Translation-type tasks cannot be directly verified; must rely on a learned scorer | After rounds the training set consists of self-outputs, shrinking diversity; scorer error is harder to detect than gradient error |
+| [ReST^EM](https://arxiv.org/abs/2312.06585) `core` `✓` | 2312.06585 | Binary feedback | Scalar scores replaced by binary hard filtering; gains grow with model scale | Verifiable tasks need only right/wrong; hard filtering is less noisy than weighting | Three applicability conditions: cheap verification, approximately verifiable task, not-too-weak initialization |
+| [ReST-MCTS\*](https://arxiv.org/abs/2406.03816) `branch` `✓` | 2406.03816 | Tree-search Grow | MCTS guides sampling with the current PRM; traces update both PRM and policy | Linear rollouts miss branches; trees share prefixes to amortize cost | Two objectives share one bootstrap loop and can bias each other |
+| [LATS (tree-lattice anchor)](https://arxiv.org/abs/2310.04406) `tail` `✓` | 2310.04406 | Inference-time MCTS | Reasoning steps as actions, self-evaluation as reward; UCT balances exploration/exploitation with backpropagated updates | Real decisions branch naturally; linear chain-of-thought cannot backtrack | Extra search overhead at deployment; relies on reliable step-level scoring |
+| [TreeRL](https://arxiv.org/abs/2506.11902) `tail` `✓` | 2506.11902 | On-policy tree | Tree branch structure provides step-level contrast, no trained PRM needed | Training a separate PRM is costly; terminal success/failure of branches sharing a prefix is itself a label | Within-tree samples are not i.i.d.; advantage must be recomputed by branch structure |
+| [TreePO](https://arxiv.org/abs/2508.17445) `tail` `✓` | 2508.17445 | On-policy tree, prefix amortization | Same idea as TreeRL, focused on cost amortization via shared prefixes | Tree branches recompute prefixes; cost rises with width | Same as TreeRL; the width-vs-coverage trade-off needs tuning |
+| [Tree-GRPO](https://arxiv.org/abs/2509.21240) `tail` `✓` | 2509.21240 | Tree for agent settings | Multiple attempts share prefixes into a tree; advantage split into within-tree and across-tree levels | Multi-turn agent success must be attributed to a step, not the whole trace | The two-level advantage structure is tied to task hierarchy; changing tasks requires redesign |
+| [rStar-Math](https://arxiv.org/abs/2501.04519) `tail` `✓` | 2501.04519 | Tree-search data synthesis | MCTS bootstraps a process preference model; code execution serves as verification | Step-level labels are hard to obtain; tree statistics generate them automatically | Tree search is costly; PPM and policy co-evolve and self-reinforce |
 
-树搜索格从推理期走到训练期，五站各解决一个具体问题：LATS 把树构件（分支统计、回溯更新）在推理期立起来，rStar-Math 用它合成数据，TreeRL 与 TreePO 把它搬进 on-policy 训练循环，Tree-GRPO 把它带进多轮 agent。共同的代价也一致：树内样本非独立同分布，优势必须按分支结构重算。
+The tree-search lattice moves from inference-time to training-time, five stops each solving a concrete problem: LATS erects the tree components (branch statistics, backpropagated updates) at inference time, rStar-Math uses them to synthesize data, TreeRL and TreePO move them into the on-policy training loop, Tree-GRPO brings them into multi-turn agents. The shared cost is also consistent: within-tree samples are not i.i.d., and advantage must be recomputed by branch structure.
 
-## 横切面：奖励从哪来（5 条）
+## Cross-cut: where reward comes from (5 entries)
 
-前七族回答「怎么优化」，这一族回答「奖励从哪来」。同一个目标函数，奖励来源换一次，整条谱系的形态就变一次：人类偏好标注（RLHF）→ AI 反馈（RLAIF）→ 过程奖励（PRM）→ 可验证规则（RLVR）。
-RLVR 不是新算法族，而是奖励范式的替换：验证器从「训练一个模型」变成「写一条规则」，成本结构一变，主线三（拒绝采样）随之变得便宜。这也是谱系图把横切面画成一条线而不是一族的原因。
+The first seven families answer 'how to optimize'; this one answers 'where reward comes from'. With the same objective, each switch of reward source reshapes the whole genealogy: human preference annotation (RLHF) -> AI feedback (RLAIF) -> process reward (PRM) -> verifiable rules (RLVR).
+RLVR is not a new algorithm family but a replacement of the reward paradigm: the verifier shifts from 'train a model' to 'write a rule'; once the cost structure changes, Line 3 (rejection sampling) becomes cheap. This is why the genealogy draws the cross-cut as a line, not a family.
 
-| 方法 | 编号 | 改了什么 | 为什么 | 代价 |
+| Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
-| [Constitutional AI（RLAIF）](https://arxiv.org/abs/2212.08073) `✓` | 2212.08073 | 把人类无害性标注换成 AI 依宪法原则自我批评与修订，偏好标签由 AI 生成（RLAIF） | 人工标注贵、难扩展，且标注者暴露于有害内容 | 宪法条文与裁判模型的系统性偏好进入奖励，偏差比人工标注更难察觉 |
-| [Let's Verify Step by Step](https://arxiv.org/abs/2305.20050) `✓` | 2305.20050 | 把末端奖励换成步级过程奖励（PRM），奖励密度提高 | 只看最终答案对错，中间错误无法定位 | 步级标注成本高，且 PRM 会奖励"看起来对"的步骤 |
-| [MATH-SHEPHERD](https://arxiv.org/abs/2312.08935) `✓` | 2312.08935 | 用蒙特卡洛 rollout 自动构造步级标签，替代人工步级标注 | 人工步级标注不可扩展 | 自动标签依赖 rollout 质量，正负判定有噪声 |
-| [Tulu 3（RLVR 命名出处）](https://arxiv.org/abs/2411.15124) `✓` | 2411.15124 | 奖励换成可验证的规则判定（答案匹配），并把该范式命名为 RLVR | 规则奖励无噪声、无需 RM，且可无限生成 | 只适用于有确定答案的任务，开放任务无法验证 |
-| [DeepSeek-R1](https://arxiv.org/abs/2501.12948) `✓` | 2501.12948 | 不改奖励类型，把 RLVR 的规模与训练步数放大到工业级 | 小规模验证不足以证明范式上限 | 训练成本极高，且可复现性依赖未公开细节 |
+| [Constitutional AI (RLAIF)](https://arxiv.org/abs/2212.08073) `✓` | 2212.08073 | Replaces human harmlessness annotation with AI self-critique and revision under constitutional principles; preference labels generated by AI (RLAIF) | Human annotation is costly, hard to scale, and exposes annotators to harmful content | Constitutional clauses and the judge model's systematic biases enter the reward; bias is harder to detect than with human annotation |
+| [Let's Verify Step by Step](https://arxiv.org/abs/2305.20050) `✓` | 2305.20050 | Replaces terminal reward with step-level process reward (PRM), increasing reward density | Judging only the final answer cannot localize intermediate errors | Step-level annotation is costly, and PRM rewards steps that merely look correct |
+| [MATH-SHEPHERD](https://arxiv.org/abs/2312.08935) `✓` | 2312.08935 | Automatically builds step-level labels via Monte Carlo rollouts, replacing manual step annotation | Manual step-level annotation does not scale | Automatic labels depend on rollout quality; positive/negative judgment is noisy |
+| [Tulu 3 (RLVR naming source)](https://arxiv.org/abs/2411.15124) `✓` | 2411.15124 | Reward replaced by verifiable rule judgment (answer matching), naming the paradigm RLVR | Rule reward is noise-free, needs no RM, and can be generated infinitely | Only applies to tasks with definite answers; open tasks cannot be verified |
+| [DeepSeek-R1](https://arxiv.org/abs/2501.12948) `✓` | 2501.12948 | Keeps the reward type; scales RLVR's scale and training steps to industrial level | Small-scale validation cannot demonstrate the paradigm's ceiling | Training cost is extremely high, and reproducibility depends on undisclosed details |
 
-## 三次回摆
+## Three swing-backs
 
-沿这条线索回溯，历史三次出现结构相似的反转。它们不是巧合，而是同一结构在不同条件下的重复显现：每当某个部件被认为可以删除，任务分布一旦变化，它的功能便以更高的代价重新被需要。
+Tracing this thread back, history shows three structurally similar reversals. They are not coincidence but the same structure recurring under different conditions: whenever a component is deemed removable, once the task distribution shifts, its function is needed again at higher cost.
 
-**2024 · DPO 绕回 PPO**
+**2024 · DPO loops back to PPO**
 
-DPO 用闭式推导消去了整个 RL 循环，一年后被受控实验（2404.10719）证明在同等预算下不如 PPO。离线方法的尽头是在线方法：B4 群（8 条）全在把 DPO 接回采样循环，是这次回摆的群级证据。
+DPO eliminated the entire RL loop via closed-form derivation; a year later controlled experiments (2404.10719) showed it underperforms PPO at equal budget. The end of offline methods is online methods: the B4 group (8 entries) all reconnect DPO to the sampling loop — group-level evidence of this swing-back.
 
-**2025 · critic 回归**
+**2025 · Critic returns**
 
-业界用一年时间废弃价值网络，长链推理兴起后优势方差重新变大，VinePPO 的诊断、VC-PPO 的校准、VAPO 的范式把 critic 请了回来。结论不是「critic 更好」，而是「去 critic 是任务条件依赖的结论，不是算法进步」。
+The field spent a year abandoning the value network; after long-chain reasoning rose, advantage variance grew again, and VinePPO's diagnosis, VC-PPO's calibration, VAPO's paradigm brought the critic back. The conclusion is not 'the critic is better' but 'dropping the critic is a task-condition-dependent conclusion, not algorithmic progress'.
 
-**2026 · 硬 clip 软化**
+**2026 · Hard clip softens**
 
-PPO 的 clip 被当成不可动摇的默认，一整个变体族开始用软信任域替换它。三次回摆的结构相同：某个部件被认为可以删除，任务分布一变，它的功能便以更高的代价重新被需要。
+PPO's clip was treated as an unshakeable default; a whole variant family begins replacing it with soft trust regions. The three swing-backs share a structure: a component deemed removable, once the task distribution shifts, has its function needed again at higher cost.
 
-## 论文库（110 篇精读）
+## Paper library (110 close reads)
 
-以下论文按 arXiv 官方 HTML 通读全文，笔记留了 ABS（官方摘要）/ EQ（目标函数式）/ PROSE（方法节节选）三段；笔记原文含第三方摘要与正文节选，**不随仓库分发**，按编号回 abs 页即可定位。
+The following papers were read in full via the official arXiv HTML; notes keep three sections ABS (official abstract) / EQ (objective equation) / PROSE (method-section excerpt). The notes contain third-party abstracts and body excerpts and are **not distributed with the repo**; locate them by id on the abs page.
 
-<details><summary>展开 110 篇</summary>
+<details><summary>Expand 110 papers</summary>
 
-| # | 编号 | 标题 |
+| # | id | Title |
 |---|---|---|
 | 1 | [1502.05477](https://arxiv.org/abs/1502.05477) | Trust Region Policy Optimization |
 | 2 | [1506.02438](https://arxiv.org/abs/1506.02438) | High-Dimensional Continuous Control Using Generalized Advantage Estimation |
@@ -433,39 +433,39 @@ PPO 的 clip 被当成不可动摇的默认，一整个变体族开始用软信�
 
 </details>
 
-## 已有榜单与综述：能用什么，不能用什么
+## Existing lists and surveys: what works, what does not
 
-这一节是本仓库和普通 awesome 列表最大的区别：既有资源已经逐个试过，写下它们能解决什么、在哪儿会把你带错。
+This section is the biggest difference between this repo and an ordinary awesome list: existing resources have been tried one by one, writing down what they solve and where they mislead you.
 
-| 资源 | 形态 | 能用什么 | 不能用什么 |
+| Resource | Form | What works | What does not |
 |---|---|---|---|
-| `0xadvait/awesome-post-training` | GitHub 榜单（2026-07 版） | 7 条 taxonomy 车道 + 2017-2026 十年时间线图 + 13 章可视化手册 | 自述 "0 release-accepted claims"，是 build 不是 census；仅 44 篇 |
-| `opendilab/awesome-RLHF` | GitHub 榜单 | 早期 RLHF 论文与框架索引 | 无谱系结构，只按关键词打标 |
-| `opendilab/awesome-RLVR` | GitHub 榜单 | RLVR 论文全集（2026-05 一次补 135 篇） | 按会议分栏，不按谱系；RLVR 内部无父子关系标注 |
-| `HHHHHejia/Awesome-AgenticLLM-RL-Papers` | 综述 2509.02547 的官方 repo（TMLR 2026，Survey Certification） | 有一张 PPO/DPO/GRPO 三族的方法对照表（Clip / KL / 机制 / 信号） | **表格把 GRPO 的链接指向 2501.12948（R1），而 GRPO 提出于 2402.03300（DeepSeekMath）；照抄会把出处写错** |
-| `liushunyu/awesome-direct-preference-optimization` | 综述 2503.11701 的配套 repo | DPO 变体的四维 taxonomy（数据/框架/约束/模型属性） | 只覆盖离线轴，且表格只印标题与 venue，不印编号 |
-| `Jiaaqiliu/Awesome-RL-Reasoning-LMs` | GitHub 榜单 | GRPO 变体索引较全，带编号 | 编号质量参差，需逐篇复核 |
-| `zhanglpg` gist《The Lineage of RL Optimization Algorithms for LLMs》 | 个人 gist（2026-07-19） | 唯一一份现成的"族谱"写法，结构与本文接近 | 个人整理、无同行评议，节点少，不能当引用源 |
-| **2606.16733**《A First-Principles Derivation of LLM Policy Optimization》 | arXiv 综述（2026-06） | **本文双轴框架的正式出处**：轨迹侧 $p_\theta(\tau)$ + 奖励侧 $R(\tau)$；Figure 1 已画出从 J(θ) 到 GRPO 再到 post-GRPO 的扇面 | 明确把 DPO 列为"边界情形"，不做展开；Agentic 与 OPD 只给结构不给清单 |
-| 2407.16216 v4 | 综述（v1 2024-07 原名不同，v4 2026-05） | PPO/GRPO 算法级七维对照表（IS / Clip / Reward / Baseline / Adv Norm / Length Norm / KL / Entropy） | 变体覆盖偏旧，2026 年新增节点基本没有 |
-| 2507.04136 | PPO/GRPO 变体综述（ACM TIST 2026 接收） | 变体分类学与实验对照 | 同样停在 2025 年中 |
-| 2410.15595 v4 | DPO 综述（TPAMI 2026 接收） | 六个 RQ 分组 + 目标函数对照表；参考文献表**印 arXiv 编号** | 只覆盖离线轴 |
-| 2503.11701 | DPO 综述（仅 v1） | 四维 taxonomy | 参考文献表只印标题与 venue；无 venue、仅 v1 |
-| 代码库 | verl / OpenRLHF / AReaL / open-r1 / TinyZero | 实现侧的真实算法开关，可核对"论文里的公式是否真被实现" | 不是文献 |
+| `0xadvait/awesome-post-training` | GitHub list (2026-07 edition) | 7 taxonomy lanes + a 2017-2026 decade timeline + a 13-chapter visual handbook | Self-described "0 release-accepted claims"; a build, not a census; only 44 papers |
+| `opendilab/awesome-RLHF` | GitHub list | Index of early RLHF papers and frameworks | No genealogy structure; keyword tags only |
+| `opendilab/awesome-RLVR` | GitHub list | Near-complete RLVR paper collection (135 added in one 2026-05 batch) | Organized by venue, not genealogy; no parent-child relations within RLVR |
+| `HHHHHejia/Awesome-AgenticLLM-RL-Papers` | Official repo of survey 2509.02547 (TMLR 2026, Survey Certification) | A PPO/DPO/GRPO three-family method comparison table (Clip / KL / mechanism / signal) | **The table links GRPO to 2501.12948 (R1), but GRPO was proposed in 2402.03300 (DeepSeekMath); copying it misattributes the source** |
+| `liushunyu/awesome-direct-preference-optimization` | Companion repo of survey 2503.11701 | Four-dimensional taxonomy of DPO variants (data / framework / constraints / model properties) | Covers only the offline axis; tables print titles and venues, not arXiv ids |
+| `Jiaaqiliu/Awesome-RL-Reasoning-LMs` | GitHub list | Fairly complete GRPO-variant index with ids | Id quality is uneven; needs per-paper rechecking |
+| `zhanglpg` gist "The Lineage of RL Optimization Algorithms for LLMs" | Personal gist (2026-07-19) | The only ready-made "family tree" write-up, structurally close to this atlas | Personal compilation, no peer review, few nodes; not a citable source |
+| **2606.16733** "A First-Principles Derivation of LLM Policy Optimization" | arXiv survey (2026-06) | **The formal source of this atlas's two-axis framework**: trajectory side $p_\theta(\tau)$ + reward side $R(\tau)$; its Figure 1 already draws the fan from J(theta) to GRPO to post-GRPO | Explicitly treats DPO as a boundary case without expansion; Agentic and OPD get structure but no lists |
+| 2407.16216 v4 | Survey (v1 2024-07 under a different title, v4 2026-05) | Algorithm-level PPO/GRPO comparison across seven dimensions (IS / Clip / Reward / Baseline / Adv Norm / Length Norm / KL / Entropy) | Variant coverage is dated; almost no 2026 nodes |
+| 2507.04136 | PPO/GRPO variant survey (accepted to ACM TIST 2026) | Variant taxonomy and experimental comparison | Also stops at mid-2025 |
+| 2410.15595 v4 | DPO survey (accepted to TPAMI 2026) | Six RQ groups + objective-function comparison table; the reference list **prints arXiv ids** | Covers only the offline axis |
+| 2503.11701 | DPO survey (v1 only) | Four-dimensional taxonomy | Reference list prints only titles and venues; no venue, v1 only |
+| Codebases | verl / OpenRLHF / AReaL / open-r1 / TinyZero | Real algorithm switches on the implementation side; can check whether the paper's formula is actually implemented | Not literature |
 
-结论：目前不存在一张以「REINFORCE → PPO → GRPO → 2026 变体群」为主轴、且横跨 DPO 与 RLVR 的权威谱系图。2606.16733 是最近的一篇，但它刻意把 DPO 排除在外；本仓库的图是在它之上补了离线轴、主线三与奖励横切面。
+Conclusion: there is currently no authoritative genealogy with 'REINFORCE -> PPO -> GRPO -> 2026 variant swarm' as its main axis spanning DPO and RLVR. 2606.16733 is the closest, but it deliberately excludes DPO; this repo's figure adds the offline axis, Line 3, and the reward cross-cut on top of it.
 
-## 引用陷阱
+## Citation traps
 
-- **榜单链接不可直接采信。** `HHHHHejia/Awesome-AgenticLLM-RL-Papers` 把 GRPO 指向 `2501.12948`（R1，扩散节点）；提出论文是 `2402.03300`（DeepSeekMath）。
-- **综述必须按最新版本日期引用。** `2407.16216` 的 v1 与 v4 是两个不同题目，引 v1 等于引错文献。
-- **仓库与个人 gist 只能作为发现渠道。** 它们不是学术出处；`zhanglpg` 的 gist 是唯一一份现成的族谱写法，但无同行评议、节点少。
+- **List links cannot be trusted directly.** `HHHHHejia/Awesome-AgenticLLM-RL-Papers` points GRPO to `2501.12948` (R1, a diffusion node); the proposing paper is `2402.03300` (DeepSeekMath).
+- **Surveys must be cited by their latest version date.** `2407.16216`'s v1 and v4 are two different titles; citing v1 equals citing the wrong reference.
+- **Repos and personal gists are discovery channels only.** They are not academic sources; `zhanglpg`'s gist is the only ready-made family-tree write-up, but has no peer review and few nodes.
 
-## 贡献与许可
+## Contributing and license
 
-收录标准见 [`CONTRIBUTING.md`](CONTRIBUTING.md)：编号、族归属与锚点、delta 一句话、代价，四项缺一不进表。README 由 `scripts/gen_readme.py` 从 `data/*.csv` 生成，不要手改表格；数据抽取脚本为 `scripts/build_data.py`，其源文档按约定不随仓库发布。
+Admission criteria in [`CONTRIBUTING.md`](CONTRIBUTING.md): id, family attribution and anchor, one-line delta, cost — missing any one keeps it out of the table. This README (English, main) is generated by `scripts/gen_readme_en.py` from `data/*.en.csv`; the Chinese version `README.zh.md` by `scripts/gen_readme.py` from `data/*.csv`. Do not hand-edit the tables. The data-extraction script is `scripts/build_data.py`, whose source document is not shipped with the repo by agreement.
 
-文档与图 CC BY 4.0，脚本与数据 MIT。
+Documents and figures CC BY 4.0; scripts and data MIT.
 
 ```bibtex
 @misc{llm_post_training_rl_atlas,

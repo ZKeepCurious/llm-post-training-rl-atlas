@@ -1,6 +1,6 @@
 # 文档与图：CC BY 4.0
 
-`docs/`、`README.md`、`figures/*.svg|png|drawio` 采用 Creative Commons Attribution 4.0 International（CC BY 4.0）。
+`docs/`、`README.md`／`README.zh.md`、`figures/*.svg|png|drawio` 采用 Creative Commons Attribution 4.0 International（CC BY 4.0）。
 
 你可以复制、分发、改编，包括商业用途，条件是署名并注明是否作出修改。完整条款见
 <https://creativecommons.org/licenses/by/4.0/legalcode>。
