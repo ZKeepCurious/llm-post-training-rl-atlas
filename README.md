@@ -30,9 +30,9 @@ All 119 arXiv ids in the tables can be checked at `arxiv.org/abs/<id>`; `✓` ma
 
 ## Genealogy figure
 
-![Genealogy](figures/fig1.svg)
+![Genealogy](figures/en/fig1.svg)
 
-The three lines are drawn on one figure: Line 1 (online policy gradient, REINFORCE -> PPO -> GRPO), Line 2 (offline preference optimization, DPO and six groups), Line 3 (rejection sampling and expert iteration, changing only the data source not the gradient); the cross-cut is the reward-source switch from human annotation to RLVR. The genealogy is drawn up to GRPO; post-GRPO improvement faces unfold in Figure 4 and the F2-F6 tables. The other five figures each handle one theme: Figure 2 seven-stage evolution and three swing-backs, Figure 3 anchor + delta notation, Figure 4 five improvement faces after GRPO, Figure 5 the four cases of clip, Figure 6 what DPO omits — all in [`figures/`](figures/), in SVG, PNG, draw.io. Figures are currently in Chinese; English versions will replace them. Chapter numbers in figures refer to the companion tutorial coming soon.
+The three lines are drawn on one figure: Line 1 (online policy gradient, REINFORCE -> PPO -> GRPO), Line 2 (offline preference optimization, DPO and six groups), Line 3 (rejection sampling and expert iteration, changing only the data source not the gradient); the cross-cut is the reward-source switch from human annotation to RLVR. The genealogy is drawn up to GRPO; post-GRPO improvement faces unfold in Figure 4 and the F2-F6 tables. The other five figures each handle one theme: Figure 2 seven-stage evolution and three swing-backs, Figure 3 anchor + delta notation, Figure 4 five improvement faces after GRPO, Figure 5 the four cases of clip, Figure 6 what DPO omits — SVG, PNG and draw.io in [`figures/`](figures/); those five are still in Chinese and will be translated later. Chapter numbers in figures refer to the companion tutorial coming soon.
 
 ## How the three lines split
 
