@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="690" viewBox="0 0 1250 690">
+  <rect x="0" y="0" width="1250" height="690" fill="#ffffff"/>
+  <text x="36" y="52" font-family="Noto Sans CJK SC" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" opacity="1">图 5　clip 的四情形：min 在哪一支上取到，梯度就往哪边走</text>
+  <text x="36" y="78" font-family="Noto Sans CJK SC" font-size="12.5" fill="#6b7785" text-anchor="start" opacity="1">记 r = r_t(θ) 为重要性比，Â 为优势。目标取 min(rÂ, clip(r, 1−ε, 1+ε)Â)。下表只回答一个问题：这个 min 落在哪一支上。</text>
+  <text x="96" y="132" font-family="Noto Sans CJK SC" font-size="10.5" fill="#6b7785" text-anchor="start" opacity="1">横轴：重要性比 r 落在哪一段　　纵轴：优势 Â 的符号</text>
+  <text x="274.0" y="172" font-family="Noto Sans CJK SC" font-size="12.5" fill="#1f3864" font-weight="700" text-anchor="middle" opacity="1">r &lt; 1−ε</text>
+  <text x="274.0" y="192" font-family="Noto Sans CJK SC" font-size="10" fill="#6b7785" text-anchor="middle" opacity="1">更新不足：新策略给的把握变低</text>
+  <text x="646.0" y="172" font-family="Noto Sans CJK SC" font-size="12.5" fill="#1f3864" font-weight="700" text-anchor="middle" opacity="1">1−ε ≤ r ≤ 1+ε</text>
+  <text x="646.0" y="192" font-family="Noto Sans CJK SC" font-size="10" fill="#6b7785" text-anchor="middle" opacity="1">界内：clip 不起作用</text>
+  <text x="1018.0" y="172" font-family="Noto Sans CJK SC" font-size="12.5" fill="#1f3864" font-weight="700" text-anchor="middle" opacity="1">r &gt; 1+ε</text>
+  <text x="1018.0" y="192" font-family="Noto Sans CJK SC" font-size="10" fill="#6b7785" text-anchor="middle" opacity="1">更新过度：新策略给的把握变高</text>
+  <text x="80" y="240" font-family="Noto Sans CJK SC" font-size="12.5" fill="#1f3864" font-weight="700" text-anchor="end" opacity="1">Â &gt; 0</text>
+  <text x="80" y="260" font-family="Noto Sans CJK SC" font-size="9.5" fill="#6b7785" text-anchor="end" opacity="1">这一步比平均好</text>
+  <rect x="96" y="206" width="356" height="140" rx="7" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.2"/>
+  <text x="112" y="246" font-family="Noto Sans CJK SC" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">取未裁剪支 r·Â</text>
+  <text x="112" y="274" font-family="Noto Sans CJK SC" font-size="11.5" fill="#2b3d55" text-anchor="start" opacity="1">梯度照常回传</text>
+  <text x="112" y="312" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">新策略更不自信，而这一步是好的：惩罚照常，不设下限</text>
+  <text x="436" y="248" font-family="Noto Sans CJK SC" font-size="10.5" fill="#6b7785" font-weight="700" text-anchor="end" opacity="1">符号背离</text>
+  <rect x="468" y="206" width="356" height="140" rx="7" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.2"/>
+  <text x="484" y="246" font-family="Noto Sans CJK SC" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">就是 r·Â</text>
+  <text x="484" y="274" font-family="Noto Sans CJK SC" font-size="11.5" fill="#2b3d55" text-anchor="start" opacity="1">梯度照常回传</text>
+  <text x="484" y="312" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">clip 未触发</text>
+  <rect x="840" y="206" width="356" height="140" rx="7" fill="#fce8e6" stroke="#a61e1e" stroke-width="1.2"/>
+  <text x="856" y="246" font-family="Noto Sans CJK SC" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">取 clip 支 (1+ε)·Â</text>
+  <text x="856" y="274" font-family="Noto Sans CJK SC" font-size="11.5" fill="#2b3d55" text-anchor="start" opacity="1">梯度为零</text>
+  <text x="856" y="312" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">沿优势方向继续走远，被硬截断</text>
+  <text x="1180" y="248" font-family="Noto Sans CJK SC" font-size="10.5" fill="#a61e1e" font-weight="700" text-anchor="end" opacity="1">梯度为零</text>
+  <text x="80" y="394" font-family="Noto Sans CJK SC" font-size="12.5" fill="#1f3864" font-weight="700" text-anchor="end" opacity="1">Â &lt; 0</text>
+  <text x="80" y="414" font-family="Noto Sans CJK SC" font-size="9.5" fill="#6b7785" text-anchor="end" opacity="1">这一步比平均差</text>
+  <rect x="96" y="360" width="356" height="140" rx="7" fill="#fce8e6" stroke="#a61e1e" stroke-width="1.2"/>
+  <text x="112" y="400" font-family="Noto Sans CJK SC" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">取 clip 支 (1−ε)·Â</text>
+  <text x="112" y="428" font-family="Noto Sans CJK SC" font-size="11.5" fill="#2b3d55" text-anchor="start" opacity="1">梯度为零</text>
+  <text x="112" y="466" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">沿劣势方向的惩罚，被硬截断</text>
+  <text x="436" y="402" font-family="Noto Sans CJK SC" font-size="10.5" fill="#a61e1e" font-weight="700" text-anchor="end" opacity="1">梯度为零</text>
+  <rect x="468" y="360" width="356" height="140" rx="7" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.2"/>
+  <text x="484" y="400" font-family="Noto Sans CJK SC" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">就是 r·Â</text>
+  <text x="484" y="428" font-family="Noto Sans CJK SC" font-size="11.5" fill="#2b3d55" text-anchor="start" opacity="1">梯度照常回传</text>
+  <text x="484" y="466" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">clip 未触发</text>
+  <rect x="840" y="360" width="356" height="140" rx="7" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.2"/>
+  <text x="856" y="400" font-family="Noto Sans CJK SC" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">取未裁剪支 r·Â</text>
+  <text x="856" y="428" font-family="Noto Sans CJK SC" font-size="11.5" fill="#2b3d55" text-anchor="start" opacity="1">梯度照常回传</text>
+  <text x="856" y="466" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">回撤方向不设上限：clip 只管前进，不管回头</text>
+  <text x="1180" y="402" font-family="Noto Sans CJK SC" font-size="10.5" fill="#6b7785" font-weight="700" text-anchor="end" opacity="1">符号背离</text>
+  <rect x="96" y="520" width="1128" height="104" rx="7" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.2"/>
+  <text x="108" y="539.5" font-family="Noto Sans CJK SC" font-size="11.5" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">读这张表的固定问句：这一步的梯度还在不在？</text>
+  <text x="112" y="568" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3d4b5c" text-anchor="start" opacity="1">· 六格里有四格梯度照常：界内两格 clip 根本未触发，符号背离两格取到未裁剪支。</text>
+  <text x="112" y="590" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3d4b5c" text-anchor="start" opacity="1">· 只有两格为零，它们恰好是“已经越过边界、还在朝优势方向走”——clip 对前进设硬上限，对回撤不设限。</text>
+  <text x="112" y="612" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3d4b5c" text-anchor="start" opacity="1">· 代价在这个上限的形状上：边界处梯度从照常一步跳到零，第八章列出的三条理由之一就是这种不连续。</text>
+  <text x="96" y="650" font-family="Noto Sans CJK SC" font-size="10.5" fill="#c55a11" text-anchor="start" opacity="1">软替代的三个方向（SAPO 门控、PPO-OR 事前约束、DRPO/Bregman 正则）改的就是这个阶跃。</text>
+</svg>

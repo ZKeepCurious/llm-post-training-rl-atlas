@@ -1,0 +1,6 @@
+raw/
+*.tmp
+/tmp/
+__pycache__/
+.DS_Store
+README.html

@@ -1,0 +1,14 @@
+resource,type,usable,not_usable
+`0xadvait/awesome-post-training`,GitHub 榜单（2026-07 版）,7 条 taxonomy 车道 + 2017-2026 十年时间线图 + 13 章可视化手册,"自述 ""0 release-accepted claims""，是 build 不是 census；仅 44 篇"
+`opendilab/awesome-RLHF`,GitHub 榜单,早期 RLHF 论文与框架索引,无谱系结构，只按关键词打标
+`opendilab/awesome-RLVR`,GitHub 榜单,RLVR 论文全集（2026-05 一次补 135 篇）,按会议分栏，不按谱系；RLVR 内部无父子关系标注
+`HHHHHejia/Awesome-AgenticLLM-RL-Papers`,综述 2509.02547 的官方 repo（TMLR 2026，Survey Certification）,有一张 PPO/DPO/GRPO 三族的方法对照表（Clip / KL / 机制 / 信号）,**表格把 GRPO 的链接指向 2501.12948（R1），而 GRPO 提出于 2402.03300（DeepSeekMath）；照抄会把出处写错**
+`liushunyu/awesome-direct-preference-optimization`,综述 2503.11701 的配套 repo,DPO 变体的四维 taxonomy（数据/框架/约束/模型属性）,只覆盖离线轴，且表格只印标题与 venue，不印编号
+`Jiaaqiliu/Awesome-RL-Reasoning-LMs`,GitHub 榜单,GRPO 变体索引较全，带编号,编号质量参差，需逐篇复核
+`zhanglpg` gist《The Lineage of RL Optimization Algorithms for LLMs》,个人 gist（2026-07-19）,"唯一一份现成的""族谱""写法，结构与本文接近",个人整理、无同行评议，节点少，不能当引用源
+**2606.16733**《A First-Principles Derivation of LLM Policy Optimization》,arXiv 综述（2026-06）,**本文双轴框架的正式出处**：轨迹侧 \(p_\theta(\tau)\) + 奖励侧 \(R(\tau)\)；Figure 1 已画出从 J(θ) 到 GRPO 再到 post-GRPO 的扇面,"明确把 DPO 列为""边界情形""，不做展开；Agentic 与 OPD 只给结构不给清单"
+2407.16216 v4,综述（v1 2024-07 原名不同，v4 2026-05）,PPO/GRPO 算法级七维对照表（IS / Clip / Reward / Baseline / Adv Norm / Length Norm / KL / Entropy）,变体覆盖偏旧，2026 年新增节点基本没有
+2507.04136,PPO/GRPO 变体综述（ACM TIST 2026 接收）,变体分类学与实验对照,同样停在 2025 年中
+2410.15595 v4,DPO 综述（TPAMI 2026 接收）,六个 RQ 分组 + 目标函数对照表；参考文献表**印 arXiv 编号**,只覆盖离线轴
+2503.11701,DPO 综述（仅 v1）,四维 taxonomy,参考文献表只印标题与 venue；无 venue、仅 v1
+代码库,verl / OpenRLHF / AReaL / open-r1 / TinyZero,"实现侧的真实算法开关，可核对""论文里的公式是否真被实现""",不是文献

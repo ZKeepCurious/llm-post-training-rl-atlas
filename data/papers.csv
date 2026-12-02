@@ -1,0 +1,111 @@
+arxiv,title,year,read,note
+1502.05477,Trust Region Policy Optimization,2015,full-text,notes/1502.05477.md
+1506.02438,High-Dimensional Continuous Control Using Generalized Advantage Estimation,2015,full-text,notes/1506.02438.md
+1707.06347,Proximal Policy Optimization Algorithms,2017,full-text,notes/1707.06347.md
+1909.08593,Fine-Tuning Language Models from Human Preferences,2019,full-text,notes/1909.08593.md
+2009.01325,Learning to summarize from human feedback,2020,full-text,notes/2009.01325.md
+2112.09332,WebGPT: Browser-assisted question-answering with human feedback,2021,full-text,notes/2112.09332.md
+2203.02155,Training language models to follow instructions with human feedback,2022,full-text,notes/2203.02155.md
+2204.05862,Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback,2022,full-text,notes/2204.05862.md
+2212.08073,Constitutional AI: Harmlessness from AI Feedback,2022,full-text,notes/2212.08073.md
+2304.05302,RRHF: Rank Responses to Align Language Models with Human Feedback without tears,2023,full-text,notes/2304.05302.md
+2305.10425,SLiC-HF: Sequence Likelihood Calibration with Human Feedback,2023,full-text,notes/2305.10425.md
+2305.18290,Direct Preference Optimization: Your Language Model is Secretly a Reward Model,2023,full-text,notes/2305.18290.md
+2305.20050,Let&#39;s Verify Step by Step,2023,full-text,notes/2305.20050.md
+2310.03708,Beyond One-Preference-Fits-All Alignment: Multi-Objective Direct Preference Optimization,2023,full-text,notes/2310.03708.md
+2310.10505,"ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models",2023,full-text,notes/2310.10505.md
+2310.12036,A General Theoretical Paradigm to Understand Learning from Human Preferences,2023,full-text,notes/2310.12036.md
+2312.02554,ULMA: Unified Language Model Alignment with Human Demonstration and Point-wise Preference,2023,full-text,notes/2312.02554.md
+2312.08935,Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations,2023,full-text,notes/2312.08935.md
+2401.01335,Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models,2024,full-text,notes/2401.01335.md
+2401.06838,MAPO: Advancing Multilingual Reasoning through Multilingual Alignment-as-Preference Optimization,2024,full-text,notes/2401.06838.md
+2401.08417,Contrastive Preference Optimization: Pushing the Boundaries of LLM Performance in Machine Translation,2024,full-text,notes/2401.08417.md
+2401.10020,Self-Rewarding Language Models,2024,full-text,notes/2401.10020.md
+2402.00856,Towards Efficient Exact Optimization of Language Model Alignment,2024,full-text,notes/2402.00856.md
+2402.01306,KTO: Model Alignment as Prospect Theoretic Optimization,2024,full-text,notes/2402.01306.md
+2402.01878,LiPO: Listwise Preference Optimization through Learning-to-Rank,2024,full-text,notes/2402.01878.md
+2402.03300,DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models,2024,full-text,notes/2402.03300.md
+2402.04792,Direct Language Model Alignment from Online AI Feedback,2024,full-text,notes/2402.04792.md
+2402.05749,Generalized Preference Optimization: A Unified Approach to Offline Alignment,2024,full-text,notes/2402.05749.md
+2402.13228,Smaug: Fixing Failure Modes of Preference Optimisation with DPO-Positive,2024,full-text,notes/2402.13228.md
+2402.14740,Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs,2024,full-text,notes/2402.14740.md
+2403.00409,Provably Robust DPO: Aligning Language Models with Noisy Feedback,2024,full-text,notes/2403.00409.md
+2403.03419,Negating Negatives: Alignment with Human Negative Samples via Distributional Dispreference Optimization,2024,full-text,notes/2403.03419.md
+2403.07691,ORPO: Monolithic Preference Optimization without Reference Model,2024,full-text,notes/2403.07691.md
+2403.19159,Disentangling Length from Quality in Direct Preference Optimization,2024,full-text,notes/2403.19159.md
+2404.04656,Binary Classifier Optimization for Large Language Model Alignment,2024,full-text,notes/2404.04656.md
+2404.05868,Negative Preference Optimization: From Catastrophic Collapse to Effective Unlearning,2024,full-text,notes/2404.05868.md
+2404.09656,Learn Your Reference Model for Real Good Alignment,2024,full-text,notes/2404.09656.md
+2404.19733,Iterative Reasoning Preference Optimization,2024,full-text,notes/2404.19733.md
+2405.00451,Monte Carlo Tree Search Boosts Reasoning via Iterative Preference Learning,2024,full-text,notes/2405.00451.md
+2405.01511,D2PO: Discriminator-Guided DPO with Response Evaluation Models,2024,full-text,notes/2405.01511.md
+2405.12739,SPO: Multi-Dimensional Preference Sequential Alignment With Implicit Reward Modeling,2024,full-text,notes/2405.12739.md
+2405.13516,LIRE: listwise reward enhancement for preference alignment,2024,full-text,notes/2405.13516.md
+2405.14734,SimPO: Simple Preference Optimization with a Reference-Free Reward,2024,full-text,notes/2405.14734.md
+2405.19320,Value-Incentivized Preference Optimization: A Unified Approach to Online and Offline RLHF,2024,full-text,notes/2405.19320.md
+2406.01660,Self-Improving Robust Preference Optimization,2024,full-text,notes/2406.01660.md
+2406.05534,Online DPO: Online Direct Preference Optimization with Fast-Slow Chasing,2024,full-text,notes/2406.05534.md
+2406.09136,Chain of Preference Optimization: Improving Chain-of-Thought Reasoning in LLMs,2024,full-text,notes/2406.09136.md
+2406.10957,Eliminating Biased Length Reliance of Direct Preference Optimization via Down-Sampled KL Divergence,2024,full-text,notes/2406.10957.md
+2406.11839,mDPO: Conditional Preference Optimization for Multimodal Large Language Models,2024,full-text,notes/2406.11839.md
+2406.18629,Step-DPO: Step-wise Preference Optimization for Long-chain Reasoning of LLMs,2024,full-text,notes/2406.18629.md
+2407.08639,$β$-DPO: Direct Preference Optimization with Dynamic $β$,2024,full-text,notes/2407.08639.md
+2408.07471,Bridging and Modeling Correlations in Pairwise Data for Direct Preference Optimization,2024,full-text,notes/2408.07471.md
+2408.16090,EPO: Hierarchical LLM Agents with Environment Preference Optimization,2024,full-text,notes/2408.16090.md
+2409.02392,Building Math Agents with Multi-Turn Iterative Preference Learning,2024,full-text,notes/2409.02392.md
+2409.06411,Length Desensitization in Direct Preference Optimization,2024,full-text,notes/2409.06411.md
+2409.06957,Policy Filtration for RLHF to Mitigate Noise in Reward Models,2024,full-text,notes/2409.06957.md
+2409.17431,On Extending Direct Preference Optimization to Accommodate Ties,2024,full-text,notes/2409.17431.md
+2410.01679,VinePPO: Refining Credit Assignment in RL Training of LLMs,2024,full-text,notes/2410.01679.md
+2410.04350,TIS-DPO: Token-level Importance Sampling for Direct Preference Optimization With Estimated Weights,2024,full-text,notes/2410.04350.md
+2410.05102,SparsePO: Controlling Preference Alignment of LLMs via Sparse Token Masks,2024,full-text,notes/2410.05102.md
+2410.07163,Simplicity Prevails: Rethinking Negative Preference Optimization for LLM Unlearning,2024,full-text,notes/2410.07163.md
+2411.06208,IOPO: Empowering LLMs with Complex Instruction Following via Input-Output Preference Optimization,2024,full-text,notes/2411.06208.md
+2411.15124,Tulu 3: Pushing Frontiers in Open Language Model Post-Training,2024,full-text,notes/2411.15124.md
+2411.19943,Critical Tokens Matter: Token-Level Contrastive Estimation Enhances LLM&#39;s Reasoning Capability,2024,full-text,notes/2411.19943.md
+2412.09544,Sail into the Headwind: Alignment via Robust Rewards and Dynamic Labels against Reward Hacking,2024,full-text,notes/2412.09544.md
+2412.10616,Hybrid Preference Optimization for Alignment: Provably Faster Convergence Rates by Combining Offline Preferences with Online Exploration,2024,full-text,notes/2412.10616.md
+2412.14516,Cal-DPO: Calibrated Direct Preference Optimization for Language Model Alignment,2024,full-text,notes/2412.14516.md
+2501.01821,SDPO: Segment-Level Direct Preference Optimization for Social Agents,2025,full-text,notes/2501.01821.md
+2501.03262,REINFORCE++: Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization,2025,full-text,notes/2501.03262.md
+2501.12948,DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning,2025,full-text,notes/2501.12948.md
+2502.00883,SimPER: A Minimalist Approach to Preference Alignment without Hyperparameters,2025,full-text,notes/2502.00883.md
+2502.01600,Reinforcement Learning for Long-Horizon Interactive LLM Agents,2025,full-text,notes/2502.01600.md
+2502.18449,SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution,2025,full-text,notes/2502.18449.md
+2503.01491,What&#39;s Behind PPO&#39;s Collapse in Long-CoT? Value Optimization Holds the Secret,2025,full-text,notes/2503.01491.md
+2503.14476,DAPO: An Open-Source LLM Reinforcement Learning System at Scale,2025,full-text,notes/2503.14476.md
+2503.20783,Understanding R1-Zero-Like Training: A Critical Perspective,2025,full-text,notes/2503.20783.md
+2504.05118,VAPO: Efficient and Reliable Reinforcement Learning for Advanced Reasoning Tasks,2025,full-text,notes/2504.05118.md
+2504.14945,Learning to Reason under Off-Policy Guidance,2025,full-text,notes/2504.14945.md
+2504.20073,RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning,2025,full-text,notes/2504.20073.md
+2505.10978,Group-in-Group Policy Optimization for LLM Agent Training,2025,full-text,notes/2505.10978.md
+2505.16826,KTAE: A Model-Free Algorithm to Key-Tokens Advantage Estimation in Mathematical Reasoning,2025,full-text,notes/2505.16826.md
+2505.20065,SafeDPO: A Simple Approach to Direct Preference Optimization with Enhanced Safety,2025,full-text,notes/2505.20065.md
+2505.24864,ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models,2025,full-text,notes/2505.24864.md
+2506.01347,The Surprising Effectiveness of Negative Reinforcement in LLM Reasoning,2025,full-text,notes/2506.01347.md
+2506.02177,Act Only When It Pays: Efficient Reinforcement Learning for LLM Reasoning via Selective Rollouts,2025,full-text,notes/2506.02177.md
+2506.13585,MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention,2025,full-text,notes/2506.13585.md
+2507.06448,Perception-Aware Policy Optimization for Multimodal Reasoning,2025,full-text,notes/2507.06448.md
+2507.10628,GHPO: Adaptive Guidance for Stable and Efficient LLM Reinforcement Learning,2025,full-text,notes/2507.10628.md
+2507.18071,Group Sequence Policy Optimization,2025,full-text,notes/2507.18071.md
+2507.19849,Agentic Reinforced Policy Optimization,2025,full-text,notes/2507.19849.md
+2507.20673,Geometric-Mean Policy Optimization,2025,full-text,notes/2507.20673.md
+2507.21848,EDGE-GRPO: Entropy-Driven GRPO with Guided Error Correction for Advantage Diversity,2025,full-text,notes/2507.21848.md
+2508.05170,ReCode: Reinforcing Code Generation with Reasoning-Process Rewards,2025,full-text,notes/2508.05170.md
+2508.10751,Pass@k Training for Adaptively Balancing Exploration and Exploitation of Large Reasoning Models,2025,full-text,notes/2508.10751.md
+2508.11408,On-Policy RL Meets Off-Policy Experts: Harmonizing Supervised Fine-Tuning and Reinforcement Learning via Dynamic Weighting,2025,full-text,notes/2508.11408.md
+2508.13755,Depth-Breadth Synergy in RLVR: Unlocking LLM Reasoning Gains with Adaptive Exploration,2025,full-text,notes/2508.13755.md
+2508.17445,TreePO: Bridging the Gap of Policy Optimization and Efficacy and Inference Efficiency with Heuristic Tree-based Modeling,2025,full-text,notes/2508.17445.md
+2508.19201,Understanding Tool-Integrated Reasoning,2025,full-text,notes/2508.19201.md
+2510.15862,Rethinking the Design of Reinforcement Learning-Based Deep Research Agents,2025,full-text,notes/2510.15862.md
+2511.03710,Shrinking the Variance: Shrinkage Baselines for Reinforcement Learning with Verifiable Rewards,2025,full-text,notes/2511.03710.md
+2511.20347,Soft Adaptive Policy Optimization,2025,full-text,notes/2511.20347.md
+2511.22177,Designing Instance-Level Sampling Schedules via REINFORCE with James-Stein Shrinkage,2025,full-text,notes/2511.22177.md
+2602.04380,Beyond KL Divergence: Policy Optimization with Flexible Bregman Divergences for LLM Reasoning,2026,full-text,notes/2602.04380.md
+2602.09000,iGRPO: Self-Feedback-Driven LLM Reasoning,2026,full-text,notes/2602.09000.md
+2603.18756,Are complicated loss functions necessary for teaching LLMs to reason?,2026,full-text,notes/2603.18756.md
+2603.19835,FIPO: Eliciting Deep Reasoning with Future-KL Influenced Policy Optimization,2026,full-text,notes/2603.19835.md
+2606.08346,CATPO: Critique-Augmented Tree Policy Optimization,2026,full-text,notes/2606.08346.md
+2606.09821,Rethinking the Divergence Regularization in LLM RL,2026,full-text,notes/2606.09821.md
+2608.19842,SAPO: Single-Rollout Autoregressive Policy Optimization for Agentic Reinforcement Learning,2026,full-text,notes/2608.19842.md
+2610.13015,Generalized Proximal Policy Optimization: Unifying LLM RL Algorithms from the Perspective of Divergence,2026,full-text,notes/2610.13015.md

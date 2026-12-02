@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="716" viewBox="0 0 1540 716">
+  <rect x="0" y="0" width="1540" height="716" fill="#ffffff"/>
+  <text x="36" y="52" font-family="Noto Sans CJK SC" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" opacity="1">图 6　DPO 省掉了什么：两条管线的逐段对照</text>
+  <text x="36" y="78" font-family="Noto Sans CJK SC" font-size="12.5" fill="#6b7785" text-anchor="start" opacity="1">上排是 DPO 批评的那条管线，下排是它自己。注意不是“模型更少”这么简单——省掉的是三段之间的闭环，代价写在最后一格。</text>
+  <text x="60" y="172" font-family="Noto Sans CJK SC" font-size="12.5" fill="#2f5597" font-weight="700" text-anchor="start" opacity="1">RLHF：三段式（InstructGPT 2022）</text>
+  <text x="60" y="428" font-family="Noto Sans CJK SC" font-size="12.5" fill="#c55a11" font-weight="700" text-anchor="start" opacity="1">DPO：单阶段（2023）</text>
+  <rect x="76" y="190" width="420" height="116" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="88" y="235.625" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">① SFT</text>
+  <text x="88" y="251.575" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">用示范数据做指令微调</text>
+  <text x="88" y="267.525" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">产出：一个会听指令的策略</text>
+  <path d="M 496 248 L 556 248" fill="none" stroke="#2f5597" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M 556 248 L 549.0 251.8 L 549.0 244.2 Z" fill="#2f5597" stroke="none"/>
+  <rect x="576" y="190" width="420" height="116" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="588" y="235.625" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">② 奖励模型 RM</text>
+  <text x="588" y="251.575" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">用成对偏好训练打分器</text>
+  <text x="588" y="267.525" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">产出：一个可微的奖励函数</text>
+  <path d="M 996 248 L 1056 248" fill="none" stroke="#2f5597" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M 1056 248 L 1049.0 251.8 L 1049.0 244.2 Z" fill="#2f5597" stroke="none"/>
+  <rect x="1076" y="190" width="420" height="116" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="1088" y="235.625" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">③ PPO 微调</text>
+  <text x="1088" y="251.575" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">在线采样 → RM 打分 → 策略更新</text>
+  <text x="1088" y="267.525" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">常驻：策略、参考、奖励、价值 四个模型</text>
+  <text x="980" y="336" font-family="Noto Sans CJK SC" font-size="10" fill="#6b7785" text-anchor="start" opacity="1">三段串行：后一段依赖前一段的产出，任一段改写都要重跑</text>
+  <rect x="76" y="452" width="1420" height="116" rx="7" fill="#fbe5d6" stroke="#c55a11" stroke-width="1.2"/>
+  <text x="88" y="497.625" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">单阶段：直接用偏好对优化策略</text>
+  <text x="88" y="513.575" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">策略 π_θ 与参考 π_ref 同时驻留；损失是一个二分类（sigmoid）形式的分类损失</text>
+  <text x="88" y="529.525" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">产出：对齐后的策略，不需要奖励模型，也没有采样循环</text>
+  <line x1="1012" y1="470" x2="1012" y2="556" stroke="#e0b39a" stroke-width="1"/>
+  <text x="1032" y="476" font-family="Noto Sans CJK SC" font-size="11" fill="#c55a11" font-weight="700" text-anchor="start" opacity="1">常驻 2 个模型（策略 + 参考）</text>
+  <text x="1032" y="500" font-family="Noto Sans CJK SC" font-size="10.5" fill="#4a5866" text-anchor="start" opacity="1">没有在线采样循环</text>
+  <text x="1032" y="522" font-family="Noto Sans CJK SC" font-size="10.5" fill="#4a5866" text-anchor="start" opacity="1">没有奖励模型，也没有价值网络</text>
+  <path d="M 496 330 L 496 446" fill="none" stroke="#c55a11" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <path d="M 496 446 L 492.1 439.0 L 499.9 439.0 Z" fill="#c55a11" stroke="none"/>
+  <text x="512" y="386" font-family="Noto Sans CJK SC" font-size="10.5" fill="#c55a11" text-anchor="start" opacity="1">DPO 的出发点：把 ②③ 两步合成一步</text>
+  <rect x="76" y="640" width="1400" height="56" rx="7" fill="#fce8e6" stroke="#a61e1e" stroke-width="1.2"/>
+  <text x="88" y="659.0" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">省下的每一件都要付账：没有在线采样，偏好数据就永远落后于当前策略——分布偏移，这是 B4 在线化整群存在的理由。</text>
+</svg>

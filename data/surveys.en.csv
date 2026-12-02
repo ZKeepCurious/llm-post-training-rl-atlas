@@ -1,0 +1,14 @@
+resource,type,usable,not_usable
+`0xadvait/awesome-post-training`,GitHub list (2026-07 edition),7 taxonomy lanes + a 2017-2026 decade timeline + a 13-chapter visual handbook,"Self-described ""0 release-accepted claims""; a build, not a census; only 44 papers"
+`opendilab/awesome-RLHF`,GitHub list,Index of early RLHF papers and frameworks,No genealogy structure; keyword tags only
+`opendilab/awesome-RLVR`,GitHub list,Near-complete RLVR paper collection (135 added in one 2026-05 batch),"Organized by venue, not genealogy; no parent-child relations within RLVR"
+`HHHHHejia/Awesome-AgenticLLM-RL-Papers`,"Official repo of survey 2509.02547 (TMLR 2026, Survey Certification)",A PPO/DPO/GRPO three-family method comparison table (Clip / KL / mechanism / signal),"**The table links GRPO to 2501.12948 (R1), but GRPO was proposed in 2402.03300 (DeepSeekMath); copying it misattributes the source**"
+`liushunyu/awesome-direct-preference-optimization`,Companion repo of survey 2503.11701,Four-dimensional taxonomy of DPO variants (data / framework / constraints / model properties),"Covers only the offline axis; tables print titles and venues, not arXiv ids"
+`Jiaaqiliu/Awesome-RL-Reasoning-LMs`,GitHub list,Fairly complete GRPO-variant index with ids,Id quality is uneven; needs per-paper rechecking
+"`zhanglpg` gist ""The Lineage of RL Optimization Algorithms for LLMs""",Personal gist (2026-07-19),"The only ready-made ""family tree"" write-up, structurally close to this atlas","Personal compilation, no peer review, few nodes; not a citable source"
+"**2606.16733** ""A First-Principles Derivation of LLM Policy Optimization""",arXiv survey (2026-06),**The formal source of this atlas's two-axis framework**: trajectory side $p_\theta(\tau)$ + reward side $R(\tau)$; its Figure 1 already draws the fan from J(theta) to GRPO to post-GRPO,Explicitly treats DPO as a boundary case without expansion; Agentic and OPD get structure but no lists
+2407.16216 v4,"Survey (v1 2024-07 under a different title, v4 2026-05)",Algorithm-level PPO/GRPO comparison across seven dimensions (IS / Clip / Reward / Baseline / Adv Norm / Length Norm / KL / Entropy),Variant coverage is dated; almost no 2026 nodes
+2507.04136,PPO/GRPO variant survey (accepted to ACM TIST 2026),Variant taxonomy and experimental comparison,Also stops at mid-2025
+2410.15595 v4,DPO survey (accepted to TPAMI 2026),Six RQ groups + objective-function comparison table; the reference list **prints arXiv ids**,Covers only the offline axis
+2503.11701,DPO survey (v1 only),Four-dimensional taxonomy,"Reference list prints only titles and venues; no venue, v1 only"
+Codebases,verl / OpenRLHF / AReaL / open-r1 / TinyZero,Real algorithm switches on the implementation side; can check whether the paper's formula is actually implemented,Not literature

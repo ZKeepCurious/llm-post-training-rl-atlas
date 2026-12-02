@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1180" viewBox="0 0 1680 1180">
+  <rect x="0" y="0" width="1680" height="1180" fill="#ffffff"/>
+  <text x="36" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" opacity="1">Fig 1  Genealogy: one objective, three lines</text>
+  <text x="36" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#6b7785" text-anchor="start" opacity="1">Three columns are the three lines; vertical is time and causality; dashed lines are cross-line migrations. All three start from the single objective on top.</text>
+  <rect x="70" y="130" width="1510" height="54" rx="7" fill="#d9e2f3" stroke="#1f3864" stroke-width="1.2"/>
+  <text x="82" y="150.5" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">One objective  J(θ) = E[R(τ)]   All three lines change different factors of the same equation: how p_θ is estimated, where R comes from, where constraints are added</text>
+  <path d="M 250 184 L 250 236" fill="none" stroke="#38761d" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 250 236 L 246.2 229.0 L 253.8 229.0 Z" fill="#38761d" stroke="none"/>
+  <path d="M 540 184 L 540 236" fill="none" stroke="#1f3864" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 540 236 L 536.1 229.0 L 543.9 229.0 Z" fill="#1f3864" stroke="none"/>
+  <path d="M 1400 184 L 1400 236" fill="none" stroke="#c55a11" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 1400 236 L 1396.2 229.0 L 1403.8 229.0 Z" fill="#c55a11" stroke="none"/>
+  <text x="70" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#38761d" font-weight="700" text-anchor="start" opacity="1">Line 3 · Rejection sampling &amp; expert iteration</text>
+  <text x="554" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2f5597" font-weight="700" text-anchor="start" opacity="1">Line 1 · On-policy RL: trust region to critic-free</text>
+  <text x="1180" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#c55a11" font-weight="700" text-anchor="start" opacity="1">Line 2 · Bypassing RL: offline preference optimization</text>
+  <rect x="70" y="260" width="372" height="160" rx="7" fill="#e2efda" stroke="#38761d" stroke-width="1.2"/>
+  <text x="82" y="327.625" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">STaR 2022 · RFT · RAFT</text>
+  <text x="82" y="343.575" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Bootstrap: learn only samples the model got right</text>
+  <text x="82" y="359.525" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Rejection sampling becomes training signal, no critic</text>
+  <rect x="70" y="500" width="372" height="160" rx="7" fill="#e2efda" stroke="#38761d" stroke-width="1.2"/>
+  <text x="82" y="567.625" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">ReST 2023 (anchor of this line)</text>
+  <text x="82" y="583.575" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Growing-batch self-training: sampling decoupled</text>
+  <text x="82" y="599.525" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">from learning; iterate a fixed dataset, no online cost</text>
+  <rect x="70" y="740" width="372" height="150" rx="7" fill="#e2efda" stroke="#38761d" stroke-width="1.2"/>
+  <text x="82" y="794.65" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">Tree-search lattice: sampling becomes search</text>
+  <text x="82" y="810.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">ReST-MCTS* · LATS · rStar-Math</text>
+  <text x="82" y="826.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">TreeRL · Tree-GRPO</text>
+  <text x="82" y="842.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Same line: &#x27;more samples&#x27; -&gt; &#x27;value-guided search&#x27;</text>
+  <path d="M 256.0 420 L 256.0 500" fill="none" stroke="#38761d" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 256.0 500 L 252.2 493.0 L 259.9 493.0 Z" fill="#38761d" stroke="none"/>
+  <path d="M 256.0 660 L 256.0 740" fill="none" stroke="#38761d" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 256.0 740 L 252.2 733.0 L 259.9 733.0 Z" fill="#38761d" stroke="none"/>
+  <rect x="554" y="236" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="566" y="269.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">REINFORCE 1992</text>
+  <text x="566" y="285.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Log-derivative trick makes reward usable; variance grows with sequence length</text>
+  <rect x="554" y="324" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="566" y="357.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">Baseline · Actor-Critic · GAE</text>
+  <text x="566" y="373.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Value baseline cuts variance: expectation unchanged, only the correlated term removed</text>
+  <rect x="554" y="412" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="566" y="445.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">TRPO 2015</text>
+  <text x="566" y="461.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Trust region guarantees monotonic improvement; cost: second-order info and line search</text>
+  <rect x="554" y="500" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="566" y="533.5999999999999" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">PPO 2017</text>
+  <text x="566" y="549.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">clip replaces the KL constraint with a first-order approximation: one per-token min</text>
+  <rect x="554" y="588" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="566" y="621.5999999999999" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">Ziegler 2019</text>
+  <text x="566" y="637.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">RM + PPO enter language models: reward shifts from environment constant to learned preference</text>
+  <rect x="554" y="676" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="566" y="709.5999999999999" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">Stiennon 2020</text>
+  <text x="566" y="725.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">KL penalty enters the objective: deviation from the reference model is explicitly priced</text>
+  <rect x="554" y="764" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="566" y="797.5999999999999" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">InstructGPT 2022</text>
+  <text x="566" y="813.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">SFT -&gt; RM -&gt; PPO three-stage pipeline set; the industry standard and target of later critiques</text>
+  <rect x="554" y="852" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="566" y="885.5999999999999" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">ReMax 2023</text>
+  <text x="566" y="901.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Replace the critic: the greedy-decode reward of the same sample serves as baseline</text>
+  <rect x="554" y="940" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
+  <text x="566" y="973.5999999999999" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">RLOO 2024</text>
+  <text x="566" y="989.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Leave-one-out mean of k samples as baseline: unbiased, converges as k grows</text>
+  <rect x="554" y="1028" width="562" height="76" rx="7" fill="#d9e2f3" stroke="#1f3864" stroke-width="1.2"/>
+  <text x="566" y="1061.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">GRPO 2024</text>
+  <text x="566" y="1077.55" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Group mean and std replace the value network, keeping PPO&#x27;s clip; the 2025 default</text>
+  <path d="M 835.0 312 L 835.0 324" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 835.0 324 L 831.1 317.0 L 838.9 317.0 Z" fill="#2f5597" stroke="none"/>
+  <path d="M 835.0 400 L 835.0 412" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 835.0 412 L 831.1 405.0 L 838.9 405.0 Z" fill="#2f5597" stroke="none"/>
+  <path d="M 835.0 488 L 835.0 500" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 835.0 500 L 831.1 493.0 L 838.9 493.0 Z" fill="#2f5597" stroke="none"/>
+  <path d="M 835.0 576 L 835.0 588" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 835.0 588 L 831.1 581.0 L 838.9 581.0 Z" fill="#2f5597" stroke="none"/>
+  <path d="M 835.0 664 L 835.0 676" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 835.0 676 L 831.1 669.0 L 838.9 669.0 Z" fill="#2f5597" stroke="none"/>
+  <path d="M 835.0 752 L 835.0 764" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 835.0 764 L 831.1 757.0 L 838.9 757.0 Z" fill="#2f5597" stroke="none"/>
+  <path d="M 835.0 840 L 835.0 852" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 835.0 852 L 831.1 845.0 L 838.9 845.0 Z" fill="#2f5597" stroke="none"/>
+  <path d="M 835.0 928 L 835.0 940" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 835.0 940 L 831.1 933.0 L 838.9 933.0 Z" fill="#2f5597" stroke="none"/>
+  <path d="M 835.0 1016 L 835.0 1028" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 835.0 1028 L 831.1 1021.0 L 838.9 1021.0 Z" fill="#2f5597" stroke="none"/>
+  <rect x="1180" y="236" width="460" height="104" rx="7" fill="#fbe5d6" stroke="#c55a11" stroke-width="1.2"/>
+  <text x="1192" y="275.625" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">DPO 2023</text>
+  <text x="1192" y="291.575" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Closed-form reparameterization: eliminates the entire RL loop</text>
+  <text x="1192" y="307.525" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">Cost: distribution shift — preference data always lags the policy</text>
+  <path d="M 1400 340 L 1400 372" fill="none" stroke="#c55a11" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 1400 372 L 1396.2 365.0 L 1403.8 365.0 Z" fill="#c55a11" stroke="none"/>
+  <rect x="1156" y="372" width="484" height="470" rx="10" fill="none" stroke="#c55a11" stroke-width="1.1" stroke-dasharray="6 4"/>
+  <text x="1170" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#c55a11" font-weight="700" text-anchor="start" opacity="1">B1–B6: six degrees of freedom (Chapter 4)</text>
+  <rect x="1180" y="410" width="460" height="60" rx="4" fill="#fdf3ec"/>
+  <text x="1192" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B1 Objective shape</text>
+  <text x="1192" y="472" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">Margin enters the loss directly, no sigmoid</text>
+  <rect x="1180" y="482" width="460" height="60" rx="4" fill="#fdf3ec"/>
+  <text x="1192" y="524" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B2 Reference model</text>
+  <text x="1192" y="544" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">ORPO · SimPO: drop the reference model or reshape it</text>
+  <rect x="1180" y="554" width="460" height="60" rx="4" fill="#fdf3ec"/>
+  <text x="1192" y="596" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B3 Feedback granularity</text>
+  <text x="1192" y="616" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">LiPO etc.: from pairwise to listwise</text>
+  <rect x="1180" y="626" width="460" height="60" rx="4" fill="#fdf3ec"/>
+  <text x="1192" y="668" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B4 Going online</text>
+  <text x="1192" y="688" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">Self-Rewarding · SPIN: data becomes current-policy output</text>
+  <rect x="1180" y="698" width="460" height="60" rx="4" fill="#fdf3ec"/>
+  <text x="1192" y="740" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B5 Length</text>
+  <text x="1192" y="760" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">R-DPO · SimPO: length or mean written into the objective</text>
+  <rect x="1180" y="770" width="460" height="60" rx="4" fill="#fdf3ec"/>
+  <text x="1192" y="812" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B6 Multi-objective &amp; robustness</text>
+  <text x="1192" y="832" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">MODPO etc.: preference is not a single scalar</text>
+  <path d="M 1116 500 L 1146 500 L 1146 288 L 1180 288" fill="none" stroke="#c55a11" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <path d="M 1180 288 L 1173.0 291.9 L 1173.0 284.1 Z" fill="#c55a11" stroke="none"/>
+  <path d="M 442 815 L 500 815 L 500 1066 L 554 1066" fill="none" stroke="#38761d" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <path d="M 554 1066 L 547.0 1069.8 L 547.0 1062.2 Z" fill="#38761d" stroke="none"/>
+  <text x="452" y="962" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#38761d" text-anchor="middle" opacity="1">Rule-reward cold start (RLVR)</text>
+  <path d="M 1180 696 L 1128 696 L 1128 1066 L 1116 1066" fill="none" stroke="#c55a11" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <path d="M 1116 1066 L 1123.0 1062.2 L 1123.0 1069.8 Z" fill="#c55a11" stroke="none"/>
+  <text x="1146" y="900" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#c55a11" text-anchor="start" opacity="1">Going online returns to sampling</text>
+</svg>
