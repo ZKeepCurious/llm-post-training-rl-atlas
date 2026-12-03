@@ -30,16 +30,18 @@
 
 ## 改数据与改图
 
-`README.md`（英文主版）由 `scripts/gen_readme_en.py` 从 `data/*.en.csv` 生成，`README.zh.md`（中文）由 `scripts/gen_readme.py` 从 `data/*.csv` 生成，**不要手改 README 的表格**：改 CSV，再重跑。
+`README.md`（英文主版）与 `README.zh.md`（中文）里的表格，分别从 `data/*.en.csv` 与 `data/*.csv` 渲染而来，**不要手改 README 的表格**：改 CSV。表格之外的行文可以直接改，不受此限。
 
-`data/*.csv` 由 `scripts/build_data.py` 从长文源文档（`docs/genealogy.md`，按约定不随本仓库发布）抽取。若你只改 CSV，请在 PR 描述里写明依据的论文与段落；若想整表重抽，用 `ATLAS_SRC=/path/to/genealogy.md python3 scripts/build_data.py` 指向源文档运行。
+数据最初由维护者从一份长文谱系文档抽取，抽取工具与源文档不随仓库发布。贡献者只需改 CSV，并在 PR 描述里写明依据的论文与段落（第几节、公式位置或页码）。
 
-图同理：改 `figures/src/figN.py` 后重新生成 SVG/PNG，不要直接编辑 SVG。
+图以 `figures/` 下的 SVG、PNG 与 drawio 三种形态为准，改图请三者一同替换；只改 PNG 的补丁不接，矢量源请一并提交。
 
 ## 提交前自查
 
-```bash
-python3 scripts/check_ids.py
-```
+开 PR 前逐条对一遍：
 
-校验通过、且 diff 只包含你声称改动的那几条，再开 PR。`build_data.py` 仅供维护者整表重抽（需要未发布的源文档，见上节），贡献者改 CSV 不需要跑它。
+- 新增编号是 11 位 arXiv 形式（`YYMM.NNNNN`）；确实无编号的写 `无`，无公式位置的长尾方法标 `尾`。
+- 每条 delta 一句话，落在机制上，含代价。
+- `git diff` 里只有你声称改动的那几行。
+
+字段含义与判定口径见 [`data/schema.md`](data/schema.md)。

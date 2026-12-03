@@ -4,3 +4,14 @@ raw/
 __pycache__/
 .DS_Store
 README.html
+
+# 维护者的本地构建脚本与作图源码，不随仓库发布
+scripts/
+figures/src/
+
+# AI 编辑器会话与索引配置
+.specstory/
+.cursorindexingignore
+
+# 本地工作目录（备份、核验产物）
+work/
