@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2070" height="578" viewBox="0 0 2070 578" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <rect width="2070" height="578" fill="#ffffff"/>
+  <defs><marker id="ah8e9bab" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8e9bab"/></marker><marker id="ahc55a11" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#c55a11"/></marker><marker id="ah2f5597" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2f5597"/></marker><marker id="aha61e1e" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a61e1e"/></marker></defs>
+  <text x="36" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Fig 2  Seven stages, three swing-backs</text>
+  <text x="36" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#6b7785" text-anchor="start" dominant-baseline="central">The horizontal axis is time. Each stage records two things only: where this step failed, and what was traded back for it. The dashed U-shaped arcs are swing-backs — a deleted component that became necessary again once the task distribution shifted.</text>
+  <rect x="36" y="96" width="14" height="12" rx="2" fill="#e8eef7" stroke="#2f5597" stroke-width="1"/>
+  <text x="56" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">Line 1 · on-policy RL</text>
+  <rect x="185" y="96" width="14" height="12" rx="2" fill="#fbe5d6" stroke="#c55a11" stroke-width="1"/>
+  <text x="205" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">Line 2 · offline preference</text>
+  <rect x="360" y="96" width="14" height="12" rx="2" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1"/>
+  <text x="380" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">Structural side</text>
+  <text x="162" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5c6b7a" font-weight="700" text-anchor="middle" dominant-baseline="central">2015–2017</text>
+  <rect x="36" y="144" width="252" height="96" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="48" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Failure: step size uncontrolled</text>
+  <text x="48" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Fix: trust region → clip</text>
+  <text x="48" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">TRPO · PPO</text>
+  <text x="453" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5c6b7a" font-weight="700" text-anchor="middle" dominant-baseline="central">2019–2022</text>
+  <rect x="327" y="144" width="252" height="96" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="339" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Failure: reward not differentiable</text>
+  <text x="339" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Fix: RM + PPO, two steps</text>
+  <text x="339" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Ziegler · InstructGPT</text>
+  <text x="744" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5c6b7a" font-weight="700" text-anchor="middle" dominant-baseline="central">2023</text>
+  <rect x="618" y="144" width="252" height="96" rx="8" fill="#fbe5d6" stroke="#c55a11" stroke-width="1.25"/>
+  <text x="630" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Failure: four models resident, online too</text>
+  <text x="630" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">costly</text>
+  <text x="630" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Fix: DPO closed form drops the RL loop</text>
+  <text x="630" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">DPO · six variant groups</text>
+  <text x="1035" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5c6b7a" font-weight="700" text-anchor="middle" dominant-baseline="central">2024</text>
+  <rect x="909" y="144" width="252" height="96" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="921" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Failure: critic memory ≈ the policy model</text>
+  <text x="921" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Fix: group baseline replaces the value net</text>
+  <text x="921" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">ReMax · RLOO · GRPO</text>
+  <text x="1326" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5c6b7a" font-weight="700" text-anchor="middle" dominant-baseline="central">2024.11–2025</text>
+  <rect x="1200" y="144" width="252" height="96" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="1212" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Failure: preferences unverifiable, reward</text>
+  <text x="1212" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">gameable</text>
+  <text x="1212" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Fix: rule reward + R1 scale-up</text>
+  <text x="1212" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">RLVR · DAPO</text>
+  <text x="1617" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5c6b7a" font-weight="700" text-anchor="middle" dominant-baseline="central">2025</text>
+  <rect x="1491" y="144" width="252" height="96" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="1503" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Failure: three statistical flaws inside</text>
+  <text x="1503" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">GRPO</text>
+  <text x="1503" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Fix: clip and normalization patches</text>
+  <text x="1503" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">GSPO · DAPO four patches</text>
+  <text x="1908" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5c6b7a" font-weight="700" text-anchor="middle" dominant-baseline="central">2025–2026</text>
+  <rect x="1782" y="144" width="252" height="96" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="1794" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Failure: credit assignment on long chains,</text>
+  <text x="1794" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">multi-turn</text>
+  <text x="1794" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Fix: value swing-back + structural axis</text>
+  <text x="1794" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">VAPO · StarPO</text>
+  <path d="M 288 192 L 327 192" fill="none" stroke="#8e9bab" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah8e9bab)"/>
+  <path d="M 579 192 L 618 192" fill="none" stroke="#8e9bab" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah8e9bab)"/>
+  <path d="M 870 192 L 909 192" fill="none" stroke="#8e9bab" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah8e9bab)"/>
+  <path d="M 1161 192 L 1200 192" fill="none" stroke="#8e9bab" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah8e9bab)"/>
+  <path d="M 1452 192 L 1491 192" fill="none" stroke="#8e9bab" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah8e9bab)"/>
+  <path d="M 1743 192 L 1782 192" fill="none" stroke="#8e9bab" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah8e9bab)"/>
+  <path d="M 744 240 L 744 280 L 1035 280 L 1035 240" fill="none" stroke="#c55a11" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6 4" marker-end="url(#ahc55a11)"/>
+  <path d="M 1566.6 240 L 1566.6 358 L 1857.6 358 L 1857.6 240" fill="none" stroke="#2f5597" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6 4" marker-end="url(#ah2f5597)"/>
+  <path d="M 1667.4 240 L 1667.4 436 L 1958.4 436 L 1958.4 240" fill="none" stroke="#a61e1e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6 4" marker-end="url(#aha61e1e)"/>
+  <rect x="762.5" y="292" width="254" height="23.4" rx="4" fill="#ffffff"/>
+  <text x="889.5" y="303.7" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#c55a11" text-anchor="middle" dominant-baseline="central">Swing-back 1: DPO loops back to online sampling</text>
+  <rect x="1679.5" y="370" width="166" height="23.4" rx="4" fill="#ffffff"/>
+  <text x="1762.5" y="381.7" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2f5597" text-anchor="middle" dominant-baseline="central">Swing-back 2: the critic returns</text>
+  <rect x="1699.5" y="448" width="126" height="38.8" rx="4" fill="#ffffff"/>
+  <text x="1762.5" y="459.7" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#a61e1e" text-anchor="middle" dominant-baseline="central">Swing-back 3: hard</text>
+  <text x="1762.5" y="475.1" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#a61e1e" text-anchor="middle" dominant-baseline="central">clip → soft trust region</text>
+  <text x="36" y="514.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">What all three share: when a component is deleted, its function does not disappear — it waits for the task distribution to shift, then returns in a costlier form.</text>
+  <text x="36" y="536.8" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7f8c9b" text-anchor="start" dominant-baseline="central">Note: the two arcs leaving the 2025 stage point at the same cell. They change two premises of that period, not one step of one line.</text>
+</svg>

@@ -1,47 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="660" viewBox="0 0 1250 660">
-  <rect x="0" y="0" width="1250" height="660" fill="#ffffff"/>
-  <text x="36" y="52" font-family="Noto Sans CJK SC" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" opacity="1">图 3　锚点 + delta：一族只讲一段，其余只讲差异</text>
-  <text x="36" y="78" font-family="Noto Sans CJK SC" font-size="12.5" fill="#6b7785" text-anchor="start" opacity="1">读者要的不是三十段各自完整的介绍，而是一条主线加三十处可对照的差异。锚点负责把机制讲透，变体只负责说清自己挪动了哪一颗螺丝。</text>
-  <rect x="56" y="116" width="1138" height="46" rx="7" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.2"/>
-  <text x="68" y="135.5" font-family="Noto Sans CJK SC" font-size="11.5" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">一个族 = 在同一处改动的一批论文。族内先定一个锚点，其余全部写成相对锚点的 delta。</text>
-  <rect x="56" y="196" width="400" height="200" rx="7" fill="#d9e2f3" stroke="#1f3864" stroke-width="1.2"/>
-  <text x="68" y="216.5" font-family="Noto Sans CJK SC" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">锚点：本族时序最早、机制最完整的一篇</text>
-  <text x="72" y="244" font-family="Noto Sans CJK SC" font-size="11" fill="#2b3d55" text-anchor="start" opacity="1">讲全四处：目标里加了什么项、</text>
-  <text x="72" y="263" font-family="Noto Sans CJK SC" font-size="11" fill="#2b3d55" text-anchor="start" opacity="1">估计量换成什么、采样在哪发生、</text>
-  <text x="72" y="282" font-family="Noto Sans CJK SC" font-size="11" fill="#2b3d55" text-anchor="start" opacity="1">约束加在谁身上。</text>
-  <text x="72" y="301" font-family="Noto Sans CJK SC" font-size="11" fill="#2b3d55" text-anchor="start" opacity="1"></text>
-  <text x="72" y="320" font-family="Noto Sans CJK SC" font-size="11" fill="#2b3d55" text-anchor="start" opacity="1">篇幅：一整段，把因果链讲透——</text>
-  <text x="72" y="339" font-family="Noto Sans CJK SC" font-size="11" fill="#2b3d55" text-anchor="start" opacity="1">为什么这么改、代价是什么。</text>
-  <rect x="560" y="196" width="420" height="66" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="572" y="224.8" font-family="Noto Sans CJK SC" font-size="10.5" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">delta 1　只换目标里的一个项</text>
-  <text x="572" y="240.025" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3d4b5c" text-anchor="start" opacity="1">换掉什么、为什么换、代价是什么</text>
-  <path d="M 456 256 L 560 229" fill="none" stroke="#2f5597" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 560 229 L 554.2 234.5 L 552.3 227.0 Z" fill="#2f5597" stroke="none"/>
-  <rect x="560" y="274" width="420" height="66" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="572" y="302.79999999999995" font-family="Noto Sans CJK SC" font-size="10.5" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">delta 2　只换估计量</text>
-  <text x="572" y="318.025" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3d4b5c" text-anchor="start" opacity="1">基线换成谁、偏差与方差各付多少</text>
-  <path d="M 456 282 L 560 307" fill="none" stroke="#2f5597" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 560 307 L 552.3 309.1 L 554.1 301.6 Z" fill="#2f5597" stroke="none"/>
-  <rect x="560" y="352" width="420" height="66" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="572" y="380.79999999999995" font-family="Noto Sans CJK SC" font-size="10.5" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">delta 3　只换采样位置</text>
-  <text x="572" y="396.025" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3d4b5c" text-anchor="start" opacity="1">离线、在线、还是混合；数据从哪来</text>
-  <path d="M 456 308 L 560 385" fill="none" stroke="#2f5597" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 560 385 L 552.1 383.9 L 556.7 377.7 Z" fill="#2f5597" stroke="none"/>
-  <rect x="560" y="430" width="420" height="66" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="572" y="458.79999999999995" font-family="Noto Sans CJK SC" font-size="10.5" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">delta 4　只换约束对象</text>
-  <text x="572" y="474.025" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3d4b5c" text-anchor="start" opacity="1">约束加在策略、参考模型还是奖励上</text>
-  <path d="M 456 334 L 560 463" fill="none" stroke="#2f5597" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M 560 463 L 552.6 460.0 L 558.6 455.1 Z" fill="#2f5597" stroke="none"/>
-  <text x="1010" y="210" font-family="Noto Sans CJK SC" font-size="11.5" fill="#1f3864" font-weight="700" text-anchor="start" opacity="1">每条的篇幅上限</text>
-  <text x="1010" y="238" font-family="Noto Sans CJK SC" font-size="10.5" fill="#4a5866" text-anchor="start" opacity="1">一到两句说清差异，</text>
-  <text x="1010" y="262" font-family="Noto Sans CJK SC" font-size="10.5" fill="#4a5866" text-anchor="start" opacity="1">再加一句代价。</text>
-  <text x="1010" y="286" font-family="Noto Sans CJK SC" font-size="10.5" fill="#4a5866" text-anchor="start" opacity="1"></text>
-  <text x="1010" y="310" font-family="Noto Sans CJK SC" font-size="10.5" fill="#4a5866" text-anchor="start" opacity="1">读者据此能回答：</text>
-  <text x="1010" y="334" font-family="Noto Sans CJK SC" font-size="10.5" fill="#4a5866" text-anchor="start" opacity="1">它和锚点差在哪、</text>
-  <text x="1010" y="358" font-family="Noto Sans CJK SC" font-size="10.5" fill="#4a5866" text-anchor="start" opacity="1">这个差异值不值得。</text>
-  <rect x="56" y="520" width="1138" height="100" rx="7" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.2"/>
-  <text x="68" y="540.0" font-family="Noto Sans CJK SC" font-size="12" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">锚点怎么选：不是选最有名的，是选讲得最清楚的那个</text>
-  <text x="72" y="566" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3d4b5c" text-anchor="start" opacity="1">· 先把族内所有论文读完，再回头定锚点——顺序反了，锚点就会选成“引用最多”而不是“机制最完整”。</text>
-  <text x="72" y="588" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3d4b5c" text-anchor="start" opacity="1">· 默认取时序最早的一篇：它必须自己把问题、机制、代价都交代清楚，后来的论文才有东西可省。</text>
-  <text x="72" y="610" font-family="Noto Sans CJK SC" font-size="10.5" fill="#3d4b5c" text-anchor="start" opacity="1">· 例外：早期论文写得含糊时，取族内第一篇把机制讲全的；此时在正文里说明为什么跳过更早的那篇。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1272" height="635" viewBox="0 0 1272 635" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <rect width="1272" height="635" fill="#ffffff"/>
+  <defs><marker id="ah2f5597" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2f5597"/></marker></defs>
+  <text x="40" y="32" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">图 3　锚点 + delta：一族只讲一段，其余只讲差异</text>
+  <text x="40" y="64" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#6b7785" text-anchor="start" dominant-baseline="central">读者要的不是每段从头讲一遍，而是一条主线加逐条可对照的差异。锚点负责把机制讲透，变体只负责说清自己挪动了哪一颗螺丝。</text>
+  <rect x="40" y="100" width="1192" height="44.25" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="636" y="122.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#1b2a3a" font-weight="700" text-anchor="middle" dominant-baseline="central">一个族 = 在同一处改动的一批论文。族内先定一个锚点，其余全部写成相对锚点的 delta。</text>
+  <rect x="40" y="166.25" width="460" height="304" rx="8" fill="#d9e2f3" stroke="#1f3864" stroke-width="1.6"/>
+  <text x="54" y="189.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">锚点：本族时序最早、机制最完整的一篇</text>
+  <text x="54" y="208.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">讲全四处：目标里加了什么项、估计量换成什么、采样在哪发生、约束加在</text>
+  <text x="54" y="227.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">谁身上。</text>
+  <text x="54" y="245.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central"></text>
+  <text x="54" y="264.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">篇幅：一整段，把因果链讲透——为什么这么改、代价是什么。</text>
+  <rect x="536" y="166.25" width="360" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="550" y="189.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">delta 1　只换目标里的一个项</text>
+  <text x="550" y="208.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">换掉什么、为什么换、代价是什么</text>
+  <path d="M 500 199 L 536 199" fill="none" stroke="#2f5597" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="536" y="245.75" width="360" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="550" y="269.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">delta 2　只换估计量</text>
+  <text x="550" y="287.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">基线换成谁、偏差与方差各付多少</text>
+  <path d="M 500 278.5 L 536 278.5" fill="none" stroke="#2f5597" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="536" y="325.25" width="360" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="550" y="348.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">delta 3　只换采样位置</text>
+  <text x="550" y="367.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">离线、在线、还是混合；数据从哪来</text>
+  <path d="M 500 358 L 536 358" fill="none" stroke="#2f5597" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="536" y="404.75" width="360" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="550" y="428.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">delta 4　只换约束对象</text>
+  <text x="550" y="446.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">约束加在策略、参考模型还是奖励上</text>
+  <path d="M 500 437.5 L 536 437.5" fill="none" stroke="#2f5597" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="932" y="166.25" width="300" height="304" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="946" y="189.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">每条的篇幅上限</text>
+  <text x="946" y="208.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">一到两句说清差异，再加一句代价。</text>
+  <text x="946" y="227.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central"></text>
+  <text x="946" y="245.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">读者据此能回答：它和锚点差在哪、这个差异</text>
+  <text x="946" y="264.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">值不值得。</text>
+  <rect x="40" y="492.25" width="1192" height="103" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="54" y="515.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">锚点怎么选：不是选最有名的，是选讲得最清楚的那个</text>
+  <text x="54" y="534.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">· 先把族内所有论文读完，再回头定锚点——顺序反了，锚点就会选成“引用最多”而不是“机制最完整”。</text>
+  <text x="54" y="553.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">· 默认取时序最早的一篇：它必须自己把问题、机制、代价都交代清楚，后来的论文才有东西可省。</text>
+  <text x="54" y="571.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">· 例外：早期论文写得含糊时，取族内第一篇把机制讲全的；此时在正文里说明为什么跳过更早的那篇。</text>
 </svg>

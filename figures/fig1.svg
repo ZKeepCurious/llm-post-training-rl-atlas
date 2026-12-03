@@ -1,115 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1180" viewBox="0 0 1680 1180">
-  <rect x="0" y="0" width="1680" height="1180" fill="#ffffff"/>
-  <text x="36" y="52" font-family="Noto Sans CJK SC" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" opacity="1">图 1　总谱系：一个目标，三条主线</text>
-  <text x="36" y="78" font-family="Noto Sans CJK SC" font-size="12.5" fill="#6b7785" text-anchor="start" opacity="1">三列对应三条主线，纵向是时间与因果；虚线是跨线迁移。三列的共同起点是顶上那一个目标。</text>
-  <rect x="70" y="130" width="1510" height="54" rx="7" fill="#d9e2f3" stroke="#1f3864" stroke-width="1.2"/>
-  <text x="82" y="150.5" font-family="Noto Sans CJK SC" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">一个目标　J(θ) = E[R(τ)]　　三条线改的都是同一个式子里不同的因子：p_θ 怎么估、R 从哪来、约束加在哪</text>
-  <path d="M 250 184 L 250 236" fill="none" stroke="#38761d" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 250 236 L 246.2 229.0 L 253.8 229.0 Z" fill="#38761d" stroke="none"/>
-  <path d="M 540 184 L 540 236" fill="none" stroke="#1f3864" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 540 236 L 536.1 229.0 L 543.9 229.0 Z" fill="#1f3864" stroke="none"/>
-  <path d="M 1400 184 L 1400 236" fill="none" stroke="#c55a11" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 1400 236 L 1396.2 229.0 L 1403.8 229.0 Z" fill="#c55a11" stroke="none"/>
-  <text x="70" y="214" font-family="Noto Sans CJK SC" font-size="13" fill="#38761d" font-weight="700" text-anchor="start" opacity="1">主线三 · 拒绝采样与专家迭代</text>
-  <text x="554" y="214" font-family="Noto Sans CJK SC" font-size="13" fill="#2f5597" font-weight="700" text-anchor="start" opacity="1">主线一 · 在策略 RL：从信任域到去 critic</text>
-  <text x="1180" y="214" font-family="Noto Sans CJK SC" font-size="13" fill="#c55a11" font-weight="700" text-anchor="start" opacity="1">主线二 · 绕开 RL：离线偏好优化</text>
-  <rect x="70" y="260" width="372" height="160" rx="7" fill="#e2efda" stroke="#38761d" stroke-width="1.2"/>
-  <text x="82" y="327.625" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">STaR 2022 · RFT · RAFT</text>
-  <text x="82" y="343.575" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">自举：只学模型自己做对的样本</text>
-  <text x="82" y="359.525" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">把拒绝采样变成训练信号，不需要 critic</text>
-  <rect x="70" y="500" width="372" height="160" rx="7" fill="#e2efda" stroke="#38761d" stroke-width="1.2"/>
-  <text x="82" y="567.625" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">ReST 2023（本线锚点）</text>
-  <text x="82" y="583.575" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">增长式批量自训练：采样与学习分离</text>
-  <text x="82" y="599.525" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">用固定数据集反复换代，绕开在线成本</text>
-  <rect x="70" y="740" width="372" height="150" rx="7" fill="#e2efda" stroke="#38761d" stroke-width="1.2"/>
-  <text x="82" y="794.65" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">树搜索格：把采样换成搜索</text>
-  <text x="82" y="810.6" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">ReST-MCTS* · LATS · rStar-Math</text>
-  <text x="82" y="826.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">TreeRL · Tree-GRPO</text>
-  <text x="82" y="842.5" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">同一条线上，把“多采样”升级为“带价值的搜索”</text>
-  <path d="M 256.0 420 L 256.0 500" fill="none" stroke="#38761d" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 256.0 500 L 252.2 493.0 L 259.9 493.0 Z" fill="#38761d" stroke="none"/>
-  <path d="M 256.0 660 L 256.0 740" fill="none" stroke="#38761d" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 256.0 740 L 252.2 733.0 L 259.9 733.0 Z" fill="#38761d" stroke="none"/>
-  <rect x="554" y="236" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="566" y="269.6" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">REINFORCE 1992</text>
-  <text x="566" y="285.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">对数导数技巧让奖励可微化；代价是方差随序列长度增长</text>
-  <rect x="554" y="324" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="566" y="357.6" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">基线 · Actor-Critic · GAE</text>
-  <text x="566" y="373.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">用价值基线削方差：不改变期望，只削掉它与奖励的相关项</text>
-  <rect x="554" y="412" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="566" y="445.6" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">TRPO 2015</text>
-  <text x="566" y="461.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">信任域给出单调改进保证；代价是二阶信息与线搜索</text>
-  <rect x="554" y="500" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="566" y="533.5999999999999" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">PPO 2017</text>
-  <text x="566" y="549.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">clip 以一阶近似替代 KL 约束：只留逐 token 的一个 min</text>
-  <rect x="554" y="588" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="566" y="621.5999999999999" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">Ziegler 2019</text>
-  <text x="566" y="637.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">RM + PPO 首次进入语言模型：奖励从环境常量变成学出来的偏好</text>
-  <rect x="554" y="676" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="566" y="709.5999999999999" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">Stiennon 2020</text>
-  <text x="566" y="725.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">把 KL 惩罚写进目标函数：偏离参考模型的代价显式计费</text>
-  <rect x="554" y="764" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="566" y="797.5999999999999" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">InstructGPT 2022</text>
-  <text x="566" y="813.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">SFT → RM → PPO 三段式成型，成为工业标准与后续所有批评的靶子</text>
-  <rect x="554" y="852" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="566" y="885.5999999999999" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">ReMax 2023</text>
-  <text x="566" y="901.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">换掉 critic：同一条样本的贪心解码奖励即基线</text>
-  <rect x="554" y="940" width="562" height="76" rx="7" fill="#e8eef7" stroke="#2f5597" stroke-width="1.2"/>
-  <text x="566" y="973.5999999999999" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">RLOO 2024</text>
-  <text x="566" y="989.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">k 次采样的留一均值当基线：无偏，且随 k 收敛</text>
-  <rect x="554" y="1028" width="562" height="76" rx="7" fill="#d9e2f3" stroke="#1f3864" stroke-width="1.2"/>
-  <text x="566" y="1061.6" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">GRPO 2024</text>
-  <text x="566" y="1077.55" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">组内均值与标准差替代价值网络，并保留 PPO 的 clip，成为 2025 年的默认</text>
-  <path d="M 835.0 312 L 835.0 324" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 835.0 324 L 831.1 317.0 L 838.9 317.0 Z" fill="#2f5597" stroke="none"/>
-  <path d="M 835.0 400 L 835.0 412" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 835.0 412 L 831.1 405.0 L 838.9 405.0 Z" fill="#2f5597" stroke="none"/>
-  <path d="M 835.0 488 L 835.0 500" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 835.0 500 L 831.1 493.0 L 838.9 493.0 Z" fill="#2f5597" stroke="none"/>
-  <path d="M 835.0 576 L 835.0 588" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 835.0 588 L 831.1 581.0 L 838.9 581.0 Z" fill="#2f5597" stroke="none"/>
-  <path d="M 835.0 664 L 835.0 676" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 835.0 676 L 831.1 669.0 L 838.9 669.0 Z" fill="#2f5597" stroke="none"/>
-  <path d="M 835.0 752 L 835.0 764" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 835.0 764 L 831.1 757.0 L 838.9 757.0 Z" fill="#2f5597" stroke="none"/>
-  <path d="M 835.0 840 L 835.0 852" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 835.0 852 L 831.1 845.0 L 838.9 845.0 Z" fill="#2f5597" stroke="none"/>
-  <path d="M 835.0 928 L 835.0 940" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 835.0 940 L 831.1 933.0 L 838.9 933.0 Z" fill="#2f5597" stroke="none"/>
-  <path d="M 835.0 1016 L 835.0 1028" fill="none" stroke="#2f5597" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 835.0 1028 L 831.1 1021.0 L 838.9 1021.0 Z" fill="#2f5597" stroke="none"/>
-  <rect x="1180" y="236" width="460" height="104" rx="7" fill="#fbe5d6" stroke="#c55a11" stroke-width="1.2"/>
-  <text x="1192" y="275.625" font-family="Noto Sans CJK SC" font-size="11" fill="#1b2a3a" font-weight="700" text-anchor="start" opacity="1">DPO 2023</text>
-  <text x="1192" y="291.575" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">闭式重参数化：把整个 RL 循环消掉</text>
-  <text x="1192" y="307.525" font-family="Noto Sans CJK SC" font-size="11" fill="#3d4b5c" text-anchor="start" opacity="1">代价是分布偏移——偏好数据永远落后于当前策略</text>
-  <path d="M 1400 340 L 1400 372" fill="none" stroke="#c55a11" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M 1400 372 L 1396.2 365.0 L 1403.8 365.0 Z" fill="#c55a11" stroke="none"/>
-  <rect x="1156" y="372" width="484" height="470" rx="10" fill="none" stroke="#c55a11" stroke-width="1.1" stroke-dasharray="6 4"/>
-  <text x="1170" y="394" font-family="Noto Sans CJK SC" font-size="12" fill="#c55a11" font-weight="700" text-anchor="start" opacity="1">B1–B6：六个自由度（第四章）</text>
-  <rect x="1180" y="410" width="460" height="60" rx="4" fill="#fdf3ec"/>
-  <text x="1192" y="452" font-family="Noto Sans CJK SC" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B1 目标修正</text>
-  <text x="1192" y="472" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">差值直接进损失，不再过 sigmoid</text>
-  <rect x="1180" y="482" width="460" height="60" rx="4" fill="#fdf3ec"/>
-  <text x="1192" y="524" font-family="Noto Sans CJK SC" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B2 参考模型</text>
-  <text x="1192" y="544" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">ORPO · SimPO：去掉参考模型或改其形态</text>
-  <rect x="1180" y="554" width="460" height="60" rx="4" fill="#fdf3ec"/>
-  <text x="1192" y="596" font-family="Noto Sans CJK SC" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B3 反馈粒度</text>
-  <text x="1192" y="616" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">LiPO 等：从 pairwise 到 listwise</text>
-  <rect x="1180" y="626" width="460" height="60" rx="4" fill="#fdf3ec"/>
-  <text x="1192" y="668" font-family="Noto Sans CJK SC" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B4 在线化</text>
-  <text x="1192" y="688" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">Self-Rewarding · SPIN：把数据换成当前策略产出</text>
-  <rect x="1180" y="698" width="460" height="60" rx="4" fill="#fdf3ec"/>
-  <text x="1192" y="740" font-family="Noto Sans CJK SC" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B5 长度</text>
-  <text x="1192" y="760" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">R-DPO · SimPO：把长度或均值写进目标</text>
-  <rect x="1180" y="770" width="460" height="60" rx="4" fill="#fdf3ec"/>
-  <text x="1192" y="812" font-family="Noto Sans CJK SC" font-size="10.5" fill="#7a3a12" font-weight="700" text-anchor="start" opacity="1">B6 多目标与鲁棒</text>
-  <text x="1192" y="832" font-family="Noto Sans CJK SC" font-size="10" fill="#4a5866" text-anchor="start" opacity="1">MODPO 等：偏好不是一个标量</text>
-  <path d="M 1116 500 L 1146 500 L 1146 288 L 1180 288" fill="none" stroke="#c55a11" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
-  <path d="M 1180 288 L 1173.0 291.9 L 1173.0 284.1 Z" fill="#c55a11" stroke="none"/>
-  <path d="M 442 815 L 500 815 L 500 1066 L 554 1066" fill="none" stroke="#38761d" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
-  <path d="M 554 1066 L 547.0 1069.8 L 547.0 1062.2 Z" fill="#38761d" stroke="none"/>
-  <text x="452" y="962" font-family="Noto Sans CJK SC" font-size="10" fill="#38761d" text-anchor="middle" opacity="1">规则奖励冷启（RLVR）</text>
-  <path d="M 1180 696 L 1128 696 L 1128 1066 L 1116 1066" fill="none" stroke="#c55a11" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
-  <path d="M 1116 1066 L 1123.0 1062.2 L 1123.0 1069.8 Z" fill="#c55a11" stroke="none"/>
-  <text x="1146" y="900" font-family="Noto Sans CJK SC" font-size="10" fill="#c55a11" text-anchor="start" opacity="1">在线化即回到采样</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1404.0" height="1128" viewBox="0 0 1404.0 1128" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <rect width="1404.0" height="1128" fill="#ffffff"/>
+  <defs><marker id="ah38761d" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#38761d"/></marker><marker id="ah2f5597" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2f5597"/></marker><marker id="ahc55a11" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#c55a11"/></marker></defs>
+  <text x="40" y="32" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">图 1　总谱系：一个目标，三条主线</text>
+  <text x="40" y="64" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#6b7785" text-anchor="start" dominant-baseline="central">三列对应三条主线，纵向是时间与因果；虚线是跨线迁移。三列的共同起点是顶上那一个目标。</text>
+  <rect x="40" y="100" width="1324" height="49" rx="8" fill="#d9e2f3" stroke="#1f3864" stroke-width="1.6"/>
+  <text x="702" y="124.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#1b2a3a" font-weight="700" text-anchor="middle" dominant-baseline="central">一个目标　J(θ) = E[R(τ)]　　三条线改的都是同一个式子里不同的因子：p_θ 怎么估、R 从哪来、约束加在哪</text>
+  <rect x="40" y="171" width="335" height="43.5" rx="8" fill="#e2efda" stroke="#38761d" stroke-width="1.25"/>
+  <text x="52" y="192.75" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#38761d" font-weight="700" text-anchor="start" dominant-baseline="central">主线三 · 拒绝采样与专家迭代</text>
+  <path d="M 207.5 149 L 207.5 171" fill="none" stroke="#38761d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah38761d)"/>
+  <rect x="455" y="171" width="474" height="43.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="467" y="192.75" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#2f5597" font-weight="700" text-anchor="start" dominant-baseline="central">主线一 · 在策略 RL：从信任域到去 critic</text>
+  <path d="M 692 149 L 692 171" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="1009" y="171" width="355" height="43.5" rx="8" fill="#fbe5d6" stroke="#c55a11" stroke-width="1.25"/>
+  <text x="1021" y="192.75" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#c55a11" font-weight="700" text-anchor="start" dominant-baseline="central">主线二 · 绕开 RL：离线偏好优化</text>
+  <path d="M 1186.5 149 L 1186.5 171" fill="none" stroke="#c55a11" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ahc55a11)"/>
+  <rect x="40" y="234.5" width="335" height="103" rx="8" fill="#e2efda" stroke="#38761d" stroke-width="1.25"/>
+  <text x="54" y="257.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">STaR 2022 · RFT · RAFT</text>
+  <text x="54" y="276.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">自举：只学模型自己做对的样本</text>
+  <text x="54" y="295.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">把拒绝采样变成训练信号，不需要 critic</text>
+  <rect x="40" y="359.5" width="335" height="103" rx="8" fill="#e2efda" stroke="#38761d" stroke-width="1.25"/>
+  <text x="54" y="382.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">ReST 2023（本线锚点）</text>
+  <text x="54" y="401.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">增长式批量自训练：采样与学习分离</text>
+  <text x="54" y="420.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">用固定数据集反复换代，绕开在线成本</text>
+  <rect x="40" y="484.5" width="335" height="103" rx="8" fill="#e2efda" stroke="#38761d" stroke-width="1.25"/>
+  <text x="54" y="507.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">树搜索格：把采样换成搜索</text>
+  <text x="54" y="526.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">ReST-MCTS* · LATS · rStar-Math</text>
+  <text x="54" y="545.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">TreeRL · Tree-GRPO</text>
+  <text x="54" y="564.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">同一条线上，把“多采样”升级为“带价值的搜索”</text>
+  <path d="M 207.5 337.5 L 207.5 359.5" fill="none" stroke="#38761d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah38761d)"/>
+  <path d="M 207.5 462.5 L 207.5 484.5" fill="none" stroke="#38761d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah38761d)"/>
+  <rect x="455" y="234.5" width="474" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="469" y="257.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">REINFORCE 1992</text>
+  <text x="469" y="276.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">对数导数技巧让奖励可微化；代价是方差随序列长度增长</text>
+  <rect x="455" y="322" width="474" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="469" y="345.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">基线 · Actor-Critic · GAE</text>
+  <text x="469" y="364.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">用价值基线削方差：不改变期望，只削掉它与奖励的相关项</text>
+  <rect x="455" y="409.5" width="474" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="469" y="432.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">TRPO 2015</text>
+  <text x="469" y="451.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">信任域给出单调改进保证；代价是二阶信息与线搜索</text>
+  <rect x="455" y="497" width="474" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="469" y="520.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">PPO 2017</text>
+  <text x="469" y="539.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">clip 以一阶近似替代 KL 约束：只留逐 token 的一个 min</text>
+  <rect x="455" y="584.5" width="474" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="469" y="607.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Ziegler 2019</text>
+  <text x="469" y="626.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">RM + PPO 首次进入语言模型：奖励从环境常量变成学出来的偏好</text>
+  <rect x="455" y="672" width="474" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="469" y="695.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Stiennon 2020</text>
+  <text x="469" y="714.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">把 KL 惩罚写进目标函数：偏离参考模型的代价显式计费</text>
+  <rect x="455" y="759.5" width="474" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="469" y="782.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">InstructGPT 2022</text>
+  <text x="469" y="801.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">SFT → RM → PPO 三段式成型，成为工业标准与后续所有批评的靶子</text>
+  <rect x="455" y="847" width="474" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="469" y="870.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">ReMax 2023</text>
+  <text x="469" y="889.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">换掉 critic：同一条样本的贪心解码奖励即基线</text>
+  <rect x="455" y="934.5" width="474" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="469" y="957.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">RLOO 2024</text>
+  <text x="469" y="976.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">k 次采样的留一均值当基线：无偏，且随 k 收敛</text>
+  <rect x="455" y="1022" width="474" height="65.5" rx="8" fill="#d9e2f3" stroke="#1f3864" stroke-width="1.6"/>
+  <text x="469" y="1045.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">GRPO 2024</text>
+  <text x="469" y="1064.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">组内均值与标准差替代价值网络，并保留 PPO 的 clip，成为 2025 年的默认</text>
+  <path d="M 692 300 L 692 322" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <path d="M 692 387.5 L 692 409.5" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <path d="M 692 475 L 692 497" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <path d="M 692 562.5 L 692 584.5" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <path d="M 692 650 L 692 672" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <path d="M 692 737.5 L 692 759.5" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <path d="M 692 825 L 692 847" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <path d="M 692 912.5 L 692 934.5" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <path d="M 692 1000 L 692 1022" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="1009" y="234.5" width="355" height="84.25" rx="8" fill="#fbe5d6" stroke="#c55a11" stroke-width="1.25"/>
+  <text x="1023" y="257.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">DPO 2023</text>
+  <text x="1023" y="276.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">闭式重参数化：把整个 RL 循环消掉</text>
+  <text x="1023" y="295.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">代价是分布偏移——偏好数据永远落后于当前策略</text>
+  <path d="M 1186.5 214.5 L 1186.5 234.5" fill="none" stroke="#c55a11" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ahc55a11)"/>
+  <path d="M 207.5 214.5 L 207.5 234.5" fill="none" stroke="#38761d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah38761d)"/>
+  <path d="M 692 214.5 L 692 234.5" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="1009" y="340.75" width="355" height="487" rx="10" fill="none" stroke="#c55a11" stroke-width="1.25" stroke-dasharray="6 4"/>
+  <text x="1025" y="360.75" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#c55a11" font-weight="700" text-anchor="start" dominant-baseline="central">B1–B6：六个自由度（第四章）</text>
+  <path d="M 1186.5 318.75 L 1186.5 340.75" fill="none" stroke="#c55a11" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ahc55a11)"/>
+  <rect x="1023" y="380.75" width="327" height="65.5" rx="8" fill="#fdf3ec" stroke="#e4c3ae" stroke-width="1.25"/>
+  <text x="1037" y="404.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#7a3a12" font-weight="700" text-anchor="start" dominant-baseline="central">B1 目标修正</text>
+  <text x="1037" y="422.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">差值直接进损失，不再过 sigmoid</text>
+  <rect x="1023" y="454.25" width="327" height="65.5" rx="8" fill="#fdf3ec" stroke="#e4c3ae" stroke-width="1.25"/>
+  <text x="1037" y="477.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#7a3a12" font-weight="700" text-anchor="start" dominant-baseline="central">B2 参考模型</text>
+  <text x="1037" y="496.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">ORPO · SimPO：去掉参考模型或改其形态</text>
+  <rect x="1023" y="527.75" width="327" height="65.5" rx="8" fill="#fdf3ec" stroke="#e4c3ae" stroke-width="1.25"/>
+  <text x="1037" y="551.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#7a3a12" font-weight="700" text-anchor="start" dominant-baseline="central">B3 反馈粒度</text>
+  <text x="1037" y="569.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">LiPO 等：从 pairwise 到 listwise</text>
+  <rect x="1023" y="601.25" width="327" height="65.5" rx="8" fill="#fdf3ec" stroke="#e4c3ae" stroke-width="1.25"/>
+  <text x="1037" y="624.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#7a3a12" font-weight="700" text-anchor="start" dominant-baseline="central">B4 在线化</text>
+  <text x="1037" y="643.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Self-Rewarding · SPIN：把数据换成当前策略产出</text>
+  <rect x="1023" y="674.75" width="327" height="65.5" rx="8" fill="#fdf3ec" stroke="#e4c3ae" stroke-width="1.25"/>
+  <text x="1037" y="698.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#7a3a12" font-weight="700" text-anchor="start" dominant-baseline="central">B5 长度</text>
+  <text x="1037" y="716.88" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">R-DPO · SimPO：把长度或均值写进目标</text>
+  <rect x="1023" y="748.25" width="327" height="65.5" rx="8" fill="#fdf3ec" stroke="#e4c3ae" stroke-width="1.25"/>
+  <text x="1037" y="771.62" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#7a3a12" font-weight="700" text-anchor="start" dominant-baseline="central">B6 多目标与鲁棒</text>
+  <text x="1037" y="790.38" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">MODPO 等：偏好不是一个标量</text>
+  <path d="M 929 529.75 L 956.2 529.75 L 956.2 276.62 L 1009 276.62" fill="none" stroke="#c55a11" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6 4" marker-end="url(#ahc55a11)"/>
+  <path d="M 375 536 L 415 536 L 415 1054.75 L 455 1054.75" fill="none" stroke="#38761d" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6 4" marker-end="url(#ah38761d)"/>
+  <path d="M 1023 634 L 983.4 634 L 983.4 1054.75 L 929 1054.75" fill="none" stroke="#c55a11" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6 4" marker-end="url(#ahc55a11)"/>
+  <rect x="253" y="811.38" width="154" height="19.5" rx="4" fill="#ffffff" stroke="none"/>
+  <text x="261" y="821.12" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#38761d" text-anchor="start" dominant-baseline="central">规则奖励冷启动（RLVR）</text>
+  <rect x="991.4" y="931.5" width="112" height="19.5" rx="4" fill="#ffffff" stroke="none"/>
+  <text x="999.4" y="941.25" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#c55a11" text-anchor="start" dominant-baseline="central">在线化即回到采样</text>
 </svg>

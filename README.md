@@ -4,14 +4,14 @@
 
 > One objective, three lines, 122 deltas: a genealogy from REINFORCE to the 2026 GRPO variant swarm.
 
-After GRPO appeared in February 2024, by 2026-10 there were more than forty variants with a G in the name; DPO's variants outnumber it tenfold. The first question anyone entering the field faces is not 'which paper matters most' but 'how do these papers relate to one another' — why so many G's after GRPO, why the critic abandoned in 2025 was reintroduced in 2026.
-This list's answer: fold them back into the same objective $J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)]$, then ask only one question — which factor of $J$ did it change, why, and at what cost.
+After GRPO appeared in February 2024, by 2026-10 there were more than forty variants with a G in the name, and DPO's variants outnumber it tenfold. Counting them is easy; putting them in order is not. Why so many G's appeared after GRPO, and why the critic dropped in 2025 came back in 2026, are questions no single paper answers.
+Folded back into the same objective $J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)]$, each paper reduces to one question: which factor of $J$ did it change, why, and at what cost.
 
 > **Companion tutorial coming soon**: chapter numbers in the text and figures ('Chapter 1'...'Chapter 4') refer to a companion tutorial to be published under `docs/`; for now read by the family structure of this README. Cross-links will be added once the tutorial ships.
 
 > **Data cutoff**: literature covered through 2026-10 (latest id 2610.13015); data snapshot 2026-12-02.
 
-All 119 arXiv ids in the tables can be checked at `arxiv.org/abs/<id>`; `✓` marks 104 entries spot-verified paper by paper, `◆` marks 17 title-only entries, `none` marks 1 entry predating the arXiv convention.
+Every one of the 119 arXiv ids in the tables resolves at `arxiv.org/abs/<id>`; `✓` marks 104 entries whose method section was read and whose formula matches the description, `◆` marks 17 entries checked at title level only, `none` marks 1 entry available only as a conference or journal version.
 
 ## Contents
 
@@ -32,11 +32,11 @@ All 119 arXiv ids in the tables can be checked at `arxiv.org/abs/<id>`; `✓` ma
 
 ![Genealogy](figures/en/fig1.svg)
 
-The three lines are drawn on one figure: Line 1 (online policy gradient, REINFORCE -> PPO -> GRPO), Line 2 (offline preference optimization, DPO and six groups), Line 3 (rejection sampling and expert iteration, changing only the data source not the gradient); the cross-cut is the reward-source switch from human annotation to RLVR. The genealogy is drawn up to GRPO; post-GRPO improvement faces unfold in Figure 4 and the F2-F6 tables. The other five figures each handle one theme: Figure 2 seven-stage evolution and three swing-backs, Figure 3 anchor + delta notation, Figure 4 five improvement faces after GRPO, Figure 5 the four cases of clip, Figure 6 what DPO omits — SVG, PNG and draw.io in [`figures/`](figures/); those five are still in Chinese and will be translated later. Chapter numbers in figures refer to the companion tutorial coming soon.
+The three lines are drawn on one figure: Line 1 (online policy gradient, REINFORCE → PPO → GRPO), Line 2 (offline preference optimization, DPO and six groups), Line 3 (rejection sampling and expert iteration, changing only the data source not the gradient); the cross-cut is the reward-source switch from human annotation to RLVR. The genealogy is drawn up to GRPO; post-GRPO improvement faces unfold in Figure 4 and the F2-F6 tables. The other five figures each handle one theme: Figure 2 seven-stage evolution and three swing-backs, Figure 3 anchor + delta notation, Figure 4 five improvement faces after GRPO, Figure 5 the six cells of clip, Figure 6 what DPO omits. All six are available as SVG, PNG and draw.io under [`figures/`](figures/); chapter numbers in the figures refer to the companion tutorial.
 
 ## How the three lines split
 
-The criterion is single: **does reward enter the gradient**. Entering (even only the baseline) is Line 1; entering the loss with the sampling loop eliminated is Line 2; deciding only which samples enter the next round of supervised training, never estimating $\nabla_\theta J$, is Line 3.
+The criterion is one: **does the reward enter the gradient**. Entering, even only the baseline, is Line 1; entering the loss with the sampling loop eliminated is Line 2; deciding only which samples enter the next round of supervised training, never estimating $\nabla_\theta J$, is Line 3.
 
 | Line | Criterion | Coverage in this repo |
 |---|---|---|
@@ -61,12 +61,12 @@ Three crossover points are marked separately: SPIN belongs to both F7's B4 group
 
 ## Line 1: Online policy gradient
 
-This line answers how $p_\theta(\tau)$ enters the gradient. Its history splits in two: the first is variance and stability engineering (F1), the second starts from GRPO in 2024, re-examining each remaining PPO component one by one (F2-F6). Tables below are ordered by family proposal time; each family first gives a paragraph on 'why this family exists', then the list.
+This line answers how $p_\theta(\tau)$ enters the gradient. The early stretch is variance and stability engineering (F1); from GRPO in 2024 the question turns to each remaining PPO component, taken apart and re-priced one at a time (F2-F6). Tables below follow the order in which the families were proposed.
 
 ### F1 Spine · From policy gradient to entering language models (9 entries)
 
-This line starts from REINFORCE: reward is given by the environment or rules, non-differentiable in the parameters; the log-derivative trick demotes it to a weight, at the cost of the whole-trajectory return entering the gradient unchanged — variance grows with sequence length. All subsequent work handles the variance and stability of this one equation.
-Subtracting a constant baseline leaves the expectation unchanged (Chapter 1); TRPO trades a trust region for monotonic improvement but needs second-order information each step (Chapter 2); PPO first-order-izes the trust region into clip. Chapter 3 has no new algorithm: once reward shifts from an environment constant to human preference, an RM is learned, a KL term added, and the three-stage pipeline fixed; the arrow from PPO to InstructGPT in the genealogy is labeled 'migration', not 'improvement'.
+This line starts from REINFORCE: reward comes from the environment or from rules, is not differentiable in the parameters, and the log-derivative trick turns it into a weight. The whole-trajectory return then enters the gradient unchanged, so variance grows with sequence length. Everything after this works on the variance and stability of that one expression.
+Subtracting a constant baseline leaves the expectation unchanged (Chapter 1); TRPO buys monotonic improvement with a trust region but pays second-order information each step (Chapter 2); PPO turns that trust region into a first-order clip. The third chapter has no new algorithm: once reward moves from an environment constant to human preference, an RM is learned, a KL term is added, and the three-stage pipeline is fixed; the arrow from PPO to InstructGPT in the genealogy is labeled 'migration', not 'improvement'.
 
 | Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Subtracting a constant baseline leaves the expectation unchanged (Chapter 1); TR
 
 ### F2 Baseline · Dropping the critic: baselines from sampling statistics (10 entries)
 
-The 2024 motivation was cost: the value network doubles memory and resident models. Since policy gradient only needs the relative quality of actions under the same state, a learned network for the baseline may be unnecessary. ReMax uses the reward of a single greedy sample, RLOO the leave-one-out mean of k samples, GRPO the group mean divided by within-group std.
+The 2024 motivation was cost: the value network doubles memory and resident models. Policy gradient only needs the relative quality of actions under the same state, so a learned network may cost more than the baseline is worth. The early answers differ only in the baseline: ReMax a single greedy sample, RLOO the leave-one-out mean over k samples, GRPO the group mean, divided by within-group std.
 GRPO keeps PPO's clip and drops the critic, so it is a child of PPO, not of DPO — this is also its boundary with the offline axis. The forty-plus G-named variants that follow mostly change where this division and normalization sit: divide by std or by length, within-group or global, whole group or negatives only.
 
 | Method | id | What changed | Why | Cost |
@@ -101,7 +101,7 @@ GRPO keeps PPO's clip and drops the critic, so it is a child of PPO, not of DPO 
 ### F3 Critic · After 2025: why the critic came back (5 entries)
 
 Dropping the critic holds on short-chain tasks; on long-chain reasoning the advantage variance grows again. This family records the 2025 swing-back: the abandoned component returns at higher cost.
-VinePPO uses Monte Carlo returns to diagnose the value net's inaccuracy, VC-PPO adds value calibration and decouples GAE's critic lambda from policy lambda, VAPO fixes length-adaptive GAE and adaptive KL into a paradigm. Reading this family, note: it is not 'the critic is better' but 'whether the critic is worth it' changes with task length.
+VinePPO uses Monte Carlo returns to show the value net is off; VC-PPO calibrates it and splits GAE's critic lambda from the policy lambda; VAPO fixes length-adaptive GAE and adaptive KL into a paradigm. All three pay the same bill — an extra value network — and differ only in how much calibration they think is enough. Whether that bill is worth paying still depends on chain length, and the family has not settled where the line falls.
 
 | Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
@@ -113,8 +113,8 @@ VinePPO uses Monte Carlo returns to diagnose the value net's inaccuracy, VC-PPO 
 
 ### F4 Trajectory and clip · On long sequences, token-level ratios break down (17 entries)
 
-GRPO dropped the critic but left PPO's token-level importance ratio in place. As sequences grow, ratio variance accumulates with length, and hard clip starts erring in both directions: what should be clipped is not, what should not be clipped is.
-DAPO's four pieces (asymmetric clip, dynamic sampling, token-level loss, overlong shaping) patch without changing the framework; GSPO changes the level, lifting the importance ratio to sequence level; a 2026 family begins replacing hard clip with soft trust regions. This is the largest family in the book, because clip is the one constant PPO left that 'looks like it need not change'.
+GRPO dropped the critic but left PPO's token-level importance ratio in place. As sequences grow, ratio variance accumulates with length, and hard clip starts erring in both directions: cases that should be clipped slip through, and cases that should not be get clipped.
+DAPO's four pieces (asymmetric clip, dynamic sampling, token-level loss, overlong shaping) patch the framework without changing it; GSPO moves the ratio up to sequence level; a 2026 family begins replacing hard clip with soft trust regions. Clip is the one constant PPO left that looked like it need not change; that it turned out to need changing is why this family is the largest here.
 
 | Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
@@ -138,8 +138,8 @@ DAPO's four pieces (asymmetric clip, dynamic sampling, token-level loss, overlon
 
 ### F5 Reward and advantage · Leave sampling alone, change only the signal (9 entries)
 
-The division of labor with F4: F4 changes sampling and the trust region, F5 leaves sampling alone and changes only the reward signal and advantage normalization. On the same batch of traces, how advantage is computed, normalized, whether to add length penalty or entropy reward, changes the gradient's shape without changing the sampling distribution.
-Internal disagreement concentrates in two places: whether advantage should be standardized within-group or globally (cross-prompt difficulty coupling), and whether the length term enters reward or loss — the latter directly decides whether long answers are encouraged or penalized.
+F4 moves sampling and the trust region; F5 leaves sampling alone and moves only the reward signal and advantage normalization. On the same batch of traces, how advantage is computed and normalized — whether a length penalty or an entropy reward is added — changes the shape of the gradient without changing the sampling distribution.
+Where the family genuinely splits is the length term: in the reward, the model learns to be brief; in the loss, it learns to be calibrated. Both have worked at scale, and no condition has been produced under which one is right in general.
 
 | Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
@@ -155,8 +155,8 @@ Internal disagreement concentrates in two places: whether advantage should be st
 
 ### F6 Structure · After the single-turn assumption fails (4 entries)
 
-The first ten chapters assume the training unit is 'one question, one answer, one terminal reward'. Multi-turn dialogue, tool use, and repo-level code tasks break this assumption: intermediate steps have no labels, terminal reward is sparse, credit assignment has nowhere to land.
-SWE-RL back-infers the whole trace from whether the final patch passes tests, StarPO shifts the objective to trajectory-level expected reward with PPO-style updates over multi-step interaction, GiGPO aligns the grouping structure to episode and step levels. This family has few methods, but they are the entry point of Line 1 into agent settings.
+The training unit assumed so far is 'one question, one answer, one terminal reward'. Multi-turn dialogue, tool use and repo-level code tasks break it: intermediate steps carry no labels, terminal reward is sparse, credit assignment has nowhere to land.
+SWE-RL back-infers the whole trace from whether the final patch passes the tests; StarPO moves the objective to trajectory-level expected reward with PPO-style updates over multi-step interaction; GiGPO aligns the grouping structure to episode and step levels. Few methods, but this is where Line 1 enters agent settings.
 
 | Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
@@ -169,8 +169,8 @@ SWE-RL back-infers the whole trace from whether the final patch passes tests, St
 
 ### F7 Offline axis · DPO and its six degrees of freedom (53 entries)
 
-DPO compresses the entire RL loop into a classification loss via one closed-form reparameterization: no sampling, no RM, no critic. The cost is a reference model, and the training data drifts ever further from the current policy.
-The fifty-plus variants split into six groups by 'which degree of freedom they move': objective shape (B1), reference model (B2), granularity (B3), sampling loop (B4), length (B5), multi-objective and safety (B6). The fastest way to read this family is to start with B4 — SPIN self-play, OAIF self-reward, HPO hybrid RL all reconnect DPO to the sampling loop, admitting that the end of the offline assumption is online.
+DPO compresses the entire RL loop into a classification loss through one closed-form reparameterization: no sampling, no RM, no critic. The price is a reference model, and the training data drifts further from the current policy with every update.
+The fifty-odd variants each move one degree of freedom — objective shape, reference model, granularity, sampling loop, length, multi-objective weighting — which is what B1 to B6 label below. B4 is where the offline assumption starts to break: SPIN's self-play, OAIF's self-reward and HPO's hybrid RL all reconnect DPO to the sampling loop.
 
 **Root | The root of the offline axis: DPO itself**
 
@@ -264,7 +264,7 @@ The fifty-plus variants split into six groups by 'which degree of freedom they m
 
 Line 3 looks least like reinforcement learning in form: it does not change the gradient mechanism, only the source of training data. The criterion is cleanest — reward enters only the filtering stage, not the gradient. This line rests on an asymmetry: training data is scarce while verifiers are cheap. The model generates large amounts of reasoning, the verifier filters out the wrong, the correct becomes training data, and the gradient comes only from maximum likelihood.
 
-It is shorter than Lines 1 and 2 but simpler in structure, summarizable as three pieces: verifier, bootstrap, maximum likelihood. STaR establishes the loop form (on wrong answers, give the answer and let it back-generate reasoning, turning hard problems into usable samples), RFT establishes the diversity principle, ReST gives the EM theoretical coordinate and changes 'reinitialize each round' to 'continue from the last round', ReST^EM uses binary feedback to mark the applicability boundary: verification must be cheap, the task approximately verifiable, the initialization not too weak.
+It is shorter than Lines 1 and 2, and the mechanics are simpler: a verifier decides what counts as correct, a bootstrap step turns failures into usable samples, and maximum likelihood does the rest. STaR fixed the loop — on a wrong answer, give the answer and let the model back-generate the reasoning. RFT added the diversity principle: keep several distinct correct solutions per problem. ReST gave the loop an EM coordinate and replaced re-initialization with continuation from the last round. ReST^EM then drew the boundary with binary feedback: verification must be cheap, the task approximately verifiable, the starting policy not too weak.
 
 Line 3 and Line 1 hit the same wall in 2024 — distribution shift between offline data and the current policy — confirming the two lines are complementary, not substitutes: on reasoning tasks they are often used in series, Line 3 cold-starts, Line 1 scales up. The tree-search lattice extends the Grow step from 'parallel independent traces' to 'a tree sharing prefixes', merging with Line 3 at ReST-MCTS\*.
 
@@ -281,12 +281,12 @@ Line 3 and Line 1 hit the same wall in 2024 — distribution shift between offli
 | [Tree-GRPO](https://arxiv.org/abs/2509.21240) `tail` `✓` | 2509.21240 | Tree for agent settings | Multiple attempts share prefixes into a tree; advantage split into within-tree and across-tree levels | Multi-turn agent success must be attributed to a step, not the whole trace | The two-level advantage structure is tied to task hierarchy; changing tasks requires redesign |
 | [rStar-Math](https://arxiv.org/abs/2501.04519) `tail` `✓` | 2501.04519 | Tree-search data synthesis | MCTS bootstraps a process preference model; code execution serves as verification | Step-level labels are hard to obtain; tree statistics generate them automatically | Tree search is costly; PPM and policy co-evolve and self-reinforce |
 
-The tree-search lattice moves from inference-time to training-time, five stops each solving a concrete problem: LATS erects the tree components (branch statistics, backpropagated updates) at inference time, rStar-Math uses them to synthesize data, TreeRL and TreePO move them into the on-policy training loop, Tree-GRPO brings them into multi-turn agents. The shared cost is also consistent: within-tree samples are not i.i.d., and advantage must be recomputed by branch structure.
+The lattice began at inference time with LATS, which put the tree components (branch statistics, backpropagated updates) in place. rStar-Math used them to synthesize data; TreeRL and TreePO carried them into the on-policy loop; Tree-GRPO brought them to multi-turn agents. What the five share is the bill: within-tree samples are not i.i.d., so advantage has to be recomputed by branch structure.
 
 ## Cross-cut: where reward comes from (5 entries)
 
-The first seven families answer 'how to optimize'; this one answers 'where reward comes from'. With the same objective, each switch of reward source reshapes the whole genealogy: human preference annotation (RLHF) -> AI feedback (RLAIF) -> process reward (PRM) -> verifiable rules (RLVR).
-RLVR is not a new algorithm family but a replacement of the reward paradigm: the verifier shifts from 'train a model' to 'write a rule'; once the cost structure changes, Line 3 (rejection sampling) becomes cheap. This is why the genealogy draws the cross-cut as a line, not a family.
+The seven families above all answer how to optimize. This one answers where the reward comes from, and with the same objective, each switch of reward source reshapes the genealogy: human preference annotation (RLHF) → AI feedback (RLAIF) → process reward (PRM) → verifiable rules (RLVR).
+RLVR is not a new algorithm family but a replacement of the reward paradigm: the verifier shifts from 'train a model' to 'write a rule', and once the cost structure changes, Line 3 (rejection sampling) becomes cheap. It is drawn as a line rather than a family for that reason.
 
 | Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
@@ -298,23 +298,23 @@ RLVR is not a new algorithm family but a replacement of the reward paradigm: the
 
 ## Three swing-backs
 
-Tracing this thread back, history shows three structurally similar reversals. They are not coincidence but the same structure recurring under different conditions: whenever a component is deemed removable, once the task distribution shifts, its function is needed again at higher cost.
+Three reversals, each following the same shape: a component declared removable, then needed again at higher cost once the task distribution moved.
 
 **2024 · DPO loops back to PPO**
 
-DPO eliminated the entire RL loop via closed-form derivation; a year later controlled experiments (2404.10719) showed it underperforms PPO at equal budget. The end of offline methods is online methods: the B4 group (8 entries) all reconnect DPO to the sampling loop — group-level evidence of this swing-back.
+DPO eliminated the entire RL loop via closed-form derivation; a year later [2404.10719](https://arxiv.org/abs/2404.10719) showed it underperforms PPO at equal budget. The end of offline methods is online methods: the B4 group (8 entries) all reconnect DPO to the sampling loop — group-level evidence of this swing-back.
 
 **2025 · Critic returns**
 
-The field spent a year abandoning the value network; after long-chain reasoning rose, advantage variance grew again, and VinePPO's diagnosis, VC-PPO's calibration, VAPO's paradigm brought the critic back. The conclusion is not 'the critic is better' but 'dropping the critic is a task-condition-dependent conclusion, not algorithmic progress'.
+The field spent a year abandoning the value network; after long-chain reasoning rose, advantage variance grew again, and VinePPO's diagnosis, VC-PPO's calibration and VAPO's paradigm brought the critic back. The claim is narrower than a preference for critics: dropping the critic was a conclusion about task length, and 2025 had treated it as progress.
 
 **2026 · Hard clip softens**
 
-PPO's clip was treated as an unshakeable default; a whole variant family begins replacing it with soft trust regions. The three swing-backs share a structure: a component deemed removable, once the task distribution shifts, has its function needed again at higher cost.
+PPO's clip was treated as an unshakeable default; a whole variant family now replaces it with soft trust regions. Which trust region is right has not converged — the family is still arguing about it.
 
 ## Paper library (110 close reads)
 
-The following papers were read in full via the official arXiv HTML; notes keep three sections ABS (official abstract) / EQ (objective equation) / PROSE (method-section excerpt). The notes contain third-party abstracts and body excerpts and are **not distributed with the repo**; locate them by id on the abs page.
+The following papers were read in full through the official arXiv HTML. The reading notes are kept privately and are not distributed with this repo — they contain third-party abstracts and body excerpts, and the links below point back to the abs page so the source can be checked.
 
 <details><summary>Expand 110 papers</summary>
 
@@ -435,7 +435,7 @@ The following papers were read in full via the official arXiv HTML; notes keep t
 
 ## Existing lists and surveys: what works, what does not
 
-This section is the biggest difference between this repo and an ordinary awesome list: existing resources have been tried one by one, writing down what they solve and where they mislead you.
+Each resource below was read before it was listed; the two right-hand columns say what it solves and where it sends you wrong.
 
 | Resource | Form | What works | What does not |
 |---|---|---|---|
@@ -453,19 +453,19 @@ This section is the biggest difference between this repo and an ordinary awesome
 | 2503.11701 | DPO survey (v1 only) | Four-dimensional taxonomy | Reference list prints only titles and venues; no venue, v1 only |
 | Codebases | verl / OpenRLHF / AReaL / open-r1 / TinyZero | Real algorithm switches on the implementation side; can check whether the paper's formula is actually implemented | Not literature |
 
-Conclusion: there is currently no authoritative genealogy with 'REINFORCE -> PPO -> GRPO -> 2026 variant swarm' as its main axis spanning DPO and RLVR. 2606.16733 is the closest, but it deliberately excludes DPO; this repo's figure adds the offline axis, Line 3, and the reward cross-cut on top of it.
+No existing genealogy runs from REINFORCE through PPO and GRPO to the 2026 variant swarm while holding DPO and RLVR in one frame. 2606.16733 comes closest and stops at DPO on purpose; the offline axis, Line 3 and the reward cross-cut are the three pieces still missing from it.
 
 ## Citation traps
 
-- **List links cannot be trusted directly.** `HHHHHejia/Awesome-AgenticLLM-RL-Papers` points GRPO to `2501.12948` (R1, a diffusion node); the proposing paper is `2402.03300` (DeepSeekMath).
+- **List links cannot be trusted directly.** `HHHHHejia/Awesome-AgenticLLM-RL-Papers` points GRPO to `2501.12948` (R1); the proposing paper is `2402.03300` (DeepSeekMath).
 - **Surveys must be cited by their latest version date.** `2407.16216`'s v1 and v4 are two different titles; citing v1 equals citing the wrong reference.
 - **Repos and personal gists are discovery channels only.** They are not academic sources; `zhanglpg`'s gist is the only ready-made family-tree write-up, but has no peer review and few nodes.
 
 ## Contributing and license
 
-Admission criteria in [`CONTRIBUTING.md`](CONTRIBUTING.md): id, family attribution and anchor, one-line delta, cost — missing any one keeps it out of the table. This README (English, main) is generated by `scripts/gen_readme_en.py` from `data/*.en.csv`; the Chinese version `README.zh.md` by `scripts/gen_readme.py` from `data/*.csv`. Do not hand-edit the tables. The data-extraction script is `scripts/build_data.py`, whose source document is not shipped with the repo by agreement.
+Admission criteria in [`CONTRIBUTING.md`](CONTRIBUTING.md): id, family attribution and anchor, one-line delta, cost — missing any one keeps it out of the table. The tables in both versions are rendered from `data/*.en.csv` and `data/*.csv`; do not hand-edit them — change the CSV and say in the PR what you changed.
 
-Documents and figures CC BY 4.0; scripts and data MIT.
+Documents and figures CC BY 4.0; data MIT.
 
 ```bibtex
 @misc{llm_post_training_rl_atlas,

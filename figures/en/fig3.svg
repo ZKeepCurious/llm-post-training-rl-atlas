@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1312" height="655" viewBox="0 0 1312 655" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <rect width="1312" height="655" fill="#ffffff"/>
+  <defs><marker id="ah2f5597" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2f5597"/></marker></defs>
+  <text x="40" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Fig 3  Anchor + delta: one family told once, the rest told as difference</text>
+  <text x="40" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#6b7785" text-anchor="start" dominant-baseline="central">The reader does not want every entry told from the start. They want one spine plus one comparable difference per entry: the anchor explains the mechanism in full, each variant says only which screw it</text>
+  <text x="40" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#6b7785" text-anchor="start" dominant-baseline="central">moved.</text>
+  <rect x="40" y="120" width="1232" height="44.25" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="656" y="142.12" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2a3a" font-weight="700" text-anchor="middle" dominant-baseline="central">A family = the batch of papers that change the same place. Fix one anchor inside the family; write everything else as a delta against it.</text>
+  <rect x="40" y="186.25" width="500" height="304" rx="8" fill="#d9e2f3" stroke="#1f3864" stroke-width="1.6"/>
+  <text x="54" y="209.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Anchor: the earliest, most complete mechanism in this family</text>
+  <text x="54" y="228.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Covers all four places: which term entered the objective, which estimator was</text>
+  <text x="54" y="247.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">swapped, where sampling happens, and who carries the constraint.</text>
+  <text x="54" y="265.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central"></text>
+  <text x="54" y="284.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Length: a full paragraph, the whole causal chain — why this change, and at what</text>
+  <text x="54" y="303.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">cost.</text>
+  <rect x="576" y="186.25" width="360" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="590" y="209.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">delta 1 · one term in the objective</text>
+  <text x="590" y="228.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">what was swapped, why, at what cost</text>
+  <path d="M 540 219 L 576 219" fill="none" stroke="#2f5597" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="576" y="265.75" width="360" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="590" y="289.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">delta 2 · the estimator only</text>
+  <text x="590" y="307.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">which baseline; how much bias and variance each pays</text>
+  <path d="M 540 298.5 L 576 298.5" fill="none" stroke="#2f5597" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="576" y="345.25" width="360" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="590" y="368.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">delta 3 · where sampling happens</text>
+  <text x="590" y="387.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">offline, online or mixed; where the data comes from</text>
+  <path d="M 540 378 L 576 378" fill="none" stroke="#2f5597" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="576" y="424.75" width="360" height="65.5" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="590" y="448.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">delta 4 · what carries the constraint</text>
+  <text x="590" y="466.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">policy, reference model or reward</text>
+  <path d="M 540 457.5 L 576 457.5" fill="none" stroke="#2f5597" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <rect x="972" y="186.25" width="300" height="304" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="986" y="209.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Length cap per entry</text>
+  <text x="986" y="228.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">One or two sentences on the difference, plus</text>
+  <text x="986" y="247.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">one line on the cost.</text>
+  <text x="986" y="265.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central"></text>
+  <text x="986" y="284.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">That lets the reader ask how it differs from the</text>
+  <text x="986" y="303.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">anchor, and whether the difference is worth</text>
+  <text x="986" y="322.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">paying.</text>
+  <rect x="40" y="512.25" width="1232" height="103" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="54" y="535.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">How to pick the anchor: not the most cited paper, the clearest one</text>
+  <text x="54" y="554.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">· Read every paper in the family first, then go back and fix the anchor. Reverse the order and the anchor becomes “most cited” instead of “most complete”.</text>
+  <text x="54" y="573.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">· Default to the earliest paper: it has to state the problem, the mechanism and the cost itself, which is what lets later papers afford to skip them.</text>
+  <text x="54" y="591.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">· Exception: when early papers are vague, take the first one that tells the mechanism in full, and say in the text why the earlier one was skipped.</text>
+</svg>

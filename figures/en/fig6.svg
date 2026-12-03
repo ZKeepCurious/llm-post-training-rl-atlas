@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1298.0" height="511" viewBox="0 0 1298.0 511" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <rect width="1298.0" height="511" fill="#ffffff"/>
+  <defs><marker id="ah2f5597" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2f5597"/></marker><marker id="ahc55a11" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#c55a11"/></marker></defs>
+  <text x="44" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Fig 6  What DPO removed: the two pipelines, stage by stage</text>
+  <text x="44" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#6b7785" text-anchor="start" dominant-baseline="central">The upper lane is the pipeline DPO criticizes; the lower lane is DPO itself. It is not simply “fewer models” — what disappears is the loop tying the three stages together, and the cost sits in the last cell.</text>
+  <text x="44" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2f5597" font-weight="700" text-anchor="start" dominant-baseline="central">RLHF: three stages (InstructGPT 2022)</text>
+  <rect x="44" y="128" width="366" height="84.25" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="58" y="151.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">① SFT</text>
+  <text x="58" y="170.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Instruction-tune on demonstration data</text>
+  <text x="58" y="188.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Output: a policy that follows instructions</text>
+  <rect x="466" y="128" width="366" height="84.25" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="480" y="151.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">② Reward model</text>
+  <text x="480" y="170.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Train a scorer on pairwise preferences</text>
+  <text x="480" y="188.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Output: a differentiable reward</text>
+  <rect x="888" y="128" width="366" height="84.25" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="902" y="151.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">③ PPO fine-tuning</text>
+  <text x="902" y="170.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Online sampling → RM scoring → policy update</text>
+  <text x="902" y="188.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Resident: policy, reference, reward, value — four models</text>
+  <path d="M 410 170.12 L 466 170.12" fill="none" stroke="#2f5597" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <path d="M 832 170.12 L 888 170.12" fill="none" stroke="#2f5597" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah2f5597)"/>
+  <text x="44" y="234.25" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" dominant-baseline="central">Three stages in series: each depends on the previous output; rewrite any one and everything downstream reruns</text>
+  <path d="M 466 278.25 L 1254 278.25" fill="none" stroke="#c55a11" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6 4"/>
+  <rect x="721.5" y="252.25" width="277" height="20" rx="4" fill="#ffffff" stroke="none"/>
+  <text x="729.5" y="262.25" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#c55a11" text-anchor="start" dominant-baseline="central">DPO&#x27;s starting point: fold stages ② and ③ into one</text>
+  <text x="44" y="298.25" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#c55a11" font-weight="700" text-anchor="start" dominant-baseline="central">DPO: one stage (2023)</text>
+  <rect x="44" y="314.25" width="1210" height="88.25" rx="8" fill="#fbe5d6" stroke="#c55a11" stroke-width="1.25"/>
+  <path d="M 975 330.25 L 975 386.5" fill="none" stroke="#e0b39a" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="butt"/>
+  <text x="60" y="339.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">One stage: optimize the policy directly on preference pairs</text>
+  <text x="60" y="358.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Policy π_θ and reference π_ref are resident together; the loss is a binary (sigmoid) classification loss</text>
+  <text x="60" y="377.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">Output: an aligned policy — no reward model, and no sampling loop</text>
+  <text x="991" y="339.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c55a11" font-weight="700" text-anchor="start" dominant-baseline="central">2 models resident (policy + reference)</text>
+  <text x="991" y="358.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#4a5866" text-anchor="start" dominant-baseline="central">no online sampling loop</text>
+  <text x="991" y="377.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#4a5866" text-anchor="start" dominant-baseline="central">no reward model, and no value network</text>
+  <path d="M 860 278.25 L 860 314.25" fill="none" stroke="#c55a11" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="6 4" marker-end="url(#ahc55a11)"/>
+  <rect x="44" y="424.5" width="1210" height="42.75" rx="8" fill="#fce8e6" stroke="#a61e1e" stroke-width="1.25"/>
+  <text x="649" y="445.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="middle" dominant-baseline="central">Everything saved is paid for: without online sampling, preference data always lags the current policy — distribution shift, which is why the whole B4 group exists.</text>
+</svg>

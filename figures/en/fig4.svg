@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1182.0" height="718" viewBox="0 0 1182.0 718" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <rect width="1182.0" height="718" fill="#ffffff"/>
+  <defs><marker id="ah5c6b7c" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#5c6b7c"/></marker></defs>
+  <text x="40" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Fig 4  Five improvement faces after GRPO</text>
+  <text x="40" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#6b7785" text-anchor="start" dominant-baseline="central">Once GRPO removed the critic, five places were left to cut into.</text>
+  <rect x="344" y="128" width="605" height="84.25" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="358" y="151.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Trajectory · Ch. 7</text>
+  <text x="358" y="170.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">how p_θ(τ) enters the gradient: where and how coarsely we clip, how the sampler budget is split</text>
+  <text x="358" y="188.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">DAPO four patches · GSPO sequence-level ratio · CISPO · GMPO · GRESO · DARS</text>
+  <rect x="344" y="228.25" width="605" height="84.25" rx="8" fill="#e2efda" stroke="#38761d" stroke-width="1.25"/>
+  <text x="358" y="251.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Reward · Ch. 6</text>
+  <text x="358" y="270.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">where R comes from: human preference swapped for rules, for process signals, for AI judges</text>
+  <text x="358" y="289.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">RLAIF · PRM · automatic process labels · RLVR · online implicit process reward</text>
+  <rect x="344" y="328.5" width="605" height="84.25" rx="8" fill="#e8eef7" stroke="#2f5597" stroke-width="1.25"/>
+  <text x="358" y="351.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Critic · Ch. 8</text>
+  <text x="358" y="370.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">invite the deleted value baseline back: warm-up, calibration, length-adaptive GAE</text>
+  <text x="358" y="389.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">VinePPO · VC-PPO · VAPO</text>
+  <rect x="344" y="428.75" width="605" height="84.25" rx="8" fill="#fce8e6" stroke="#a61e1e" stroke-width="1.25"/>
+  <text x="358" y="452.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Clip · Ch. 8</text>
+  <text x="358" y="470.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">replace hard clip with a soft trust region: gating, ex-ante constraint, divergence regularization</text>
+  <text x="358" y="489.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">SAPO · DRPO · Bregman PO</text>
+  <rect x="344" y="529" width="605" height="84.25" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="358" y="552.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">Structure · Ch. 10</text>
+  <text x="358" y="571.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">change the training unit from one answer to one trajectory; credit assignment lands on every step</text>
+  <text x="358" y="589.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">StarPO · GiGPO · ARPO · TreePO</text>
+  <rect x="40" y="321.12" width="240" height="99" rx="8" fill="#d9e2f3" stroke="#1f3864" stroke-width="1.6"/>
+  <text x="160" y="349.62" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1b2a3a" font-weight="700" text-anchor="middle" dominant-baseline="central">GRPO 2024</text>
+  <text x="160" y="370.62" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#3d4b5c" text-anchor="middle" dominant-baseline="central">group baseline + clip kept</text>
+  <text x="160" y="391.62" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#3d4b5c" text-anchor="middle" dominant-baseline="central">critic deleted</text>
+  <text x="160" y="436.12" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="middle" dominant-baseline="central">every later change lands on these five</text>
+  <path d="M 280 370.62 L 344 170.12" fill="none" stroke="#5c6b7c" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah5c6b7c)"/>
+  <path d="M 280 370.62 L 344 270.38" fill="none" stroke="#5c6b7c" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah5c6b7c)"/>
+  <path d="M 280 370.62 L 344 370.62" fill="none" stroke="#5c6b7c" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah5c6b7c)"/>
+  <path d="M 280 370.62 L 344 470.88" fill="none" stroke="#5c6b7c" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah5c6b7c)"/>
+  <path d="M 280 370.62 L 344 571.12" fill="none" stroke="#5c6b7c" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="butt" marker-end="url(#ah5c6b7c)"/>
+  <text x="977" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Which part of J it moves</text>
+  <text x="977" y="151.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Trajectory</text>
+  <text x="977" y="170.12" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">where r_t(θ) and clip sit</text>
+  <text x="977" y="251.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Reward</text>
+  <text x="977" y="270.38" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">the definition and source of R</text>
+  <text x="977" y="351.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Critic</text>
+  <text x="977" y="370.62" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">whether V(s) comes back</text>
+  <text x="977" y="452.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Clip</text>
+  <text x="977" y="470.88" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">hard truncation or soft penalty</text>
+  <text x="977" y="552.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Structure</text>
+  <text x="977" y="571.12" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">the length and level of τ</text>
+  <rect x="40" y="635.25" width="1102" height="42.75" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="591" y="656.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="middle" dominant-baseline="central">The test: these five are not five parallel directions but five remedies for the same failure — ask which place failed first, then which face can patch it.</text>
+</svg>

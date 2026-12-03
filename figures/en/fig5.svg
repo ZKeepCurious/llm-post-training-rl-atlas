@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1324.0" height="581" viewBox="0 0 1324.0 581" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+  <rect width="1324.0" height="581" fill="#ffffff"/>
+  <text x="40" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#1f3864" font-weight="700" text-anchor="start" dominant-baseline="central">Fig 5  The six cells of clip: where min lands decides whether the gradient survives</text>
+  <text x="40" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#6b7785" text-anchor="start" dominant-baseline="central">Write r = r_t(θ) for the importance ratio and Â for the advantage. The objective takes min(rÂ, clip(r, 1−ε, 1+ε)Â). The table answers one question only: which branch this min lands on.</text>
+  <text x="40" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" dominant-baseline="central">Horizontal: which segment r falls in    ·    Vertical: the sign of the advantage Â</text>
+  <text x="392" y="137" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f3864" font-weight="700" text-anchor="middle" dominant-baseline="central">r &lt; 1−ε</text>
+  <text x="392" y="155" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7785" text-anchor="middle" dominant-baseline="central">under-updated: new policy is less confident</text>
+  <text x="752" y="137" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f3864" font-weight="700" text-anchor="middle" dominant-baseline="central">1−ε ≤ r ≤ 1+ε</text>
+  <text x="752" y="155" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7785" text-anchor="middle" dominant-baseline="central">inside the band: clip does nothing</text>
+  <text x="1112" y="137" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f3864" font-weight="700" text-anchor="middle" dominant-baseline="central">r &gt; 1+ε</text>
+  <text x="1112" y="155" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7785" text-anchor="middle" dominant-baseline="central">over-updated: new policy is more confident</text>
+  <text x="206" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1f3864" font-weight="700" text-anchor="end" dominant-baseline="central">Â &gt; 0</text>
+  <text x="206" y="235" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7785" text-anchor="end" dominant-baseline="central">this step is better than average</text>
+  <rect x="220" y="176" width="344" height="98" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="236" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">takes the unclipped branch r·Â</text>
+  <text x="548" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7785" font-weight="700" text-anchor="end" dominant-baseline="central">sign diverges</text>
+  <text x="236" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#2b3d55" text-anchor="start" dominant-baseline="central">gradient flows as usual</text>
+  <text x="236" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">Less confident on a good step: the penalty stands, no floor</text>
+  <rect x="580" y="176" width="344" height="98" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="596" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">it is r·Â</text>
+  <text x="596" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#2b3d55" text-anchor="start" dominant-baseline="central">gradient flows as usual</text>
+  <text x="596" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">clip never triggers</text>
+  <rect x="940" y="176" width="344" height="98" rx="8" fill="#fce8e6" stroke="#a61e1e" stroke-width="1.25"/>
+  <text x="956" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">takes the clipped branch (1+ε)·Â</text>
+  <text x="1268" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#a61e1e" font-weight="700" text-anchor="end" dominant-baseline="central">gradient zero</text>
+  <text x="956" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#2b3d55" text-anchor="start" dominant-baseline="central">gradient is zero</text>
+  <text x="956" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">Moving further along the advantage: hard-truncated</text>
+  <text x="206" y="329" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1f3864" font-weight="700" text-anchor="end" dominant-baseline="central">Â &lt; 0</text>
+  <text x="206" y="349" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#6b7785" text-anchor="end" dominant-baseline="central">this step is worse than average</text>
+  <rect x="220" y="290" width="344" height="98" rx="8" fill="#fce8e6" stroke="#a61e1e" stroke-width="1.25"/>
+  <text x="236" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">takes the clipped branch (1−ε)·Â</text>
+  <text x="548" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#a61e1e" font-weight="700" text-anchor="end" dominant-baseline="central">gradient zero</text>
+  <text x="236" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#2b3d55" text-anchor="start" dominant-baseline="central">gradient is zero</text>
+  <text x="236" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">Penalty along the disadvantage: hard-truncated</text>
+  <rect x="580" y="290" width="344" height="98" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="596" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">it is r·Â</text>
+  <text x="596" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#2b3d55" text-anchor="start" dominant-baseline="central">gradient flows as usual</text>
+  <text x="596" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">clip never triggers</text>
+  <rect x="940" y="290" width="344" height="98" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="956" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">takes the unclipped branch r·Â</text>
+  <text x="1268" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#6b7785" font-weight="700" text-anchor="end" dominant-baseline="central">sign diverges</text>
+  <text x="956" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#2b3d55" text-anchor="start" dominant-baseline="central">gradient flows as usual</text>
+  <text x="956" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4a5866" text-anchor="start" dominant-baseline="central">Retreat has no ceiling: clip caps the forward step only</text>
+  <rect x="220" y="412" width="1064" height="103" rx="8" fill="#f4f6f8" stroke="#7f8c9b" stroke-width="1.25"/>
+  <text x="234" y="435.38" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2a3a" font-weight="700" text-anchor="start" dominant-baseline="central">The fixed question this table answers: is the gradient for this step still alive?</text>
+  <text x="234" y="454.12" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">· Four of the six cells keep the gradient: the two inside the band never trigger clip, and the two sign-diverging cells land on the unclipped branch.</text>
+  <text x="234" y="472.88" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">· Only two cells are zero, and both are “already past the boundary and still moving along the advantage” — clip caps the forward step, not the retreat.</text>
+  <text x="234" y="491.62" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#3d4b5c" text-anchor="start" dominant-baseline="central">· The cost sits in the shape of that cap: at the boundary the gradient steps from normal to zero. This discontinuity is one of the three reasons in Chapter 8.</text>
+  <text x="220" y="535" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c55a11" text-anchor="start" dominant-baseline="central">The three soft alternatives (SAPO gating, ex-ante constraint, DRPO/Bregman regularization) all target this jump.</text>
+</svg>
