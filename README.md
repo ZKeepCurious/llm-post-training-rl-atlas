@@ -472,7 +472,7 @@ Documents and figures CC BY 4.0; data MIT.
   title  = {Awesome LLM Post-Training RL: One Objective, Three Lines},
   author = {Zhang, Zhuo},
   year   = {2026},
-  url    = {https://github.com/ZZKeepCurious/llm-post-training-rl-atlas}
+  url    = {https://github.com/ZKeepCurious/llm-post-training-rl-atlas}
 }
 ```
 

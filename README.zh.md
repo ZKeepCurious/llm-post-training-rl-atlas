@@ -472,7 +472,7 @@ PPO 的 clip 被当成不可动摇的默认，一整个变体族开始用软信�
   title  = {Awesome LLM Post-Training RL: One Objective, Three Lines},
   author = {Zhang, Zhuo},
   year   = {2026},
-  url    = {https://github.com/ZZKeepCurious/llm-post-training-rl-atlas}
+  url    = {https://github.com/ZKeepCurious/llm-post-training-rl-atlas}
 }
 ```
 

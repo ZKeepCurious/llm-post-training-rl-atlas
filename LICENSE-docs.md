@@ -8,6 +8,6 @@
 建议的署名格式：
 
 > LLM Post-Training RL Atlas contributors, "LLM Post-Training RL Atlas" (2026),
-> https://github.com/ZZKeepCurious/llm-post-training-rl-atlas, CC BY 4.0.
+> https://github.com/ZKeepCurious/llm-post-training-rl-atlas, CC BY 4.0.
 
 `data/*.csv` 采用 MIT（见 `LICENSE`）。被引用论文的版权归原作者，本仓库只引用编号与题录，不转载原文。
