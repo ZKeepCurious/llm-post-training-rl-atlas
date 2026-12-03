@@ -1,5 +1,7 @@
 # Awesome LLM Post-Training RL
 
+面向 LLM 后训练强化学习的分析框架与综述。
+
 **中文** | [English](README.md)
 
 > 一个目标、三条主线：从 REINFORCE 到 2026 年 GRPO 变体群的谱系

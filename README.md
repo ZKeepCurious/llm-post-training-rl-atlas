@@ -1,5 +1,7 @@
 # Awesome LLM Post-Training RL
 
+An analysis framework and survey of post-training RL for LLMs.
+
 [中文](README.zh.md) | **English**
 
 > One objective, three lines, 122 deltas: a genealogy from REINFORCE to the 2026 GRPO variant swarm.
