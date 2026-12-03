@@ -6,10 +6,8 @@ An analysis framework and survey of post-training RL for LLMs.
 
 > One objective, three lines, 122 deltas: a genealogy from REINFORCE to the 2026 GRPO variant swarm.
 
-After GRPO appeared in February 2024, by 2026-10 there were more than forty variants with a G in the name, and DPO's variants outnumber it tenfold. Counting them is easy; putting them in order is not. Why so many G's appeared after GRPO, and why the critic dropped in 2025 came back in 2026, are questions no single paper answers.
+After GRPO appeared in February 2024, by 2026-10 there were more than forty variants with a G in the name, and DPO's variants outnumber it tenfold. Counting them is easy; putting them in order is not. Why so many G's appeared after GRPO, and why the critic dropped in 2025 came back in 2025, are questions no single paper answers.
 Folded back into the same objective $J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)]$, each paper reduces to one question: which factor of $J$ did it change, why, and at what cost.
-
-> **Companion tutorial coming soon**: chapter numbers in the text and figures ('Chapter 1'...'Chapter 4') refer to a companion tutorial to be published under `docs/`; for now read by the family structure of this README. Cross-links will be added once the tutorial ships.
 
 > **Data cutoff**: literature covered through 2026-10 (latest id 2610.13015); data snapshot 2026-12-02.
 
@@ -34,7 +32,7 @@ Every one of the 119 arXiv ids in the tables resolves at `arxiv.org/abs/<id>`; `
 
 ![Genealogy](figures/en/fig1.svg)
 
-The three lines are drawn on one figure: Line 1 (online policy gradient, REINFORCE → PPO → GRPO), Line 2 (offline preference optimization, DPO and six groups), Line 3 (rejection sampling and expert iteration, changing only the data source not the gradient); the cross-cut is the reward-source switch from human annotation to RLVR. The genealogy is drawn up to GRPO; post-GRPO improvement faces unfold in Figure 4 and the F2-F6 tables. The other five figures each handle one theme: Figure 2 seven-stage evolution and three swing-backs, Figure 3 anchor + delta notation, Figure 4 five improvement faces after GRPO, Figure 5 the six cells of clip, Figure 6 what DPO omits. All six are available as SVG, PNG and draw.io under [`figures/`](figures/); chapter numbers in the figures refer to the companion tutorial.
+The three lines are drawn on one figure: Line 1 (online policy gradient, REINFORCE → PPO → GRPO), Line 2 (offline preference optimization, DPO and six groups), Line 3 (rejection sampling and expert iteration, changing only the data source not the gradient); the cross-cut is the reward-source switch from human annotation to RLVR. The genealogy is drawn up to GRPO; post-GRPO improvement faces unfold in Figure 4 and the F2-F6 tables. The other five figures each handle one theme: Figure 2 seven-stage evolution and three swing-backs, Figure 3 anchor + delta notation, Figure 4 five improvement faces after GRPO, Figure 5 the six cells of clip, Figure 6 what DPO omits. All six are available as SVG, PNG and draw.io under [`figures/`](figures/).
 
 ## How the three lines split
 
@@ -68,7 +66,7 @@ This line answers how $p_\theta(\tau)$ enters the gradient. The early stretch is
 ### F1 Spine · From policy gradient to entering language models (9 entries)
 
 This line starts from REINFORCE: reward comes from the environment or from rules, is not differentiable in the parameters, and the log-derivative trick turns it into a weight. The whole-trajectory return then enters the gradient unchanged, so variance grows with sequence length. Everything after this works on the variance and stability of that one expression.
-Subtracting a constant baseline leaves the expectation unchanged (Chapter 1); TRPO buys monotonic improvement with a trust region but pays second-order information each step (Chapter 2); PPO turns that trust region into a first-order clip. The third chapter has no new algorithm: once reward moves from an environment constant to human preference, an RM is learned, a KL term is added, and the three-stage pipeline is fixed; the arrow from PPO to InstructGPT in the genealogy is labeled 'migration', not 'improvement'.
+Subtracting a constant baseline leaves the expectation unchanged; TRPO buys monotonic improvement with a trust region but pays second-order information each step; PPO turns that trust region into a first-order clip. This stage introduces no new algorithm: once reward moves from an environment constant to human preference, an RM is learned, a KL term is added, and the three-stage pipeline is fixed; the arrow from PPO to InstructGPT in the genealogy is labeled 'migration', not 'improvement'.
 
 | Method | id | What changed | Why | Cost |
 |---|---|---|---|---|
